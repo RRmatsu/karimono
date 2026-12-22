@@ -19,6 +19,12 @@ void rt_engine_init(void) {
 void rt_engine_set_config(uint8_t key, const rt_config_t *config) {
     if (key >= KARIMONO_KEY_COUNT || !config) return;
     configs[key] = *config;
+    if (configs[key].actuation < 1) configs[key].actuation = 1;
+    if (configs[key].actuation > 1000) configs[key].actuation = 1000;
+    if (configs[key].release >= configs[key].actuation)
+        configs[key].release = configs[key].actuation - 1;
+    if (configs[key].rapid_trigger < 1) configs[key].rapid_trigger = 1;
+    if (configs[key].rapid_trigger > 1000) configs[key].rapid_trigger = 1000;
 }
 
 bool rt_engine_update(uint8_t key, uint16_t travel) {
