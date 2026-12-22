@@ -1,0 +1,14 @@
+source_ref,source_pin,net,destination_ref,destination_pin,notes
+U54,1 VIN,+3V3_MAIN,POWER,+3V3_MAIN,TPS22918DBVR load switch input
+U54,2 GND,GND,POWER,GND,TPS22918 ground
+U54,3 ON,SENSOR_PWR_EN,RP2040,GPIO8 pin 11,Active HIGH; enable only after USB configuration
+U54,5 QOD,+3V3_SENSOR,U54,6 VOUT,Tie QOD to VOUT for internal quick output discharge
+U54,6 VOUT,+3V3_SENSOR,POWER,+3V3_SENSOR,Switched sensor and MUX rail
+R54,1, SENSOR_PWR_EN,RP2040,GPIO8,100k pulldown resistor from GPIO8 to GND
+R54,2,GND,POWER,GND,100k pulldown
+C54,1,+3V3_MAIN,POWER,+3V3_MAIN,1uF input capacitor close to VIN
+C54,2,GND,POWER,GND,1uF input capacitor ground
+C55,1,+3V3_SENSOR,POWER,+3V3_SENSOR,10uF output bulk capacitor candidate
+C55,2,GND,POWER,GND,10uF output capacitor ground
+R55,1,+3V3_SENSOR,MUX_EN,GPIO6 pull-up,10k pull-up keeps mux disabled when rail is on
+R55,2,MUX_EN,RP2040,GPIO6,10k pull-up
