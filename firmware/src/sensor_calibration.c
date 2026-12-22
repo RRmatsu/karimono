@@ -28,6 +28,12 @@ bool sensor_calibration_set(uint8_t key, uint16_t rest_raw, uint16_t bottom_raw)
     return true;
 }
 
+bool sensor_calibration_get(uint8_t key, sensor_calibration_t *value) {
+    if (key >= KARIMONO_KEY_COUNT || value == NULL) return false;
+    *value = calibration[key];
+    return true;
+}
+
 bool sensor_calibration_normalize(uint8_t key, uint16_t raw, uint16_t *travel) {
     if (key >= KARIMONO_KEY_COUNT || !travel) return false;
     if (!calibration[key].calibrated) return false;
