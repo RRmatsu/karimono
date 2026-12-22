@@ -1,0 +1,21 @@
+# KiCad回路図
+
+## RP2040コア参考回路
+
+- ファイル: `rp2040-core-reference.kicad_sch`
+- プロジェクト: `rp2040-core-reference.kicad_pro`
+- KiCad version: 7系で作成された参考設計
+- 参考元: https://github.com/janelia-kicad/RP2040_minimal
+- ライセンス・帰属: `../THIRD_PARTY_NOTICES.md`
+
+この回路図はRP2040、QSPI Flash、12MHz水晶、USB Micro-B、NCP1117系3.3V電源の最小構成を示す参考回路です。karimonoのUSB-Cコネクタや47個のHallセンサー、MUXはまだ統合していません。
+
+## karimonoへの適用方針
+
+1. RP2040 QFN-56、QSPI Flash、12MHzクロック、SWD/RESET/BOOTSELの基本構成を参照する。
+2. USB Micro-BをUSB-C receptacleへ置換し、CC1/CC2の5.1kΩ Rd、ESD保護を追加する。
+3. 3.3V電源を47個のDRV5055A3と3個のCD74HC4067の最大負荷で再評価する。
+4. センサー/MUX回路図を別シートで作成し、RP2040 ADC/GPIOへ接続する。
+5. ERCを実行し、参照回路のままではなくkarimono専用設計として完成させる。
+
+参考回路をそのままkarimonoの製造用回路図として使用しないこと。
