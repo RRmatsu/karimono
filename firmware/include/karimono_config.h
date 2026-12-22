@@ -1,5 +1,5 @@
 #pragma once
-#define KARIMONO_KEY_COUNT 46
+#define KARIMONO_KEY_COUNT 47
 #define KARIMONO_MUX_COUNT 3
 #define KARIMONO_MUX_CHANNELS 16
 #define PIN_MUX_S0 2
