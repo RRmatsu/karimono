@@ -2,60 +2,60 @@
 <export version="E">
  <design><source>hardware/netlist-connection-plan.csv</source><date>2026-12-22</date><tool>karimono sensor/MUX connectivity draft</tool></design>
  <components>
-  <comp ref="U1"><value>RP2040</value><footprint>RP2040</footprint><libsource lib="QFN-56" part="RP2040"/></comp>
-  <comp ref="U3"><value>16:1 Analog MUX</value><footprint>CD74HC4067M96</footprint><libsource lib="SOIC-24" part="16:1 Analog MUX"/></comp>
-  <comp ref="U4"><value>16:1 Analog MUX</value><footprint>CD74HC4067M96</footprint><libsource lib="SOIC-24" part="16:1 Analog MUX"/></comp>
-  <comp ref="U5"><value>16:1 Analog MUX</value><footprint>CD74HC4067M96</footprint><libsource lib="SOIC-24" part="16:1 Analog MUX"/></comp>
-  <comp ref="U6"><value>Linear Hall sensor</value><footprint>DRV5055A3DBZR</footprint><libsource lib="SOT-23-3" part="Linear Hall sensor"/></comp>
-  <comp ref="U7"><value>Linear Hall sensor</value><footprint>DRV5055A3DBZR</footprint><libsource lib="SOT-23-3" part="Linear Hall sensor"/></comp>
-  <comp ref="U8"><value>Linear Hall sensor</value><footprint>DRV5055A3DBZR</footprint><libsource lib="SOT-23-3" part="Linear Hall sensor"/></comp>
-  <comp ref="U9"><value>Linear Hall sensor</value><footprint>DRV5055A3DBZR</footprint><libsource lib="SOT-23-3" part="Linear Hall sensor"/></comp>
-  <comp ref="U10"><value>Linear Hall sensor</value><footprint>DRV5055A3DBZR</footprint><libsource lib="SOT-23-3" part="Linear Hall sensor"/></comp>
-  <comp ref="U11"><value>Linear Hall sensor</value><footprint>DRV5055A3DBZR</footprint><libsource lib="SOT-23-3" part="Linear Hall sensor"/></comp>
-  <comp ref="U12"><value>Linear Hall sensor</value><footprint>DRV5055A3DBZR</footprint><libsource lib="SOT-23-3" part="Linear Hall sensor"/></comp>
-  <comp ref="U13"><value>Linear Hall sensor</value><footprint>DRV5055A3DBZR</footprint><libsource lib="SOT-23-3" part="Linear Hall sensor"/></comp>
-  <comp ref="U14"><value>Linear Hall sensor</value><footprint>DRV5055A3DBZR</footprint><libsource lib="SOT-23-3" part="Linear Hall sensor"/></comp>
-  <comp ref="U15"><value>Linear Hall sensor</value><footprint>DRV5055A3DBZR</footprint><libsource lib="SOT-23-3" part="Linear Hall sensor"/></comp>
-  <comp ref="U16"><value>Linear Hall sensor</value><footprint>DRV5055A3DBZR</footprint><libsource lib="SOT-23-3" part="Linear Hall sensor"/></comp>
-  <comp ref="U17"><value>Linear Hall sensor</value><footprint>DRV5055A3DBZR</footprint><libsource lib="SOT-23-3" part="Linear Hall sensor"/></comp>
-  <comp ref="U18"><value>Linear Hall sensor</value><footprint>DRV5055A3DBZR</footprint><libsource lib="SOT-23-3" part="Linear Hall sensor"/></comp>
-  <comp ref="U19"><value>Linear Hall sensor</value><footprint>DRV5055A3DBZR</footprint><libsource lib="SOT-23-3" part="Linear Hall sensor"/></comp>
-  <comp ref="U20"><value>Linear Hall sensor</value><footprint>DRV5055A3DBZR</footprint><libsource lib="SOT-23-3" part="Linear Hall sensor"/></comp>
-  <comp ref="U21"><value>Linear Hall sensor</value><footprint>DRV5055A3DBZR</footprint><libsource lib="SOT-23-3" part="Linear Hall sensor"/></comp>
-  <comp ref="U22"><value>Linear Hall sensor</value><footprint>DRV5055A3DBZR</footprint><libsource lib="SOT-23-3" part="Linear Hall sensor"/></comp>
-  <comp ref="U23"><value>Linear Hall sensor</value><footprint>DRV5055A3DBZR</footprint><libsource lib="SOT-23-3" part="Linear Hall sensor"/></comp>
-  <comp ref="U24"><value>Linear Hall sensor</value><footprint>DRV5055A3DBZR</footprint><libsource lib="SOT-23-3" part="Linear Hall sensor"/></comp>
-  <comp ref="U25"><value>Linear Hall sensor</value><footprint>DRV5055A3DBZR</footprint><libsource lib="SOT-23-3" part="Linear Hall sensor"/></comp>
-  <comp ref="U26"><value>Linear Hall sensor</value><footprint>DRV5055A3DBZR</footprint><libsource lib="SOT-23-3" part="Linear Hall sensor"/></comp>
-  <comp ref="U27"><value>Linear Hall sensor</value><footprint>DRV5055A3DBZR</footprint><libsource lib="SOT-23-3" part="Linear Hall sensor"/></comp>
-  <comp ref="U28"><value>Linear Hall sensor</value><footprint>DRV5055A3DBZR</footprint><libsource lib="SOT-23-3" part="Linear Hall sensor"/></comp>
-  <comp ref="U29"><value>Linear Hall sensor</value><footprint>DRV5055A3DBZR</footprint><libsource lib="SOT-23-3" part="Linear Hall sensor"/></comp>
-  <comp ref="U30"><value>Linear Hall sensor</value><footprint>DRV5055A3DBZR</footprint><libsource lib="SOT-23-3" part="Linear Hall sensor"/></comp>
-  <comp ref="U31"><value>Linear Hall sensor</value><footprint>DRV5055A3DBZR</footprint><libsource lib="SOT-23-3" part="Linear Hall sensor"/></comp>
-  <comp ref="U32"><value>Linear Hall sensor</value><footprint>DRV5055A3DBZR</footprint><libsource lib="SOT-23-3" part="Linear Hall sensor"/></comp>
-  <comp ref="U33"><value>Linear Hall sensor</value><footprint>DRV5055A3DBZR</footprint><libsource lib="SOT-23-3" part="Linear Hall sensor"/></comp>
-  <comp ref="U34"><value>Linear Hall sensor</value><footprint>DRV5055A3DBZR</footprint><libsource lib="SOT-23-3" part="Linear Hall sensor"/></comp>
-  <comp ref="U35"><value>Linear Hall sensor</value><footprint>DRV5055A3DBZR</footprint><libsource lib="SOT-23-3" part="Linear Hall sensor"/></comp>
-  <comp ref="U36"><value>Linear Hall sensor</value><footprint>DRV5055A3DBZR</footprint><libsource lib="SOT-23-3" part="Linear Hall sensor"/></comp>
-  <comp ref="U37"><value>Linear Hall sensor</value><footprint>DRV5055A3DBZR</footprint><libsource lib="SOT-23-3" part="Linear Hall sensor"/></comp>
-  <comp ref="U38"><value>Linear Hall sensor</value><footprint>DRV5055A3DBZR</footprint><libsource lib="SOT-23-3" part="Linear Hall sensor"/></comp>
-  <comp ref="U39"><value>Linear Hall sensor</value><footprint>DRV5055A3DBZR</footprint><libsource lib="SOT-23-3" part="Linear Hall sensor"/></comp>
-  <comp ref="U40"><value>Linear Hall sensor</value><footprint>DRV5055A3DBZR</footprint><libsource lib="SOT-23-3" part="Linear Hall sensor"/></comp>
-  <comp ref="U41"><value>Linear Hall sensor</value><footprint>DRV5055A3DBZR</footprint><libsource lib="SOT-23-3" part="Linear Hall sensor"/></comp>
-  <comp ref="U42"><value>Linear Hall sensor</value><footprint>DRV5055A3DBZR</footprint><libsource lib="SOT-23-3" part="Linear Hall sensor"/></comp>
-  <comp ref="U43"><value>Linear Hall sensor</value><footprint>DRV5055A3DBZR</footprint><libsource lib="SOT-23-3" part="Linear Hall sensor"/></comp>
-  <comp ref="U44"><value>Linear Hall sensor</value><footprint>DRV5055A3DBZR</footprint><libsource lib="SOT-23-3" part="Linear Hall sensor"/></comp>
-  <comp ref="U45"><value>Linear Hall sensor</value><footprint>DRV5055A3DBZR</footprint><libsource lib="SOT-23-3" part="Linear Hall sensor"/></comp>
-  <comp ref="U46"><value>Linear Hall sensor</value><footprint>DRV5055A3DBZR</footprint><libsource lib="SOT-23-3" part="Linear Hall sensor"/></comp>
-  <comp ref="U47"><value>Linear Hall sensor</value><footprint>DRV5055A3DBZR</footprint><libsource lib="SOT-23-3" part="Linear Hall sensor"/></comp>
-  <comp ref="U48"><value>Linear Hall sensor</value><footprint>DRV5055A3DBZR</footprint><libsource lib="SOT-23-3" part="Linear Hall sensor"/></comp>
-  <comp ref="U49"><value>Linear Hall sensor</value><footprint>DRV5055A3DBZR</footprint><libsource lib="SOT-23-3" part="Linear Hall sensor"/></comp>
-  <comp ref="U50"><value>Linear Hall sensor</value><footprint>DRV5055A3DBZR</footprint><libsource lib="SOT-23-3" part="Linear Hall sensor"/></comp>
-  <comp ref="U51"><value>Linear Hall sensor</value><footprint>DRV5055A3DBZR</footprint><libsource lib="SOT-23-3" part="Linear Hall sensor"/></comp>
-  <comp ref="U52"><value>Linear Hall sensor</value><footprint>DRV5055A3DBZR</footprint><libsource lib="SOT-23-3" part="Linear Hall sensor"/></comp>
+  <comp ref="U1"><value>RP2040</value><footprint>RP2040</footprint><libsource lib="MCU_RaspberryPi_RP2040" part="RP2040"/></comp>
+  <comp ref="U3"><value>CD74HC4067</value><footprint>Package_SO:SOIC-24</footprint><libsource lib="74xx" part="CD74HC4067"/></comp>
+  <comp ref="U4"><value>CD74HC4067</value><footprint>Package_SO:SOIC-24</footprint><libsource lib="74xx" part="CD74HC4067"/></comp>
+  <comp ref="U5"><value>CD74HC4067</value><footprint>Package_SO:SOIC-24</footprint><libsource lib="74xx" part="CD74HC4067"/></comp>
+  <comp ref="U6"><value>DRV5055A3</value><footprint>Package_TO_SOT_SMD:SOT-23</footprint><libsource lib="Sensor_Magnetic" part="DRV5055"/></comp>
+  <comp ref="U7"><value>DRV5055A3</value><footprint>Package_TO_SOT_SMD:SOT-23</footprint><libsource lib="Sensor_Magnetic" part="DRV5055"/></comp>
+  <comp ref="U8"><value>DRV5055A3</value><footprint>Package_TO_SOT_SMD:SOT-23</footprint><libsource lib="Sensor_Magnetic" part="DRV5055"/></comp>
+  <comp ref="U9"><value>DRV5055A3</value><footprint>Package_TO_SOT_SMD:SOT-23</footprint><libsource lib="Sensor_Magnetic" part="DRV5055"/></comp>
+  <comp ref="U10"><value>DRV5055A3</value><footprint>Package_TO_SOT_SMD:SOT-23</footprint><libsource lib="Sensor_Magnetic" part="DRV5055"/></comp>
+  <comp ref="U11"><value>DRV5055A3</value><footprint>Package_TO_SOT_SMD:SOT-23</footprint><libsource lib="Sensor_Magnetic" part="DRV5055"/></comp>
+  <comp ref="U12"><value>DRV5055A3</value><footprint>Package_TO_SOT_SMD:SOT-23</footprint><libsource lib="Sensor_Magnetic" part="DRV5055"/></comp>
+  <comp ref="U13"><value>DRV5055A3</value><footprint>Package_TO_SOT_SMD:SOT-23</footprint><libsource lib="Sensor_Magnetic" part="DRV5055"/></comp>
+  <comp ref="U14"><value>DRV5055A3</value><footprint>Package_TO_SOT_SMD:SOT-23</footprint><libsource lib="Sensor_Magnetic" part="DRV5055"/></comp>
+  <comp ref="U15"><value>DRV5055A3</value><footprint>Package_TO_SOT_SMD:SOT-23</footprint><libsource lib="Sensor_Magnetic" part="DRV5055"/></comp>
+  <comp ref="U16"><value>DRV5055A3</value><footprint>Package_TO_SOT_SMD:SOT-23</footprint><libsource lib="Sensor_Magnetic" part="DRV5055"/></comp>
+  <comp ref="U17"><value>DRV5055A3</value><footprint>Package_TO_SOT_SMD:SOT-23</footprint><libsource lib="Sensor_Magnetic" part="DRV5055"/></comp>
+  <comp ref="U18"><value>DRV5055A3</value><footprint>Package_TO_SOT_SMD:SOT-23</footprint><libsource lib="Sensor_Magnetic" part="DRV5055"/></comp>
+  <comp ref="U19"><value>DRV5055A3</value><footprint>Package_TO_SOT_SMD:SOT-23</footprint><libsource lib="Sensor_Magnetic" part="DRV5055"/></comp>
+  <comp ref="U20"><value>DRV5055A3</value><footprint>Package_TO_SOT_SMD:SOT-23</footprint><libsource lib="Sensor_Magnetic" part="DRV5055"/></comp>
+  <comp ref="U21"><value>DRV5055A3</value><footprint>Package_TO_SOT_SMD:SOT-23</footprint><libsource lib="Sensor_Magnetic" part="DRV5055"/></comp>
+  <comp ref="U22"><value>DRV5055A3</value><footprint>Package_TO_SOT_SMD:SOT-23</footprint><libsource lib="Sensor_Magnetic" part="DRV5055"/></comp>
+  <comp ref="U23"><value>DRV5055A3</value><footprint>Package_TO_SOT_SMD:SOT-23</footprint><libsource lib="Sensor_Magnetic" part="DRV5055"/></comp>
+  <comp ref="U24"><value>DRV5055A3</value><footprint>Package_TO_SOT_SMD:SOT-23</footprint><libsource lib="Sensor_Magnetic" part="DRV5055"/></comp>
+  <comp ref="U25"><value>DRV5055A3</value><footprint>Package_TO_SOT_SMD:SOT-23</footprint><libsource lib="Sensor_Magnetic" part="DRV5055"/></comp>
+  <comp ref="U26"><value>DRV5055A3</value><footprint>Package_TO_SOT_SMD:SOT-23</footprint><libsource lib="Sensor_Magnetic" part="DRV5055"/></comp>
+  <comp ref="U27"><value>DRV5055A3</value><footprint>Package_TO_SOT_SMD:SOT-23</footprint><libsource lib="Sensor_Magnetic" part="DRV5055"/></comp>
+  <comp ref="U28"><value>DRV5055A3</value><footprint>Package_TO_SOT_SMD:SOT-23</footprint><libsource lib="Sensor_Magnetic" part="DRV5055"/></comp>
+  <comp ref="U29"><value>DRV5055A3</value><footprint>Package_TO_SOT_SMD:SOT-23</footprint><libsource lib="Sensor_Magnetic" part="DRV5055"/></comp>
+  <comp ref="U30"><value>DRV5055A3</value><footprint>Package_TO_SOT_SMD:SOT-23</footprint><libsource lib="Sensor_Magnetic" part="DRV5055"/></comp>
+  <comp ref="U31"><value>DRV5055A3</value><footprint>Package_TO_SOT_SMD:SOT-23</footprint><libsource lib="Sensor_Magnetic" part="DRV5055"/></comp>
+  <comp ref="U32"><value>DRV5055A3</value><footprint>Package_TO_SOT_SMD:SOT-23</footprint><libsource lib="Sensor_Magnetic" part="DRV5055"/></comp>
+  <comp ref="U33"><value>DRV5055A3</value><footprint>Package_TO_SOT_SMD:SOT-23</footprint><libsource lib="Sensor_Magnetic" part="DRV5055"/></comp>
+  <comp ref="U34"><value>DRV5055A3</value><footprint>Package_TO_SOT_SMD:SOT-23</footprint><libsource lib="Sensor_Magnetic" part="DRV5055"/></comp>
+  <comp ref="U35"><value>DRV5055A3</value><footprint>Package_TO_SOT_SMD:SOT-23</footprint><libsource lib="Sensor_Magnetic" part="DRV5055"/></comp>
+  <comp ref="U36"><value>DRV5055A3</value><footprint>Package_TO_SOT_SMD:SOT-23</footprint><libsource lib="Sensor_Magnetic" part="DRV5055"/></comp>
+  <comp ref="U37"><value>DRV5055A3</value><footprint>Package_TO_SOT_SMD:SOT-23</footprint><libsource lib="Sensor_Magnetic" part="DRV5055"/></comp>
+  <comp ref="U38"><value>DRV5055A3</value><footprint>Package_TO_SOT_SMD:SOT-23</footprint><libsource lib="Sensor_Magnetic" part="DRV5055"/></comp>
+  <comp ref="U39"><value>DRV5055A3</value><footprint>Package_TO_SOT_SMD:SOT-23</footprint><libsource lib="Sensor_Magnetic" part="DRV5055"/></comp>
+  <comp ref="U40"><value>DRV5055A3</value><footprint>Package_TO_SOT_SMD:SOT-23</footprint><libsource lib="Sensor_Magnetic" part="DRV5055"/></comp>
+  <comp ref="U41"><value>DRV5055A3</value><footprint>Package_TO_SOT_SMD:SOT-23</footprint><libsource lib="Sensor_Magnetic" part="DRV5055"/></comp>
+  <comp ref="U42"><value>DRV5055A3</value><footprint>Package_TO_SOT_SMD:SOT-23</footprint><libsource lib="Sensor_Magnetic" part="DRV5055"/></comp>
+  <comp ref="U43"><value>DRV5055A3</value><footprint>Package_TO_SOT_SMD:SOT-23</footprint><libsource lib="Sensor_Magnetic" part="DRV5055"/></comp>
+  <comp ref="U44"><value>DRV5055A3</value><footprint>Package_TO_SOT_SMD:SOT-23</footprint><libsource lib="Sensor_Magnetic" part="DRV5055"/></comp>
+  <comp ref="U45"><value>DRV5055A3</value><footprint>Package_TO_SOT_SMD:SOT-23</footprint><libsource lib="Sensor_Magnetic" part="DRV5055"/></comp>
+  <comp ref="U46"><value>DRV5055A3</value><footprint>Package_TO_SOT_SMD:SOT-23</footprint><libsource lib="Sensor_Magnetic" part="DRV5055"/></comp>
+  <comp ref="U47"><value>DRV5055A3</value><footprint>Package_TO_SOT_SMD:SOT-23</footprint><libsource lib="Sensor_Magnetic" part="DRV5055"/></comp>
+  <comp ref="U48"><value>DRV5055A3</value><footprint>Package_TO_SOT_SMD:SOT-23</footprint><libsource lib="Sensor_Magnetic" part="DRV5055"/></comp>
+  <comp ref="U49"><value>DRV5055A3</value><footprint>Package_TO_SOT_SMD:SOT-23</footprint><libsource lib="Sensor_Magnetic" part="DRV5055"/></comp>
+  <comp ref="U50"><value>DRV5055A3</value><footprint>Package_TO_SOT_SMD:SOT-23</footprint><libsource lib="Sensor_Magnetic" part="DRV5055"/></comp>
+  <comp ref="U51"><value>DRV5055A3</value><footprint>Package_TO_SOT_SMD:SOT-23</footprint><libsource lib="Sensor_Magnetic" part="DRV5055"/></comp>
+  <comp ref="U52"><value>DRV5055A3</value><footprint>Package_TO_SOT_SMD:SOT-23</footprint><libsource lib="Sensor_Magnetic" part="DRV5055"/></comp>
  </components>
  <nets>
-  <net code="1" name="+3V3">
+  <net code="1" name="+3V3_SENSOR">
    <node ref="U6" pin="1" pinfunction="" pintype="passive"/>
    <node ref="U7" pin="1" pinfunction="" pintype="passive"/>
    <node ref="U8" pin="1" pinfunction="" pintype="passive"/>
