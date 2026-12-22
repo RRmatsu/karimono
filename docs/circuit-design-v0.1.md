@@ -162,8 +162,9 @@ USBはRP2040専用USB端子を使う。GPIO割当はRP2040裸チップの候補�
 | Radc1-Radc3 | 100Ω | 3 | ADCフィルタ候補 |
 | Cadc1-Cadc3 | 1nF | 3 | ADCフィルタ候補 |
 | Csensor | 100nF | 47 | +3V3_SENSORの各センサー近傍 |
-| C_PWR_IN | 1uF | 1 | TPS22918 VIN近傍 |
-| C_PWR_OUT | 10uF | 1 | +3V3_SENSOR出力のバルク容量候補 |
+| C_PWR_IN | 47uF X7R 10V | 2 | TPS22918 VIN近傍。DCバイアス後の実効容量を確認 |
+| C_PWR_OUT | 1uF X7R | 1 | +3V3_SENSOR出力。センサー近傍容量と合算して評価 |
+| C_PWR_CT | 470pF C0G | 1 | TPS22918 CT立上り時間設定候補 |
 | Cdec | 各種 | 複数 | MCU/Flash/LDOの推奨値に従う |
 | SW1 | BOOTSEL | 1 | 実装またはテストパッド |
 | SW2 | RESET | 1 | 実装またはテストパッド |
