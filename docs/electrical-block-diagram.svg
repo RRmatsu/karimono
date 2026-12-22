@@ -11,7 +11,7 @@ text{font-family:Arial,"Noto Sans JP",sans-serif;fill:#17202a}
 </style></defs>
 <rect width="1200" height="720" fill="#fff"/>
 <text class="title" x="48" y="52">karimono — 電気設計ブロック図（初期案）</text>
-<text class="sub" x="48" y="82">47キー / Gateron磁気式スイッチ / アナログHall検出 / USB有線</text>
+<text class="sub" x="48" y="82">46キー / Gateron磁気式スイッチ / アナログHall検出 / USB有線</text>
 
 <rect class="sensor" x="48" y="145" width="250" height="150"/>
 <text class="label" x="173" y="180" text-anchor="middle">キーごとの磁気検出</text>
