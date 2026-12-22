@@ -5,12 +5,15 @@ on:
     paths:
       - "firmware/**"
       - "hardware/**"
+      - "tools/**"
       - "docs/key-layout-draft.csv"
       - ".github/workflows/firmware-build.yml"
       - ".github/workflows/release-firmware.yml"
   pull_request:
     paths:
       - "firmware/**"
+      - "hardware/**"
+      - "tools/**"
       - ".github/workflows/firmware-build.yml"
   workflow_dispatch:
 
@@ -31,7 +34,9 @@ jobs:
         run: python3 firmware/tests/test_keymap_layout.py
       - name: USB電源シーケンステスト
         run: python3 firmware/tests/test_usb_power_sequence.py
-      - name: Rapid Trigger単体テスト
+      - name: PC更新ツール安全性テスト
+        run: python3 tools/tests/test_karimono_update.py
+      - name: Rapid Trigger・校正・キーマップ単体テスト
         run: |
           cc -std=c11 -Wall -Wextra -Werror -Ifirmware/include firmware/src/rt_engine.c firmware/tests/test_rt_engine.c -o /tmp/test_rt_engine
           /tmp/test_rt_engine
@@ -46,23 +51,19 @@ jobs:
     steps:
       - name: ソース取得
         uses: actions/checkout@v4
-
       - name: ビルドツール導入
         run: |
           sudo apt-get update
           sudo apt-get install -y cmake gcc-arm-none-eabi libnewlib-arm-none-eabi build-essential
-
       - name: Raspberry Pi Pico SDK取得
         run: |
           git clone --depth 1 --branch 2.1.1 https://github.com/raspberrypi/pico-sdk.git "$RUNNER_TEMP/pico-sdk"
           git -C "$RUNNER_TEMP/pico-sdk" submodule update --init
-
       - name: RP2040 UF2ビルド
         run: |
           export PICO_SDK_PATH="$RUNNER_TEMP/pico-sdk"
           cmake -S firmware -B build -DPICO_SDK_PATH="$PICO_SDK_PATH" -DPICO_BOARD=pico
           cmake --build build --parallel
-
       - name: UF2成果物を保存
         uses: actions/upload-artifact@v4
         with:
