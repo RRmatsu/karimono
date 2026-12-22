@@ -1,6 +1,4 @@
 source_ref,source_pin,net,destination_ref,destination_pin,notes
-U1,46 USB_DM,USB_DM,J1,A7/B7 D-,USB-C receptacle D- pins joined
-U1,47 USB_DP,USB_DP,J1,A6/B6 D+,USB-C receptacle D+ pins joined
 J1,A4/A9/B4/B9 VBUS,+5V_USB,F1,1,USB VBUS input
 F1,2,+5V_PROTECTED,U53,IN,3.3V regulator input; regulator topology/part pending
 U1,1/10/22/33/42 IOVDD,+3V3_MAIN,POWER,+3V3,RP2040 digital IO supply pins
@@ -32,7 +30,9 @@ RCC1,1,USB_CC1,J1,CC1,5.1k pull-down to GND
 RCC1,2,GND,POWER,GND,USB-C sink/device Rd
 RCC2,1,USB_CC2,J1,CC2,5.1k pull-down to GND
 RCC2,2,GND,POWER,GND,USB-C sink/device Rd
-RUSB1,1,USB_DP_RAW,U1,47 USB_DP,27 ohm series resistor placement
 RUSB1,2,USB_DP,J1,A6/B6 D+,27 ohm series resistor placement
-RUSB2,1,USB_DM_RAW,U1,46 USB_DM,27 ohm series resistor placement
 RUSB2,2,USB_DM,J1,A7/B7 D-,27 ohm series resistor placement
+RUSB1,1,USB_DP_RAW,U1,47 USB_DP,27 ohm series resistor MCU side
+RUSB1,2,USB_DP,J1,A6/B6 D+,27 ohm series resistor connector side
+RUSB2,1,USB_DM_RAW,U1,46 USB_DM,27 ohm series resistor MCU side
+RUSB2,2,USB_DM,J1,A7/B7 D-,27 ohm series resistor connector side
