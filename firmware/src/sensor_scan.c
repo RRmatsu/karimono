@@ -30,6 +30,8 @@ enum {
     PIN_MUX_EN = 6
 };
 
+static bool mux_enabled;
+
 static void mux_set_address(uint8_t address) {
     gpio_put(PIN_MUX_S0, (address >> 0) & 1u);
     gpio_put(PIN_MUX_S1, (address >> 1) & 1u);
@@ -50,12 +52,22 @@ void sensor_scan_init(void) {
     adc_gpio_init(27); /* ADC1 / MUX2 SIG */
     adc_gpio_init(28); /* ADC2 / MUX3 SIG */
 
-    /* MUX_EN はアクティブHIGH無効。初期化完了後に有効化する。 */
-    gpio_put(PIN_MUX_EN, 0);
+    /* MUX_EN はアクティブHIGH無効。USB列挙後の電源投入まで無効を維持。 */
+    gpio_put(PIN_MUX_EN, 1);
+    mux_enabled = false;
+}
+
+void sensor_scan_enable(bool enabled) {
+    mux_enabled = enabled;
+    gpio_put(PIN_MUX_EN, enabled ? 0 : 1);
 }
 
 void sensor_scan_read(sensor_frame_t *frame) {
     if (!frame) return;
+    if (!mux_enabled) {
+        for (uint8_t key = 0; key < KARIMONO_KEY_COUNT; ++key) frame->raw[key] = 0;
+        return;
+    }
 
     for (uint8_t channel = 0; channel < 16; ++channel) {
         mux_set_address(channel);
