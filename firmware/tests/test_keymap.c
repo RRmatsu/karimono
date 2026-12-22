@@ -8,7 +8,7 @@ int main(void) {
     uint8_t keys[6] = {0};
 
     pressed[0] = true;  /* ESC */
-    pressed[40] = true; /* LSHIFT */
+    pressed[32] = true; /* LSHIFT */
     pressed[12] = true; /* Q */
     keymap_build_report(pressed, &modifier, keys);
     assert(modifier == 0x02);
@@ -16,8 +16,8 @@ int main(void) {
     assert(keys[1] == 0x14);
 
     for (unsigned i = 0; i < KARIMONO_KEY_COUNT; ++i) pressed[i] = false;
-    pressed[43] = true; /* LCTRL */
-    pressed[44] = true; /* LWIN */
+    pressed[41] = true; /* LCTRL */
+    pressed[42] = true; /* LWIN */
     keymap_build_report(pressed, &modifier, keys);
     assert(modifier == 0x09);
     assert(keys[0] == 0);
