@@ -69,7 +69,7 @@ CD74HC4067のHCタイプの推奨電源範囲は2〜6Vであり、3.3V動作に�
 - S3 → GPIO5
 - MUX_EN → GPIO6
 
-ENはアクティブHIGHで全スイッチ無効となるため、10kΩで3.3Vへプルアップし、起動時は無効状態にする。ファームウェア初期化後にGPIO6をLOWにして有効化する。S0〜S3は各10kΩでGNDへプルダウンし、起動中のアドレスを安定させる。
+ENはアクティブHIGHで全スイッチ無効となるため、10kΩで+3V3_SENSORへプルアップし、センサー電源が入った直後も無効状態にする。USB列挙前はセンサー電源自体をOFFにする。ファームウェア初期化後にGPIO6をLOWにして有効化する。S0〜S3は各10kΩでGNDへプルダウンし、起動中のアドレスを安定させる。
 
 MUX1 ch0〜15、MUX2 ch0〜15、MUX3 ch0〜14を使用する。未使用MUX3 ch15は割り当てない。
 
@@ -129,6 +129,7 @@ RP2040 QFN-56の実端子番号は `hardware/mcu-pin-assignment.csv` に記載�
 | GPIO5 | MUX S3 |
 | GPIO6 | MUX_EN |
 | GPIO7 | ステータスLED（任意） |
+| GPIO8 | SENSOR_PWR_EN（TPS22918 ON） |
 | GPIO8 | SENSOR_PWR_EN（TPS22918 ON） |
 | GPIO26 / ADC0 | MUX1 SIG |
 | GPIO27 / ADC1 | MUX2 SIG |
