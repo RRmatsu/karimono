@@ -35,7 +35,7 @@ DRV5055は3.3V/5V動作、VCC/2を静止出力とするアナログHallセンサ
 ### 3.2 センサー配線
 
 各キーのDRV5055:
-- VCC → +3V3
+- VCC → +3V3_SENSOR
 - GND → GND
 - VOUT → 対応するCD74HC4067のCx入力
 
@@ -46,7 +46,7 @@ DRV5055は3.3V/5V動作、VCC/2を静止出力とするアナログHallセンサ
 ### 4.1 部品と接続
 
 CD74HC4067 ×3（24ピン版の端子番号は `hardware/ic-pinout-reference.md` 参照）:
-- pin 24 VCC → +3V3（各ICに100nFを近接配置）
+- pin 24 VCC → +3V3_SENSOR（各ICに100nFを近接配置）
 - pin 12 GND → GND
 - pin 10 S0 / pin 11 S1 / pin 14 S2 / pin 13 S3 → 3個共通のMCU GPIO
 - pin 15 E → 3個共通のMUX_EN信号（HIGHで無効、LOWで有効）
@@ -59,7 +59,7 @@ CD74HC4067 ×3（24ピン版の端子番号は `hardware/ic-pinout-reference.md`
 | MUX2 | RP2040 GPIO27 / ADC1 | 16 |
 | MUX3 | RP2040 GPIO28 / ADC2 | 15 |
 
-CD74HC4067のHCタイプの推奨電源範囲は2〜6Vであり、3.3V動作に対応する。ENはHIGHで全チャネルが無効になる。MUXとセンサーを同じ3.3V系に置き、アナログ信号が電源レールを超えないようにする。
+CD74HC4067のHCタイプの推奨電源範囲は2〜6Vであり、3.3V動作に対応する。ENはHIGHで全チャネルが無効になる。MUXとセンサーはTPS22918経由の+3V3_SENSORで給電し、USB列挙完了後に電源投入する。アナログ信号がRP2040 ADCの電源レールを超えないようにする。
 
 ### 4.2 MUX制御
 
@@ -109,9 +109,12 @@ USB-Cコネクタはユーザー指定どおりESC・数字列の上側に置く
 ### 5.3 電源
 
 - VBUS 5Vに入力保護（リセッタブルヒューズ候補）を設ける。
-- 5Vから3.3V LDOで+3V3を生成する。
+- 5Vから3.3V LDOで+3V3_MAINを生成する。
+- TPS22918DBVRを+3V3_MAINと+3V3_SENSORの間に置き、GPIO8でセンサー/MUX電源を制御する。
+- USB列挙完了前はセンサー電源をOFFにし、`tud_mounted()`確認後にONにする。GPIO8には100kΩプルダウンを設ける。
+- TPS22918のVIN-GND間に1uF以上を配置。VOUT側の容量とCT端子は立上り時間・突入電流を考慮して決める。
 - DRV5055A3は3.3V時にtyp 2mA、max 4mAのため、47個分で約94〜188mA。これにMUX3個、RP2040、Flash、USB周辺回路の消費を加算する。LDOはセンサー47個、MUX3個、RP2040、Flashを含む負荷電流と熱損失を満たすものを選ぶ。500mAクラスを初期候補とするが、全負荷・USB供給条件を積算して最終決定する。
-- +3V3はセンサー/MUX/MCUへ分配し、アナログセンサー電源には各IC近傍のデカップリングを配置する。
+- +3V3_MAINはMCU/Flashへ分配し、+3V3_SENSORは47個のセンサーと3個のMUXへ分配する。各IC近傍にデカップリングを配置する。
 - USB VBUSと3.3Vを混同しない。ADC入力へ5Vを入れない。
 
 RP2040 QFN-56の実端子番号は `hardware/mcu-pin-assignment.csv` に記載。GPIO2〜GPIO6はpin 4〜8、GPIO26〜GPIO28はpin 38〜40。RP2040のADCは単一変換器を内部MUXで切り替える方式であり、GPIO26〜28の3入力を同時変換するものではない。
@@ -126,6 +129,7 @@ RP2040 QFN-56の実端子番号は `hardware/mcu-pin-assignment.csv` に記載�
 | GPIO5 | MUX S3 |
 | GPIO6 | MUX_EN |
 | GPIO7 | ステータスLED（任意） |
+| GPIO8 | SENSOR_PWR_EN（TPS22918 ON） |
 | GPIO26 / ADC0 | MUX1 SIG |
 | GPIO27 / ADC1 | MUX2 SIG |
 | GPIO28 / ADC2 | MUX3 SIG |
@@ -146,15 +150,19 @@ USBはRP2040専用USB端子を使う。GPIO割当はRP2040裸チップの候補�
 | U6-U52 | DRV5055A3 | 47 | 磁束/配置試験前の候補 |
 | J1 | USB Type-C receptacle | 1 | USB2.0 device対応 |
 | U53 | NCP1117ST33T3G 3.3V LDO | 1 | 1A SOT-223候補。熱設計を要確認 |
+| U54 | TPS22918DBVR load switch | 1 | USB列挙後に+3V3_SENSORを投入 |
 | D1 | USB D+/D− ESD protector | 1 | 低容量品 |
 | F1 | Resettable fuse | 1 | 電流定格未確定 |
 | Rcc1/Rcc2 | 5.1kΩ | 2 | CC pull-down |
 | Rusb1/Rusb2 | 27Ω | 2 | USB直列 |
-| Rmux_en | 10kΩ | 1 | MUX_EN pull-up |
+| Rmux_en | 10kΩ | 1 | +3V3_SENSORへのMUX_EN pull-up |
+| R_PWR_EN | 100kΩ | 1 | GPIO8 pulldown、電源起動時OFF |
 | Rs0-Rs3 | 10kΩ | 4 | MUXアドレスpull-down |
 | Radc1-Radc3 | 100Ω | 3 | ADCフィルタ候補 |
 | Cadc1-Cadc3 | 1nF | 3 | ADCフィルタ候補 |
-| Csensor | 100nF | 47 | センサー近傍 |
+| Csensor | 100nF | 47 | +3V3_SENSORの各センサー近傍 |
+| C_PWR_IN | 1uF | 1 | TPS22918 VIN近傍 |
+| C_PWR_OUT | 10uF | 1 | +3V3_SENSOR出力のバルク容量候補 |
 | Cdec | 各種 | 複数 | MCU/Flash/LDOの推奨値に従う |
 | SW1 | BOOTSEL | 1 | 実装またはテストパッド |
 | SW2 | RESET | 1 | 実装またはテストパッド |
@@ -164,7 +172,7 @@ USBはRP2040専用USB端子を使う。GPIO割当はRP2040裸チップの候補�
 1. KS-20の実寸・端子配置・磁石位置をメーカー図面で確定する。
 2. KS-20対応のホットスワップソケット/接点部品の型番とフットプリントを確定する。一般的なMX機械式スイッチ用ソケットが使えるとは仮定しない。
 3. DRV5055A3の検出軸とKS-20の磁束方向、距離、ストローク全域の出力を実測する。A3/A4等の選択を確定する。
-4. 47個のセンサー電流を積算し、LDOの熱・USB電流予算を確定する。
+4. 47個のセンサー電流を積算し、LDOの熱・USB列挙前後の電流予算を確定する。
 5. MUX切替後の整定時間、ADCノイズ、全キー走査周期を試作で測定する。
 6. KiCadシンボル/フットプリントとERC/DRCを確認し、製造用Gerberを生成する。
 
@@ -175,3 +183,5 @@ USBはRP2040専用USB端子を使う。GPIO割当はRP2040裸チップの候補�
 - IC端子番号対応表: `hardware/ic-pinout-reference.md`
 - TI CD74HC4067製品情報/データシート: https://www.ti.com/product/CD74HC4067
 - RP2040データシート: https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf
+
+電源シーケンス詳細: `hardware/sensor-power-sequencing.md`。
