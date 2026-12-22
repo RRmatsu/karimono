@@ -16,11 +16,11 @@
 | MUX1 SIG | RP2040 GPIO26 / ADC0 |
 | MUX2 SIG | RP2040 GPIO27 / ADC1 |
 | MUX3 SIG | RP2040 GPIO28 / ADC2 |
-| S0〜S3 | 3個のMUXで共有する4本のGPIO |
-| EN | 各MUXの有効制御。必要なら共通制御 |
+| S0〜S3 | GPIO2〜GPIO5で共有 |
+| EN | GPIO6で3個共通制御 |
 | VCC/GND | センサーとMUXの電源設計に従う |
 
-GPIO26〜28はRP2040のADC入力候補。S0〜S3およびENのGPIO番号は、USB・デバッグ・ブート・その他の周辺回路との競合を確認してから確定する。
+GPIO26〜28はRP2040のADC入力候補。S0〜S3はGPIO2〜GPIO5、ENはGPIO6に割り当てる。RP2040 QFN-56の物理端子番号は `hardware/mcu-pin-assignment.csv` を参照する。
 
 ## 走査方式
 
