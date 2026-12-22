@@ -1,9 +1,11 @@
 #include "pico/stdlib.h"
 #include "sensor_scan.h"
+#include "sensor_calibration.h"
 #include "rt_engine.h"
 
 int main(void) {
     sensor_scan_init();
+    sensor_calibration_reset();
     rt_engine_init();
 
     sensor_frame_t frame = {0};
