@@ -12,6 +12,16 @@ on:
   workflow_dispatch:
 
 jobs:
+  host-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: ソース取得
+        uses: actions/checkout@v4
+      - name: Rapid Trigger単体テスト
+        run: |
+          cc -std=c11 -Wall -Wextra -Werror -Ifirmware/include firmware/src/rt_engine.c firmware/tests/test_rt_engine.c -o /tmp/test_rt_engine
+          /tmp/test_rt_engine
+
   rp2040:
     runs-on: ubuntu-latest
     steps:
