@@ -16,6 +16,7 @@ on:
 jobs:
   host-tests:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: ソース取得
         uses: actions/checkout@v4
@@ -40,6 +41,7 @@ jobs:
 
   rp2040:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: ソース取得
         uses: actions/checkout@v4
