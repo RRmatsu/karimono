@@ -1,0 +1,166 @@
+source_ref,source_pin,net,destination_ref,destination_pin,notes
+U6,VCC,+3V3,POWER,+3V3,ESC Hall sensor supply
+U6,GND,GND,POWER,GND,ESC Hall sensor ground
+U6,VOUT,ESC_SENSE,U3,X0,ESC analog signal
+U7,VCC,+3V3,POWER,+3V3,N1 Hall sensor supply
+U7,GND,GND,POWER,GND,N1 Hall sensor ground
+U7,VOUT,N1_SENSE,U4,X0,N1 analog signal
+U8,VCC,+3V3,POWER,+3V3,N2 Hall sensor supply
+U8,GND,GND,POWER,GND,N2 Hall sensor ground
+U8,VOUT,N2_SENSE,U5,X0,N2 analog signal
+U9,VCC,+3V3,POWER,+3V3,N3 Hall sensor supply
+U9,GND,GND,POWER,GND,N3 Hall sensor ground
+U9,VOUT,N3_SENSE,U3,X1,N3 analog signal
+U10,VCC,+3V3,POWER,+3V3,N4 Hall sensor supply
+U10,GND,GND,POWER,GND,N4 Hall sensor ground
+U10,VOUT,N4_SENSE,U4,X1,N4 analog signal
+U11,VCC,+3V3,POWER,+3V3,N5 Hall sensor supply
+U11,GND,GND,POWER,GND,N5 Hall sensor ground
+U11,VOUT,N5_SENSE,U5,X1,N5 analog signal
+U12,VCC,+3V3,POWER,+3V3,N6 Hall sensor supply
+U12,GND,GND,POWER,GND,N6 Hall sensor ground
+U12,VOUT,N6_SENSE,U3,X2,N6 analog signal
+U13,VCC,+3V3,POWER,+3V3,N7 Hall sensor supply
+U13,GND,GND,POWER,GND,N7 Hall sensor ground
+U13,VOUT,N7_SENSE,U4,X2,N7 analog signal
+U14,VCC,+3V3,POWER,+3V3,N8 Hall sensor supply
+U14,GND,GND,POWER,GND,N8 Hall sensor ground
+U14,VOUT,N8_SENSE,U5,X2,N8 analog signal
+U15,VCC,+3V3,POWER,+3V3,N9 Hall sensor supply
+U15,GND,GND,POWER,GND,N9 Hall sensor ground
+U15,VOUT,N9_SENSE,U3,X3,N9 analog signal
+U16,VCC,+3V3,POWER,+3V3,N0 Hall sensor supply
+U16,GND,GND,POWER,GND,N0 Hall sensor ground
+U16,VOUT,N0_SENSE,U4,X3,N0 analog signal
+U17,VCC,+3V3,POWER,+3V3,TAB Hall sensor supply
+U17,GND,GND,POWER,GND,TAB Hall sensor ground
+U17,VOUT,TAB_SENSE,U5,X3,TAB analog signal
+U18,VCC,+3V3,POWER,+3V3,Q Hall sensor supply
+U18,GND,GND,POWER,GND,Q Hall sensor ground
+U18,VOUT,Q_SENSE,U3,X4,Q analog signal
+U19,VCC,+3V3,POWER,+3V3,W Hall sensor supply
+U19,GND,GND,POWER,GND,W Hall sensor ground
+U19,VOUT,W_SENSE,U4,X4,W analog signal
+U20,VCC,+3V3,POWER,+3V3,E Hall sensor supply
+U20,GND,GND,POWER,GND,E Hall sensor ground
+U20,VOUT,E_SENSE,U5,X4,E analog signal
+U21,VCC,+3V3,POWER,+3V3,R Hall sensor supply
+U21,GND,GND,POWER,GND,R Hall sensor ground
+U21,VOUT,R_SENSE,U3,X5,R analog signal
+U22,VCC,+3V3,POWER,+3V3,T Hall sensor supply
+U22,GND,GND,POWER,GND,T Hall sensor ground
+U22,VOUT,T_SENSE,U4,X5,T analog signal
+U23,VCC,+3V3,POWER,+3V3,Y Hall sensor supply
+U23,GND,GND,POWER,GND,Y Hall sensor ground
+U23,VOUT,Y_SENSE,U5,X5,Y analog signal
+U24,VCC,+3V3,POWER,+3V3,U Hall sensor supply
+U24,GND,GND,POWER,GND,U Hall sensor ground
+U24,VOUT,U_SENSE,U3,X6,U analog signal
+U25,VCC,+3V3,POWER,+3V3,I Hall sensor supply
+U25,GND,GND,POWER,GND,I Hall sensor ground
+U25,VOUT,I_SENSE,U4,X6,I analog signal
+U26,VCC,+3V3,POWER,+3V3,O Hall sensor supply
+U26,GND,GND,POWER,GND,O Hall sensor ground
+U26,VOUT,O_SENSE,U5,X6,O analog signal
+U27,VCC,+3V3,POWER,+3V3,P Hall sensor supply
+U27,GND,GND,POWER,GND,P Hall sensor ground
+U27,VOUT,P_SENSE,U3,X7,P analog signal
+U28,VCC,+3V3,POWER,+3V3,CAPS Hall sensor supply
+U28,GND,GND,POWER,GND,CAPS Hall sensor ground
+U28,VOUT,CAPS_SENSE,U4,X7,CAPS analog signal
+U29,VCC,+3V3,POWER,+3V3,A Hall sensor supply
+U29,GND,GND,POWER,GND,A Hall sensor ground
+U29,VOUT,A_SENSE,U5,X7,A analog signal
+U30,VCC,+3V3,POWER,+3V3,S Hall sensor supply
+U30,GND,GND,POWER,GND,S Hall sensor ground
+U30,VOUT,S_SENSE,U3,X8,S analog signal
+U31,VCC,+3V3,POWER,+3V3,D Hall sensor supply
+U31,GND,GND,POWER,GND,D Hall sensor ground
+U31,VOUT,D_SENSE,U4,X8,D analog signal
+U32,VCC,+3V3,POWER,+3V3,F Hall sensor supply
+U32,GND,GND,POWER,GND,F Hall sensor ground
+U32,VOUT,F_SENSE,U5,X8,F analog signal
+U33,VCC,+3V3,POWER,+3V3,G Hall sensor supply
+U33,GND,GND,POWER,GND,G Hall sensor ground
+U33,VOUT,G_SENSE,U3,X9,G analog signal
+U34,VCC,+3V3,POWER,+3V3,H Hall sensor supply
+U34,GND,GND,POWER,GND,H Hall sensor ground
+U34,VOUT,H_SENSE,U4,X9,H analog signal
+U35,VCC,+3V3,POWER,+3V3,J Hall sensor supply
+U35,GND,GND,POWER,GND,J Hall sensor ground
+U35,VOUT,J_SENSE,U5,X9,J analog signal
+U36,VCC,+3V3,POWER,+3V3,K Hall sensor supply
+U36,GND,GND,POWER,GND,K Hall sensor ground
+U36,VOUT,K_SENSE,U3,X10,K analog signal
+U37,VCC,+3V3,POWER,+3V3,L Hall sensor supply
+U37,GND,GND,POWER,GND,L Hall sensor ground
+U37,VOUT,L_SENSE,U4,X10,L analog signal
+U38,VCC,+3V3,POWER,+3V3,LSHIFT Hall sensor supply
+U38,GND,GND,POWER,GND,LSHIFT Hall sensor ground
+U38,VOUT,LSHIFT_SENSE,U5,X10,LSHIFT analog signal
+U39,VCC,+3V3,POWER,+3V3,Z Hall sensor supply
+U39,GND,GND,POWER,GND,Z Hall sensor ground
+U39,VOUT,Z_SENSE,U3,X11,Z analog signal
+U40,VCC,+3V3,POWER,+3V3,X Hall sensor supply
+U40,GND,GND,POWER,GND,X Hall sensor ground
+U40,VOUT,X_SENSE,U4,X11,X analog signal
+U41,VCC,+3V3,POWER,+3V3,C Hall sensor supply
+U41,GND,GND,POWER,GND,C Hall sensor ground
+U41,VOUT,C_SENSE,U5,X11,C analog signal
+U42,VCC,+3V3,POWER,+3V3,V Hall sensor supply
+U42,GND,GND,POWER,GND,V Hall sensor ground
+U42,VOUT,V_SENSE,U3,X12,V analog signal
+U43,VCC,+3V3,POWER,+3V3,B Hall sensor supply
+U43,GND,GND,POWER,GND,B Hall sensor ground
+U43,VOUT,B_SENSE,U4,X12,B analog signal
+U44,VCC,+3V3,POWER,+3V3,N Hall sensor supply
+U44,GND,GND,POWER,GND,N Hall sensor ground
+U44,VOUT,N_SENSE,U5,X12,N analog signal
+U45,VCC,+3V3,POWER,+3V3,M Hall sensor supply
+U45,GND,GND,POWER,GND,M Hall sensor ground
+U45,VOUT,M_SENSE,U3,X13,M analog signal
+U46,VCC,+3V3,POWER,+3V3,ENTER Hall sensor supply
+U46,GND,GND,POWER,GND,ENTER Hall sensor ground
+U46,VOUT,ENTER_SENSE,U4,X13,ENTER analog signal
+U47,VCC,+3V3,POWER,+3V3,LCTRL Hall sensor supply
+U47,GND,GND,POWER,GND,LCTRL Hall sensor ground
+U47,VOUT,LCTRL_SENSE,U5,X13,LCTRL analog signal
+U48,VCC,+3V3,POWER,+3V3,LWIN Hall sensor supply
+U48,GND,GND,POWER,GND,LWIN Hall sensor ground
+U48,VOUT,LWIN_SENSE,U3,X14,LWIN analog signal
+U49,VCC,+3V3,POWER,+3V3,LALT Hall sensor supply
+U49,GND,GND,POWER,GND,LALT Hall sensor ground
+U49,VOUT,LALT_SENSE,U4,X14,LALT analog signal
+U50,VCC,+3V3,POWER,+3V3,SPACE Hall sensor supply
+U50,GND,GND,POWER,GND,SPACE Hall sensor ground
+U50,VOUT,SPACE_SENSE,U5,X14,SPACE analog signal
+U51,VCC,+3V3,POWER,+3V3,RIGHT1 Hall sensor supply
+U51,GND,GND,POWER,GND,RIGHT1 Hall sensor ground
+U51,VOUT,RIGHT1_SENSE,U3,X15,RIGHT1 analog signal
+U52,VCC,+3V3,POWER,+3V3,RIGHT2 Hall sensor supply
+U52,GND,GND,POWER,GND,RIGHT2 Hall sensor ground
+U52,VOUT,RIGHT2_SENSE,U4,X15,RIGHT2 analog signal
+U3,Z,MUX1_SIG,RP2040,GPIO26_ADC0,MUX1 analog output
+U4,Z,MUX2_SIG,RP2040,GPIO27_ADC1,MUX2 analog output
+U5,Z,MUX3_SIG,RP2040,GPIO28_ADC2,MUX3 analog output
+U3,S0,MUX_S0,RP2040,GPIO2,Shared address line
+U4,S0,MUX_S0,RP2040,GPIO2,Shared address line
+U5,S0,MUX_S0,RP2040,GPIO2,Shared address line
+U3,S1,MUX_S1,RP2040,GPIO3,Shared address line
+U4,S1,MUX_S1,RP2040,GPIO3,Shared address line
+U5,S1,MUX_S1,RP2040,GPIO3,Shared address line
+U3,S2,MUX_S2,RP2040,GPIO4,Shared address line
+U4,S2,MUX_S2,RP2040,GPIO4,Shared address line
+U5,S2,MUX_S2,RP2040,GPIO4,Shared address line
+U3,S3,MUX_S3,RP2040,GPIO5,Shared address line
+U4,S3,MUX_S3,RP2040,GPIO5,Shared address line
+U5,S3,MUX_S3,RP2040,GPIO5,Shared address line
+U3,E,MUX_EN,RP2040,GPIO6,Active HIGH disables all channels
+U3,VCC,+3V3,POWER,+3V3,Analog mux supply
+U3,GND,GND,POWER,GND,Analog mux ground
+U4,E,MUX_EN,RP2040,GPIO6,Active HIGH disables all channels
+U4,VCC,+3V3,POWER,+3V3,Analog mux supply
+U4,GND,GND,POWER,GND,Analog mux ground
+U5,E,MUX_EN,RP2040,GPIO6,Active HIGH disables all channels
+U5,VCC,+3V3,POWER,+3V3,Analog mux supply
+U5,GND,GND,POWER,GND,Analog mux ground
