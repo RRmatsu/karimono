@@ -69,7 +69,7 @@ U53はRP2040最小設計例で使われるNCP1117ST33T3G（SOT-223、1A）を候
 - RUNにリセットスイッチ（またはテストパッド）を設ける。
 - BOOTSELはFlashのQSPI_SS_Nを起動時にGNDへ引ける構成とし、押しボタンまたはテストパッドを設ける。
 - SWDIO、SWCLK、GND、3V3のデバッグパッドを設ける。
-- GPIO2〜GPIO6、GPIO26〜GPIO28は現行MUX割当を維持する。
+- GPIO2〜GPIO6、GPIO26〜GPIO28は現行MUX割当を維持し、GPIO8をTPS22918のSENSOR_PWR_ENへ使用する。
 
 ## 設計の注意
 
