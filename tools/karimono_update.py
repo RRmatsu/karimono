@@ -44,7 +44,7 @@ def http_get(url):
 
 
 def parse_version(value):
-    match = re.fullmatch(r"v?(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:[-+]([0-9A-Za-z.-]+))?", value)
+    match = re.fullmatch(r"v?(0|[1-9]\d*)\\.(0|[1-9]\d*)\\.(0|[1-9]\d*)(?:[-+]([0-9A-Za-z.-]+))?", value)
     if not match:
         raise UpdateError(f"バージョン形式が不正です: {value}")
     return tuple(int(match.group(i)) for i in range(1, 4))
