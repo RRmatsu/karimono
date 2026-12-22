@@ -4,6 +4,8 @@ on:
   push:
     paths:
       - "firmware/**"
+      - "hardware/**"
+      - "docs/key-layout-draft.csv"
       - ".github/workflows/firmware-build.yml"
   pull_request:
     paths:
