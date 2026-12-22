@@ -12,9 +12,11 @@ USB-C VBUS (5V)
   -> U53 NCP1117ST33T3G（候補）
   -> +3V3_MAIN
       -> RP2040 IOVDD / USB_VDD / ADC_AVDD / VREG_VIN
-      -> 47個のDRV5055A3
-      -> 3個のCD74HC4067
       -> QSPI Flash
+      -> U54 TPS22918 load switch（GPIO8で制御）
+          -> +3V3_SENSOR
+              -> 47個のDRV5055A3
+              -> 3個のCD74HC4067
 
 RP2040 QFN-56電源端子（RP2040 Datasheet Release 13）:
 - pin 1/10/22/33/42/49 IOVDD -> +3V3_MAIN
@@ -41,7 +43,11 @@ RP2040内部コアレギュレータ:
 | RP2040 + Flash | 実動作条件で積算 |
 | USB ESD/LED等 | 実装部品に応じて積算 |
 
-U53はRP2040最小設計例で使われるNCP1117ST33T3G（SOT-223、1A）を候補にする。入力・出力に各10uFを配置する案。ただし、47センサー最大188mAにRP2040/MUX/Flashの負荷を加えた時の損失と温度上昇を計算し、銅箔面積を決める。発熱が許容外なら降圧型DC/DCへ変更する。
+U53はRP2040最小設計例で使われるNCP1117ST33T3G（SOT-223、1A）を候補にする。入力・出力に各10uFを配置する案。センサー47個は最大188mAだが、列挙前はU54で切り離す。U53はRP2040/MUX/Flash等の合計負荷で損失・温度を計算し、銅箔面積を決める。発熱が許容外なら降圧型DC/DCへ変更する。
+
+## Hallセンサー電源制御
+
+47個のDRV5055A3とCD74HC4067×3は、TPS22918DBVR（SOT-23-6）を通した+3V3_SENSORで給電する。TPS22918は1〜5.5V入力、2A連続電流、3.3V時typ 53mΩの候補。GPIO8でONを制御し、100kΩプルダウンによりUSB列挙前はOFFとする。詳細は `hardware/sensor-power-sequencing.md` を参照。
 
 ## USB-C USB 2.0 device
 
