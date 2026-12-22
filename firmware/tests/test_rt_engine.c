@@ -53,10 +53,25 @@ static void test_keys_are_independent(void) {
     assert(rt_engine_update(0, 500));
 }
 
+static void test_config_values_are_clamped(void) {
+    rt_engine_init();
+    rt_config_t cfg = {
+        .actuation = 2000,
+        .release = 2000,
+        .rapid_trigger = 0,
+        .rapid_trigger_enabled = false
+    };
+    rt_engine_set_config(0, &cfg);
+    assert(!rt_engine_update(0, 999));
+    assert(rt_engine_update(0, 1000));
+    assert(!rt_engine_update(0, 999));
+}
+
 int main(void) {
     test_fixed_actuation_release();
     test_rapid_trigger_release_and_repress();
     test_keys_are_independent();
+    test_config_values_are_clamped();
     puts("Rapid Trigger tests: PASS");
     return 0;
 }
