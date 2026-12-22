@@ -28,3 +28,6 @@ Cusb_in,USB VBUS input capacitor,10uF X5R,1,reference design candidate,confirm r
 Cldo_out,3.3V regulator output capacitor,10uF X5R,1,reference design candidate,confirm NCP1117 stability requirements
 Cxtal1/2,crystal load capacitor,15pF C0G,2,reference design candidate,with ABM8-272-T3; verify PCB parasitics and oscillator startup
 Rxtal,crystal series damping resistor,1k 1%,1,reference design candidate,RP2040 hardware guide reference circuit; verify startup and drive level
+SW2,Reset switch,momentary tactile switch NO 3x6mm,1,prototype candidate,RESET_N to GND; verify footprint before layout
+J2,SWD programming pads,1x4 1.27mm test pads,1,prototype candidate,SWCLK SWDIO GND +3V3_MAIN
+R_RUN,RP2040 RUN pull-up resistor,100k 1%,1,reference design candidate,+3V3_MAIN to RESET_N; verify reference circuit
