@@ -15,6 +15,10 @@ RP2040、CD74HC4067×3、アナログHallセンサー×47を想定した初期�
 - Rapid Trigger設定の永続化
 - 実機での磁束、ノイズ、走査周期、応答遅延の測定
 
+## 自動ビルド
+
+`.github/workflows/firmware-build.yml` により、ファームウェア関連の変更時にGitHub ActionsでRP2040向けUF2のビルドを実行します。
+
 ## ビルド
 Pico SDKを用意し、環境変数 `PICO_SDK_PATH` を設定します。
 
