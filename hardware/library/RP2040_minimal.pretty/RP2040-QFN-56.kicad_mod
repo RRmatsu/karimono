@@ -1,4 +1,4 @@
-(module Pico2040-QFN-56 (layer F.Cu) (tedit 5EF32B43)
+(module RP2040-QFN-56 (layer F.Cu) (tedit 5EF32B43)
   (descr "QFN, 56 Pin (http://www.cypress.com/file/416486/download#page=40), generated with kicad-footprint-generator ipc_dfn_qfn_generator.py")
   (tags "QFN DFN_QFN")
   (attr smd)
