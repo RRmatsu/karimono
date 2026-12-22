@@ -7,15 +7,15 @@ U6-U52,linear Hall sensor,DRV5055A3DBZR,47,prototype candidate,confirm KS-20 fie
 J1,USB-C receptacle,USB2.0 USB-C 16-pin or 24-pin,1,selection pending,top edge near ESC/numeric row
 U53,3.3V LDO,NCP1117ST33T3G,1,reference design candidate,1A SOT-223; thermal check at measured 3V3 load and use 10uF input/output per datasheet
 U54,Hall sensor power load switch,TPS22918DBVR,1,selected candidate,2A load switch; ON from GPIO8; VIN +3V3_MAIN; VOUT +3V3_SENSOR; default OFF
-R_PWR_EN,Sensor power enable pulldown,100k 1%,1,prototype candidate,GPIO8 to GND; ensures sensor rail remains off during USB enumeration
-C_PWR_IN,Load switch input capacitor,47uF X7R 10V,2,prototype candidate,place near TPS22918 VIN; verify effective capacitance under 3.3V bias
-C_PWR_OUT,Sensor rail bulk capacitor,1uF X7R,1,prototype candidate,near TPS22918 VOUT; sensor local decouplers add 4.7uF nominal
-C_PWR_CT,Load switch rise-time capacitor,470pF C0G 25V,1,TI datasheet based candidate,CT pin to GND; nominal rise time about 0.85ms at 3.3V
+R54,Sensor power enable pulldown,100k 1%,1,prototype candidate,GPIO8 to GND; ensures sensor rail remains off during USB enumeration
+C54/C57,Load switch input capacitor,47uF X7R 10V,2,prototype candidate,place near TPS22918 VIN; verify effective capacitance under 3.3V bias
+C55,Sensor rail bulk capacitor,1uF X7R,1,prototype candidate,near TPS22918 VOUT; sensor local decouplers add 4.7uF nominal
+C56,Load switch rise-time capacitor,470pF C0G 25V,1,TI datasheet based candidate,CT pin to GND; nominal rise time about 0.85ms at 3.3V
 D1,USB ESD protector,low-capacitance USB2.0 protector,1,selection pending,place adjacent to connector
 F1,resettable fuse,USB VBUS PTC,1,selection pending,select current rating after power budget
 Rcc1/Rcc2,CC pull-down,5.1k 1%,2,defined,one per CC pin
 Rusb1/Rusb2,USB series resistor,27R 1%,2,defined,one per D+/D- per RP2040 reference
-Rmux_en,MUX enable pull-up,10k,1,defined,keeps muxes disabled during reset
+R55,MUX enable pull-up,10k,1,defined,keeps muxes disabled during reset
 Rs0-Rs3,MUX address pull-down,10k,4,defined,stable address during reset
 Radc1-Radc3,ADC series resistor,100R,3,prototype candidate,with 1nF shunt capacitor footprint
 Cadc1-Cadc3,ADC filter capacitor,1nF,3,prototype candidate,adjust after scan settling/noise measurement
