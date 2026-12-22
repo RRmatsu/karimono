@@ -90,7 +90,7 @@ RP2040裸チップを使用する場合、以下を回路に含める:
 - BOOTSEL用スイッチまたはテストパッド
 - SWDIO/SWCLK/GNDテストパッド
 
-RP2040のUSB_DP/USB_DMは専用端子。各データ線に27Ω直列抵抗を配置する基準回路を採用し、USB-Cコネクタ側に低容量ESD保護を置く。
+RP2040 QFN-56ではUSB_DM=pin 46、USB_DP=pin 47。各データ線に27Ω直列抵抗を配置し、USB-Cコネクタ側に低容量ESD保護を置く。USB D+/D−のコネクタA/B端子をそれぞれまとめ、MCUとコネクタの間に直列抵抗を入れる。
 
 ### 5.2 USB Type-C
 
@@ -113,6 +113,8 @@ USB-Cコネクタはユーザー指定どおりESC・数字列の上側に置く
 - DRV5055A3は3.3V時にtyp 2mA、max 4mAのため、47個分で約94〜188mA。これにMUX3個、RP2040、Flash、USB周辺回路の消費を加算する。LDOはセンサー47個、MUX3個、RP2040、Flashを含む負荷電流と熱損失を満たすものを選ぶ。500mAクラスを初期候補とするが、全負荷・USB供給条件を積算して最終決定する。
 - +3V3はセンサー/MUX/MCUへ分配し、アナログセンサー電源には各IC近傍のデカップリングを配置する。
 - USB VBUSと3.3Vを混同しない。ADC入力へ5Vを入れない。
+
+RP2040 QFN-56の実端子番号は `hardware/mcu-pin-assignment.csv` に記載。GPIO2〜GPIO6はpin 4〜8、GPIO26〜GPIO28はpin 38〜40。RP2040のADCは単一変換器を内部MUXで切り替える方式であり、GPIO26〜28の3入力を同時変換するものではない。
 
 ## 6. MCU GPIO割当案
 
@@ -137,7 +139,7 @@ USBはRP2040専用USB端子を使う。GPIO割当はRP2040裸チップの候補�
 | Ref | 部品 | 数量 | 状態 |
 |---|---|---:|---|
 | U1 | RP2040 | 1 | 候補 |
-| U2 | QSPI NOR Flash | 1 | 容量未確定 |
+| U2 | QSPI NOR Flash (W25Q128JVSIQ候補) | 1 | 128Mbit候補。正式採用前に電圧・パッケージ確認 |
 | Y1 | 12MHz crystal | 1 | 推奨回路に合わせる |
 | U3-U5 | CD74HC4067 | 3 | 候補確定 |
 | Cmux | 100nF X7R | 3 | 各MUXのVCC-GND間に配置 |
