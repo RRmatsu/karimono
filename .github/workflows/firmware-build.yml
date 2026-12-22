@@ -50,7 +50,8 @@ jobs:
 
       - name: RP2040 UF2ビルド
         run: |
-          cmake -S firmware -B build -DPICO_SDK_PATH="$RUNNER_TEMP/pico-sdk" -DPICO_BOARD=pico
+          export PICO_SDK_PATH="$RUNNER_TEMP/pico-sdk"
+          cmake -S firmware -B build -DPICO_SDK_PATH="$PICO_SDK_PATH" -DPICO_BOARD=pico
           cmake --build build --parallel
 
       - name: UF2成果物を保存
