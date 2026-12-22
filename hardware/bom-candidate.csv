@@ -16,3 +16,7 @@ Radc1-Radc3,ADC series resistor,100R,3,prototype candidate,with 1nF shunt capaci
 Cadc1-Cadc3,ADC filter capacitor,1nF,3,prototype candidate,adjust after scan settling/noise measurement
 Csensor,Hall sensor decoupling,100nF X7R,47,prototype candidate,one near each sensor
 Cmux,MUX decoupling,100nF X7R,3,prototype candidate,one near each CD74HC4067
+Crp2040,RP2040 supply decoupling,100nF X7R,10,defined by RP2040 reference design,IOVDD x6 plus DVDD x2 plus USB_VDD plus ADC_AVDD
+Cvreg,RP2040 regulator decoupling,1uF X7R,2,defined by RP2040 datasheet,one each at VREG_VIN and VREG_VOUT
+Cbulk,3.3V rail bulk capacitor,10uF X5R,1,prototype candidate,near 3.3V regulator output; confirm regulator stability requirements
+Cusb_in,USB VBUS input capacitor,10uF X5R,1,prototype candidate,confirm fuse and regulator input requirements
