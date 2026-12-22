@@ -51,7 +51,7 @@ static uint8_t const configuration_descriptor[] = {
         ITF_NUM_TOTAL,
         0,
         CONFIG_TOTAL_LEN,
-        TUSB_DESC_CONFIG_ATT_REMOTE_WAKEUP,
+        0x80, /* Bus-powered; remote wakeup is not advertised. */
         500
     ),
     TUD_HID_DESCRIPTOR(
