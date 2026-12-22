@@ -1,13 +1,24 @@
 #include "pico/stdlib.h"
-#include "hall_scan.h"
-#include "rapid_trigger.h"
-#include "keyboard_hid.h"
-int main(void){
- stdio_init_all();hall_scan_init();rt_init();keyboard_hid_init();
- uint16_t raw[KARIMONO_KEY_COUNT];bool pressed[KARIMONO_KEY_COUNT]={false};
- while(true){
-  hall_scan_read(raw);
-  for(uint8_t k=0;k<KARIMONO_KEY_COUNT;k++)pressed[k]=rt_update(k,raw[k]);
-  keyboard_hid_update(pressed);keyboard_hid_task();
- }
+#include "sensor_scan.h"
+#include "rt_engine.h"
+
+int main(void) {
+    sensor_scan_init();
+    rt_engine_init();
+
+    sensor_frame_t frame = {0};
+
+    while (true) {
+        sensor_scan_read(&frame);
+        /*
+         * 次工程:
+         * - 各キーの解放/底打ち値を使った校正
+         * - raw ADC値を0-1000の押し込み量へ変換
+         * - rt_engine_update() による押下状態更新
+         * - TinyUSB HIDレポートへの反映
+         *
+         * センサー極性と移動量換算はKS-20実機測定前に固定しない。
+         */
+        tight_loop_contents();
+    }
 }
