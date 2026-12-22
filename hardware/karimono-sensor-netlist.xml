@@ -162,191 +162,191 @@
   </net>
   <net code="3" name="ESC_SENSE">
    <node ref="U6" pin="2" pinfunction="" pintype="passive"/>
-   <node ref="U3" pin="I0" pinfunction="" pintype="passive"/>
+   <node ref="U3" pin="9" pinfunction="" pintype="passive"/>
   </net>
   <net code="4" name="N1_SENSE">
    <node ref="U7" pin="2" pinfunction="" pintype="passive"/>
-   <node ref="U4" pin="I0" pinfunction="" pintype="passive"/>
+   <node ref="U4" pin="9" pinfunction="" pintype="passive"/>
   </net>
   <net code="5" name="N2_SENSE">
    <node ref="U8" pin="2" pinfunction="" pintype="passive"/>
-   <node ref="U5" pin="I0" pinfunction="" pintype="passive"/>
+   <node ref="U5" pin="9" pinfunction="" pintype="passive"/>
   </net>
   <net code="6" name="N3_SENSE">
    <node ref="U9" pin="2" pinfunction="" pintype="passive"/>
-   <node ref="U3" pin="I1" pinfunction="" pintype="passive"/>
+   <node ref="U3" pin="8" pinfunction="" pintype="passive"/>
   </net>
   <net code="7" name="N4_SENSE">
    <node ref="U10" pin="2" pinfunction="" pintype="passive"/>
-   <node ref="U4" pin="I1" pinfunction="" pintype="passive"/>
+   <node ref="U4" pin="8" pinfunction="" pintype="passive"/>
   </net>
   <net code="8" name="N5_SENSE">
    <node ref="U11" pin="2" pinfunction="" pintype="passive"/>
-   <node ref="U5" pin="I1" pinfunction="" pintype="passive"/>
+   <node ref="U5" pin="8" pinfunction="" pintype="passive"/>
   </net>
   <net code="9" name="N6_SENSE">
    <node ref="U12" pin="2" pinfunction="" pintype="passive"/>
-   <node ref="U3" pin="I2" pinfunction="" pintype="passive"/>
+   <node ref="U3" pin="7" pinfunction="" pintype="passive"/>
   </net>
   <net code="10" name="N7_SENSE">
    <node ref="U13" pin="2" pinfunction="" pintype="passive"/>
-   <node ref="U4" pin="I2" pinfunction="" pintype="passive"/>
+   <node ref="U4" pin="7" pinfunction="" pintype="passive"/>
   </net>
   <net code="11" name="N8_SENSE">
    <node ref="U14" pin="2" pinfunction="" pintype="passive"/>
-   <node ref="U5" pin="I2" pinfunction="" pintype="passive"/>
+   <node ref="U5" pin="7" pinfunction="" pintype="passive"/>
   </net>
   <net code="12" name="N9_SENSE">
    <node ref="U15" pin="2" pinfunction="" pintype="passive"/>
-   <node ref="U3" pin="I3" pinfunction="" pintype="passive"/>
+   <node ref="U3" pin="6" pinfunction="" pintype="passive"/>
   </net>
   <net code="13" name="N0_SENSE">
    <node ref="U16" pin="2" pinfunction="" pintype="passive"/>
-   <node ref="U4" pin="I3" pinfunction="" pintype="passive"/>
+   <node ref="U4" pin="6" pinfunction="" pintype="passive"/>
   </net>
   <net code="14" name="TAB_SENSE">
    <node ref="U17" pin="2" pinfunction="" pintype="passive"/>
-   <node ref="U5" pin="I3" pinfunction="" pintype="passive"/>
+   <node ref="U5" pin="6" pinfunction="" pintype="passive"/>
   </net>
   <net code="15" name="Q_SENSE">
    <node ref="U18" pin="2" pinfunction="" pintype="passive"/>
-   <node ref="U3" pin="I4" pinfunction="" pintype="passive"/>
+   <node ref="U3" pin="5" pinfunction="" pintype="passive"/>
   </net>
   <net code="16" name="W_SENSE">
    <node ref="U19" pin="2" pinfunction="" pintype="passive"/>
-   <node ref="U4" pin="I4" pinfunction="" pintype="passive"/>
+   <node ref="U4" pin="5" pinfunction="" pintype="passive"/>
   </net>
   <net code="17" name="E_SENSE">
    <node ref="U20" pin="2" pinfunction="" pintype="passive"/>
-   <node ref="U5" pin="I4" pinfunction="" pintype="passive"/>
+   <node ref="U5" pin="5" pinfunction="" pintype="passive"/>
   </net>
   <net code="18" name="R_SENSE">
    <node ref="U21" pin="2" pinfunction="" pintype="passive"/>
-   <node ref="U3" pin="I5" pinfunction="" pintype="passive"/>
+   <node ref="U3" pin="4" pinfunction="" pintype="passive"/>
   </net>
   <net code="19" name="T_SENSE">
    <node ref="U22" pin="2" pinfunction="" pintype="passive"/>
-   <node ref="U4" pin="I5" pinfunction="" pintype="passive"/>
+   <node ref="U4" pin="4" pinfunction="" pintype="passive"/>
   </net>
   <net code="20" name="Y_SENSE">
    <node ref="U23" pin="2" pinfunction="" pintype="passive"/>
-   <node ref="U5" pin="I5" pinfunction="" pintype="passive"/>
+   <node ref="U5" pin="4" pinfunction="" pintype="passive"/>
   </net>
   <net code="21" name="U_SENSE">
    <node ref="U24" pin="2" pinfunction="" pintype="passive"/>
-   <node ref="U3" pin="I6" pinfunction="" pintype="passive"/>
+   <node ref="U3" pin="3" pinfunction="" pintype="passive"/>
   </net>
   <net code="22" name="I_SENSE">
    <node ref="U25" pin="2" pinfunction="" pintype="passive"/>
-   <node ref="U4" pin="I6" pinfunction="" pintype="passive"/>
+   <node ref="U4" pin="3" pinfunction="" pintype="passive"/>
   </net>
   <net code="23" name="O_SENSE">
    <node ref="U26" pin="2" pinfunction="" pintype="passive"/>
-   <node ref="U5" pin="I6" pinfunction="" pintype="passive"/>
+   <node ref="U5" pin="3" pinfunction="" pintype="passive"/>
   </net>
   <net code="24" name="P_SENSE">
    <node ref="U27" pin="2" pinfunction="" pintype="passive"/>
-   <node ref="U3" pin="I7" pinfunction="" pintype="passive"/>
+   <node ref="U3" pin="2" pinfunction="" pintype="passive"/>
   </net>
   <net code="25" name="CAPS_SENSE">
    <node ref="U28" pin="2" pinfunction="" pintype="passive"/>
-   <node ref="U4" pin="I7" pinfunction="" pintype="passive"/>
+   <node ref="U4" pin="2" pinfunction="" pintype="passive"/>
   </net>
   <net code="26" name="A_SENSE">
    <node ref="U29" pin="2" pinfunction="" pintype="passive"/>
-   <node ref="U5" pin="I7" pinfunction="" pintype="passive"/>
+   <node ref="U5" pin="2" pinfunction="" pintype="passive"/>
   </net>
   <net code="27" name="S_SENSE">
    <node ref="U30" pin="2" pinfunction="" pintype="passive"/>
-   <node ref="U3" pin="I8" pinfunction="" pintype="passive"/>
+   <node ref="U3" pin="23" pinfunction="" pintype="passive"/>
   </net>
   <net code="28" name="D_SENSE">
    <node ref="U31" pin="2" pinfunction="" pintype="passive"/>
-   <node ref="U4" pin="I8" pinfunction="" pintype="passive"/>
+   <node ref="U4" pin="23" pinfunction="" pintype="passive"/>
   </net>
   <net code="29" name="F_SENSE">
    <node ref="U32" pin="2" pinfunction="" pintype="passive"/>
-   <node ref="U5" pin="I8" pinfunction="" pintype="passive"/>
+   <node ref="U5" pin="23" pinfunction="" pintype="passive"/>
   </net>
   <net code="30" name="G_SENSE">
    <node ref="U33" pin="2" pinfunction="" pintype="passive"/>
-   <node ref="U3" pin="I9" pinfunction="" pintype="passive"/>
+   <node ref="U3" pin="22" pinfunction="" pintype="passive"/>
   </net>
   <net code="31" name="H_SENSE">
    <node ref="U34" pin="2" pinfunction="" pintype="passive"/>
-   <node ref="U4" pin="I9" pinfunction="" pintype="passive"/>
+   <node ref="U4" pin="22" pinfunction="" pintype="passive"/>
   </net>
   <net code="32" name="J_SENSE">
    <node ref="U35" pin="2" pinfunction="" pintype="passive"/>
-   <node ref="U5" pin="I9" pinfunction="" pintype="passive"/>
+   <node ref="U5" pin="22" pinfunction="" pintype="passive"/>
   </net>
   <net code="33" name="K_SENSE">
    <node ref="U36" pin="2" pinfunction="" pintype="passive"/>
-   <node ref="U3" pin="I10" pinfunction="" pintype="passive"/>
+   <node ref="U3" pin="21" pinfunction="" pintype="passive"/>
   </net>
   <net code="34" name="L_SENSE">
    <node ref="U37" pin="2" pinfunction="" pintype="passive"/>
-   <node ref="U4" pin="I10" pinfunction="" pintype="passive"/>
+   <node ref="U4" pin="21" pinfunction="" pintype="passive"/>
   </net>
   <net code="35" name="LSHIFT_SENSE">
    <node ref="U38" pin="2" pinfunction="" pintype="passive"/>
-   <node ref="U5" pin="I10" pinfunction="" pintype="passive"/>
+   <node ref="U5" pin="21" pinfunction="" pintype="passive"/>
   </net>
   <net code="36" name="Z_SENSE">
    <node ref="U39" pin="2" pinfunction="" pintype="passive"/>
-   <node ref="U3" pin="I11" pinfunction="" pintype="passive"/>
+   <node ref="U3" pin="20" pinfunction="" pintype="passive"/>
   </net>
   <net code="37" name="X_SENSE">
    <node ref="U40" pin="2" pinfunction="" pintype="passive"/>
-   <node ref="U4" pin="I11" pinfunction="" pintype="passive"/>
+   <node ref="U4" pin="20" pinfunction="" pintype="passive"/>
   </net>
   <net code="38" name="C_SENSE">
    <node ref="U41" pin="2" pinfunction="" pintype="passive"/>
-   <node ref="U5" pin="I11" pinfunction="" pintype="passive"/>
+   <node ref="U5" pin="20" pinfunction="" pintype="passive"/>
   </net>
   <net code="39" name="V_SENSE">
    <node ref="U42" pin="2" pinfunction="" pintype="passive"/>
-   <node ref="U3" pin="I12" pinfunction="" pintype="passive"/>
+   <node ref="U3" pin="19" pinfunction="" pintype="passive"/>
   </net>
   <net code="40" name="B_SENSE">
    <node ref="U43" pin="2" pinfunction="" pintype="passive"/>
-   <node ref="U4" pin="I12" pinfunction="" pintype="passive"/>
+   <node ref="U4" pin="19" pinfunction="" pintype="passive"/>
   </net>
   <net code="41" name="N_SENSE">
    <node ref="U44" pin="2" pinfunction="" pintype="passive"/>
-   <node ref="U5" pin="I12" pinfunction="" pintype="passive"/>
+   <node ref="U5" pin="19" pinfunction="" pintype="passive"/>
   </net>
   <net code="42" name="M_SENSE">
    <node ref="U45" pin="2" pinfunction="" pintype="passive"/>
-   <node ref="U3" pin="I13" pinfunction="" pintype="passive"/>
+   <node ref="U3" pin="18" pinfunction="" pintype="passive"/>
   </net>
   <net code="43" name="ENTER_SENSE">
    <node ref="U46" pin="2" pinfunction="" pintype="passive"/>
-   <node ref="U4" pin="I13" pinfunction="" pintype="passive"/>
+   <node ref="U4" pin="18" pinfunction="" pintype="passive"/>
   </net>
   <net code="44" name="LCTRL_SENSE">
    <node ref="U47" pin="2" pinfunction="" pintype="passive"/>
-   <node ref="U5" pin="I13" pinfunction="" pintype="passive"/>
+   <node ref="U5" pin="18" pinfunction="" pintype="passive"/>
   </net>
   <net code="45" name="LWIN_SENSE">
    <node ref="U48" pin="2" pinfunction="" pintype="passive"/>
-   <node ref="U3" pin="I14" pinfunction="" pintype="passive"/>
+   <node ref="U3" pin="17" pinfunction="" pintype="passive"/>
   </net>
   <net code="46" name="LALT_SENSE">
    <node ref="U49" pin="2" pinfunction="" pintype="passive"/>
-   <node ref="U4" pin="I14" pinfunction="" pintype="passive"/>
+   <node ref="U4" pin="17" pinfunction="" pintype="passive"/>
   </net>
   <net code="47" name="SPACE_SENSE">
    <node ref="U50" pin="2" pinfunction="" pintype="passive"/>
-   <node ref="U5" pin="I14" pinfunction="" pintype="passive"/>
+   <node ref="U5" pin="17" pinfunction="" pintype="passive"/>
   </net>
   <net code="48" name="RIGHT1_SENSE">
    <node ref="U51" pin="2" pinfunction="" pintype="passive"/>
-   <node ref="U3" pin="I15" pinfunction="" pintype="passive"/>
+   <node ref="U3" pin="16" pinfunction="" pintype="passive"/>
   </net>
   <net code="49" name="RIGHT2_SENSE">
    <node ref="U52" pin="2" pinfunction="" pintype="passive"/>
-   <node ref="U4" pin="I15" pinfunction="" pintype="passive"/>
+   <node ref="U4" pin="16" pinfunction="" pintype="passive"/>
   </net>
   <net code="50" name="MUX_U3_SIG">
    <node ref="U3" pin="1" pinfunction="" pintype="passive"/>
@@ -362,43 +362,43 @@
   </net>
   <net code="53" name="MUX_S0">
    <node ref="U3" pin="10" pinfunction="" pintype="passive"/>
-   <node ref="RP2040" pin="GPIO2" pinfunction="" pintype="passive"/>
+   <node ref="RP2040" pin="4" pinfunction="" pintype="passive"/>
    <node ref="U4" pin="10" pinfunction="" pintype="passive"/>
-   <node ref="RP2040" pin="GPIO2" pinfunction="" pintype="passive"/>
+   <node ref="RP2040" pin="4" pinfunction="" pintype="passive"/>
    <node ref="U5" pin="10" pinfunction="" pintype="passive"/>
-   <node ref="RP2040" pin="GPIO2" pinfunction="" pintype="passive"/>
+   <node ref="RP2040" pin="4" pinfunction="" pintype="passive"/>
   </net>
   <net code="54" name="MUX_S1">
    <node ref="U3" pin="11" pinfunction="" pintype="passive"/>
-   <node ref="RP2040" pin="GPIO3" pinfunction="" pintype="passive"/>
+   <node ref="RP2040" pin="5" pinfunction="" pintype="passive"/>
    <node ref="U4" pin="11" pinfunction="" pintype="passive"/>
-   <node ref="RP2040" pin="GPIO3" pinfunction="" pintype="passive"/>
+   <node ref="RP2040" pin="5" pinfunction="" pintype="passive"/>
    <node ref="U5" pin="11" pinfunction="" pintype="passive"/>
-   <node ref="RP2040" pin="GPIO3" pinfunction="" pintype="passive"/>
+   <node ref="RP2040" pin="5" pinfunction="" pintype="passive"/>
   </net>
   <net code="55" name="MUX_S2">
    <node ref="U3" pin="14" pinfunction="" pintype="passive"/>
-   <node ref="RP2040" pin="GPIO4" pinfunction="" pintype="passive"/>
+   <node ref="RP2040" pin="6" pinfunction="" pintype="passive"/>
    <node ref="U4" pin="14" pinfunction="" pintype="passive"/>
-   <node ref="RP2040" pin="GPIO4" pinfunction="" pintype="passive"/>
+   <node ref="RP2040" pin="6" pinfunction="" pintype="passive"/>
    <node ref="U5" pin="14" pinfunction="" pintype="passive"/>
-   <node ref="RP2040" pin="GPIO4" pinfunction="" pintype="passive"/>
+   <node ref="RP2040" pin="6" pinfunction="" pintype="passive"/>
   </net>
   <net code="56" name="MUX_S3">
    <node ref="U3" pin="13" pinfunction="" pintype="passive"/>
-   <node ref="RP2040" pin="GPIO5" pinfunction="" pintype="passive"/>
+   <node ref="RP2040" pin="7" pinfunction="" pintype="passive"/>
    <node ref="U4" pin="13" pinfunction="" pintype="passive"/>
-   <node ref="RP2040" pin="GPIO5" pinfunction="" pintype="passive"/>
+   <node ref="RP2040" pin="7" pinfunction="" pintype="passive"/>
    <node ref="U5" pin="13" pinfunction="" pintype="passive"/>
-   <node ref="RP2040" pin="GPIO5" pinfunction="" pintype="passive"/>
+   <node ref="RP2040" pin="7" pinfunction="" pintype="passive"/>
   </net>
   <net code="57" name="MUX_EN">
    <node ref="U3" pin="15" pinfunction="" pintype="passive"/>
-   <node ref="RP2040" pin="GPIO6" pinfunction="" pintype="passive"/>
+   <node ref="RP2040" pin="8" pinfunction="" pintype="passive"/>
    <node ref="U4" pin="15" pinfunction="" pintype="passive"/>
-   <node ref="RP2040" pin="GPIO6" pinfunction="" pintype="passive"/>
+   <node ref="RP2040" pin="8" pinfunction="" pintype="passive"/>
    <node ref="U5" pin="15" pinfunction="" pintype="passive"/>
-   <node ref="RP2040" pin="GPIO6" pinfunction="" pintype="passive"/>
+   <node ref="RP2040" pin="8" pinfunction="" pintype="passive"/>
   </net>
  </nets>
 </export>
