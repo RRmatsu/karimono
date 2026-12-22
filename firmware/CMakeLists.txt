@@ -11,6 +11,7 @@ pico_sdk_init()
 
 # Pico SDKに同梱されたTinyUSBを使用する。
 add_subdirectory(${PICO_SDK_PATH}/lib/tinyusb ${CMAKE_CURRENT_BINARY_DIR}/tinyusb)
+target_include_directories(tinyusb_device PRIVATE ${CMAKE_CURRENT_LIST_DIR}/include)
 
 add_executable(karimono_firmware
     src/main.c
