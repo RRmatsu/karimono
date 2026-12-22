@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
- <design><source>karimono.kicad_sch</source><date>2026-12-22</date><tool>karimono netlist generator</tool></design>
+ <design><source>hardware/netlist-connection-plan.csv</source><date>2026-12-22</date><tool>karimono sensor/MUX connectivity draft</tool></design>
  <components>
   <comp ref="U1"><value>RP2040</value><footprint>RP2040</footprint><libsource lib="QFN-56" part="RP2040"/></comp>
   <comp ref="U2"><value>QSPI NOR Flash</value><footprint>W25Q128JVSIQ</footprint><libsource lib="SOIC-8" part="QSPI NOR Flash"/></comp>
