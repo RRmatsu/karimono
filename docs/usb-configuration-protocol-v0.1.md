@@ -24,19 +24,33 @@ PC側ツールからセンサー診断、47キー校正、Rapid Trigger設定、
 | 4 | 2 | value1 | コマンド別パラメータ |
 | 6 | 2 | value2 | コマンド別パラメータ |
 | 8 | 2 | value3 | コマンド別パラメータ |
-| 10 | 54 | reserved | 0。将来拡張用 |
+| 10 | 54 | reserved | GET_INFOでは機器情報拡張領域として使用。その他は0 |
 
 ## コマンド
 
 | Command | 名前 | 要求パラメータ | 応答 |
 |---:|---|---|---|
-| 0x01 | GET_INFO | なし | value1=protocol major/minor packed、value2=key count、value3=capability flags |
+| 0x01 | GET_INFO | なし | value1=protocol version、value2=key count、value3=capability flags。offset 10以降に機器情報 |
 | 0x02 | GET_RAW | key_id | value1=最新ADC raw値 |
 | 0x03 | SET_CALIBRATION | key_id、value1=rest raw、value2=bottom raw | statusと登録値 |
 | 0x04 | GET_CALIBRATION | key_id | value1=rest raw、value2=bottom raw、value3=calibrated(0/1) |
 | 0x05 | SAVE_SETTINGS | key_id=0xFF | Flash保存結果 |
 | 0x06 | LOAD_SETTINGS | key_id=0xFF | Flash読込結果 |
 | 0x07 | GET_STATUS | なし | value1=校正済みキー数、value2=センサー電源状態、value3=firmware status flags |
+
+### GET_INFO 機器情報拡張（Little-endian uint16）
+
+| Offset | 項目 | 値 |
+|---:|---|---|
+| 10 | firmware version major | CMakeのプロジェクト版から生成 |
+| 12 | firmware version minor | CMakeのプロジェクト版から生成 |
+| 14 | firmware version patch | CMakeのプロジェクト版から生成 |
+| 16 | hardware model code | 0x0001 = karimono-rp2040 |
+| 18 | hardware revision code | 0x0000 = 未確定 |
+| 20 | USB VID | 開発用 0xCAFE |
+| 22 | USB PID | 開発用 0x4010 |
+
+基板リビジョンは現時点で確定していないため、ファームウェアは0（未確定）を返す。PCツールは0を特定リビジョンとして扱ってはならず、更新互換性の判定には使用しない。
 
 ## Statusコード
 
