@@ -1,0 +1,173 @@
+#!/usr/bin/env python3
+"""karimono GitHub Release確認・安全なUF2取得ツール（初期版）。
+
+このツールはRelease情報の確認とUF2の取得・SHA-256検証を行います。
+BOOTSELへの移行やUF2書き込みはまだ自動化しません。
+"""
+
+import argparse
+import hashlib
+import json
+import re
+import sys
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+REPOSITORY = "RRmatsu/karimono"
+LATEST_RELEASE_API = f"https://api.github.com/repos/{REPOSITORY}/releases/latest"
+USER_AGENT = "karimono-pc-tool/0.1.0"
+PRODUCT = "karimono"
+HARDWARE_MODEL = "karimono-rp2040"
+
+
+class UpdateError(RuntimeError):
+    """更新確認・取得時のエラー。"""
+
+
+def http_get(url):
+    request = urllib.request.Request(
+        url,
+        headers={"Accept": "application/vnd.github+json", "User-Agent": USER_AGENT},
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=20) as response:
+            return response.read()
+    except (urllib.error.URLError, TimeoutError) as exc:
+        raise UpdateError(f"通信に失敗しました: {exc}") from exc
+
+
+def parse_version(value):
+    match = re.fullmatch(r"v?(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:[-+]([0-9A-Za-z.-]+))?", value)
+    if not match:
+        raise UpdateError(f"バージョン形式が不正です: {value}")
+    return tuple(int(match.group(i)) for i in range(1, 4))
+
+
+def load_latest_release():
+    try:
+        release = json.loads(http_get(LATEST_RELEASE_API))
+    except (json.JSONDecodeError, UnicodeDecodeError) as exc:
+        raise UpdateError("GitHub Release情報をJSONとして読み取れません") from exc
+    if release.get("draft") or release.get("prerelease"):
+        raise UpdateError("最新Releaseが安定版ではありません")
+    assets = {
+        item.get("name"): item.get("browser_download_url")
+        for item in release.get("assets", [])
+        if item.get("name") and item.get("browser_download_url")
+    }
+    if "manifest.json" not in assets:
+        raise UpdateError("Releaseにmanifest.jsonがありません")
+    try:
+        manifest = json.loads(http_get(assets["manifest.json"]))
+    except (json.JSONDecodeError, UnicodeDecodeError) as exc:
+        raise UpdateError("ReleaseマニフェストをJSONとして読み取れません") from exc
+    return release, manifest, assets
+
+
+def validate_manifest(manifest, assets):
+    if manifest.get("schema_version") != 1:
+        raise UpdateError("未対応のマニフェスト形式です")
+    if manifest.get("product") != PRODUCT:
+        raise UpdateError("別製品のファームウェアです")
+    if manifest.get("channel") != "stable":
+        raise UpdateError("安定版以外のファームウェアです")
+    version = manifest.get("release_version", "")
+    parse_version(version)
+    hardware = manifest.get("hardware") or {}
+    if hardware.get("model") != HARDWARE_MODEL:
+        raise UpdateError("対象ハードウェアが一致しません")
+    if hardware.get("compatibility_status") != "確認済み":
+        raise UpdateError("このReleaseは実機適合性が未確認のため、取得・更新を停止しました")
+    if not hardware.get("revision_min") or not hardware.get("revision_max"):
+        raise UpdateError("対象基板リビジョンが定義されていません")
+    firmware = manifest.get("firmware") or {}
+    filename = firmware.get("file")
+    digest = firmware.get("sha256", "")
+    if not filename or filename not in assets:
+        raise UpdateError("Releaseに指定されたUF2ファイルがありません")
+    if not re.fullmatch(r"[0-9a-fA-F]{64}", digest):
+        raise UpdateError("マニフェストのSHA-256形式が不正です")
+    return version, hardware, firmware, assets[filename]
+
+
+def revision_in_range(revision, minimum, maximum):
+    # 初期版では A, B, C のような英字リビジョンを比較対象とする。
+    if not re.fullmatch(r"[A-Z]", revision or ""):
+        return False
+    return minimum <= revision <= maximum
+
+
+def check_release(current_version=None):
+    release, manifest, assets = load_latest_release()
+    version, hardware, _firmware, _url = validate_manifest(manifest, assets)
+    if current_version:
+        current = parse_version(current_version)
+        latest = parse_version(version)
+        state = "更新あり" if latest > current else "最新"
+    else:
+        state = "現在の版が未指定"
+    return {
+        "state": state,
+        "version": version,
+        "tag": release.get("tag_name", version),
+        "name": release.get("name", ""),
+        "hardware": hardware,
+        "release_url": release.get("html_url", ""),
+        "notes": manifest.get("update_notes", []),
+    }
+
+
+def download_verified(output_path, hardware_revision):
+    _release, manifest, assets = load_latest_release()
+    version, hardware, firmware, url = validate_manifest(manifest, assets)
+    if not revision_in_range(
+        hardware_revision, hardware["revision_min"], hardware["revision_max"]
+    ):
+        raise UpdateError(
+            f"基板リビジョン {hardware_revision!r} は対象外です "
+            f"（対象: {hardware['revision_min']}〜{hardware['revision_max']}）"
+        )
+    data = http_get(url)
+    actual = hashlib.sha256(data).hexdigest()
+    if actual.lower() != firmware["sha256"].lower():
+        raise UpdateError("SHA-256が一致しません。ファームウェアを保存しません")
+    destination = Path(output_path)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_bytes(data)
+    return version, destination, actual
+
+
+def main():
+    parser = argparse.ArgumentParser(description="karimono Release確認・UF2検証ツール")
+    sub = parser.add_subparsers(dest="command", required=True)
+    check = sub.add_parser("check", help="最新の安定版Releaseを確認")
+    check.add_argument("--current-version", help="現在のファームウェア版（例: 0.1.0）")
+    download = sub.add_parser("download", help="対象リビジョン用UF2を取得してSHA-256を検証")
+    download.add_argument("--hardware-revision", required=True, help="基板リビジョン（例: A）")
+    download.add_argument("--output", default="karimono_firmware.uf2", help="保存先")
+    args = parser.parse_args()
+
+    try:
+        if args.command == "check":
+            result = check_release(args.current_version)
+            print(f"状態: {result['state']}")
+            print(f"最新ファームウェア: {result['version']}")
+            print(f"対象基板: {result['hardware']['model']}")
+            print(f"更新情報: {result['release_url']}")
+            for note in result["notes"]:
+                print(f"注意: {note}")
+        else:
+            version, path, digest = download_verified(args.output, args.hardware_revision)
+            print(f"取得完了: {path}")
+            print(f"バージョン: {version}")
+            print(f"SHA-256: {digest}")
+            print("注意: UF2の取得のみ完了しました。BOOTSELへの移行と書き込みは手動です。")
+        return 0
+    except (UpdateError, OSError) as exc:
+        print(f"更新処理を中止しました: {exc}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
