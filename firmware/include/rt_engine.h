@@ -3,7 +3,7 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-#define KARIMONO_KEY_COUNT 46
+#define KARIMONO_KEY_COUNT 47
 
 typedef struct {
     uint16_t actuation;       /* 0-1000: 押し込み量 */
