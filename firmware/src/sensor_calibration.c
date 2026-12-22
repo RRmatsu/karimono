@@ -1,5 +1,7 @@
 #include "sensor_calibration.h"
 
+#include <stddef.h>
+
 #define ADC_MAX_VALUE 4095u
 #define MIN_CALIBRATION_SPAN 32u
 
