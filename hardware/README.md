@@ -10,6 +10,7 @@
 
 ## 現在の設計ファイル
 
+- `schematic/rp2040-core-reference.kicad_sch`：RP2040最小構成のKiCad参考回路図（第三者設計、USB Micro-B版）
 - `netlist-connection-plan.csv`：47キーHallセンサーと3個のMUXの端子接続
 - `mcu-connection-plan.csv`：RP2040、USB-C、QSPI Flashの接続案
 - `mcu-pin-assignment.csv`：RP2040 QFN-56のGPIO/物理端子番号
