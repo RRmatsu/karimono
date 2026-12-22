@@ -15,6 +15,8 @@ typedef struct {
 typedef struct {
     bool pressed;
     uint16_t peak;
+    uint16_t trough;
+    bool waiting_for_repress;
 } rt_key_state_t;
 
 void rt_engine_init(void);
