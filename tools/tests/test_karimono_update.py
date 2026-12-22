@@ -16,6 +16,8 @@ from karimono_update import (
     parse_version,
     revision_in_range,
     validate_manifest,
+    decode_device_info,
+    read_device_info,
 )
 
 
@@ -44,6 +46,63 @@ class UpdateToolTests(unittest.TestCase):
             {"karimono_firmware.uf2": "https://example.invalid/fw.uf2"},
             payload,
         )
+
+    def test_device_info_decoding(self):
+        data = bytearray(64)
+        data[0] = 1
+        data[1] = 0
+        data[4:6] = bytes((1, 0))
+        data[6:8] = bytes((47, 0))
+        data[10:12] = bytes((2, 0))
+        data[12:14] = bytes((3, 0))
+        data[14:16] = bytes((4, 0))
+        data[16:18] = bytes((1, 0))
+        data[18:20] = bytes((0, 0))
+        data[20:22] = bytes((0xFE, 0xCA))
+        data[22:24] = bytes((0x10, 0x40))
+        info = decode_device_info(data)
+        self.assertEqual(info["firmware_version"], "2.3.4")
+        self.assertEqual(info["hardware_model"], "karimono-rp2040")
+        self.assertIsNone(info["hardware_revision"])
+        self.assertEqual(info["key_count"], 47)
+        self.assertEqual((info["vid"], info["pid"]), (0xCAFE, 0x4010))
+
+    def test_device_info_reads_feature_report_and_closes(self):
+        response = bytearray(65)
+        response[0] = 2
+        response[1] = 1
+        response[3] = 1
+        response[7:9] = bytes((47, 0))
+        response[11:13] = bytes((1, 0))
+        response[17:19] = bytes((1, 0))
+        response[21:23] = bytes((0xFE, 0xCA))
+        response[23:25] = bytes((0x10, 0x40))
+
+        class FakeDevice:
+            def __init__(self):
+                self.closed = False
+
+            def open(self, vid, pid):
+                self.asserted = (vid, pid)
+
+            def send_feature_report(self, payload):
+                self.sent = payload
+                return len(payload)
+
+            def get_feature_report(self, report_id, length):
+                self.requested = (report_id, length)
+                return response
+
+            def close(self):
+                self.closed = True
+
+        fake = FakeDevice()
+        info = read_device_info(lambda: fake)
+        self.assertEqual(fake.asserted, (0xCAFE, 0x4010))
+        self.assertEqual(fake.requested, (2, 65))
+        self.assertTrue(fake.closed)
+        self.assertEqual(info["key_count"], 47)
+        self.assertEqual(info["firmware_version"], "1.0.0")
 
     def test_version_comparison_values(self):
         self.assertEqual(parse_version("v1.2.3"), (1, 2, 3))
