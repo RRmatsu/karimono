@@ -77,10 +77,6 @@ def validate_manifest(manifest, assets):
     hardware = manifest.get("hardware") or {}
     if hardware.get("model") != HARDWARE_MODEL:
         raise UpdateError("対象ハードウェアが一致しません")
-    if hardware.get("compatibility_status") != "確認済み":
-        raise UpdateError("このReleaseは実機適合性が未確認のため、取得・更新を停止しました")
-    if not hardware.get("revision_min") or not hardware.get("revision_max"):
-        raise UpdateError("対象基板リビジョンが定義されていません")
     firmware = manifest.get("firmware") or {}
     filename = firmware.get("file")
     digest = firmware.get("sha256", "")
@@ -113,6 +109,11 @@ def check_release(current_version=None):
         "tag": release.get("tag_name", version),
         "name": release.get("name", ""),
         "hardware": hardware,
+        "compatible": (
+            hardware.get("compatibility_status") == "確認済み"
+            and bool(hardware.get("revision_min"))
+            and bool(hardware.get("revision_max"))
+        ),
         "release_url": release.get("html_url", ""),
         "notes": manifest.get("update_notes", []),
     }
@@ -121,6 +122,10 @@ def check_release(current_version=None):
 def download_verified(output_path, hardware_revision):
     _release, manifest, assets = load_latest_release()
     version, hardware, firmware, url = validate_manifest(manifest, assets)
+    if hardware.get("compatibility_status") != "確認済み":
+        raise UpdateError("このReleaseは実機適合性が未確認のため、取得・更新を停止しました")
+    if not hardware.get("revision_min") or not hardware.get("revision_max"):
+        raise UpdateError("対象基板リビジョンが定義されていません")
     if not revision_in_range(
         hardware_revision, hardware["revision_min"], hardware["revision_max"]
     ):
@@ -154,6 +159,10 @@ def main():
             print(f"状態: {result['state']}")
             print(f"最新ファームウェア: {result['version']}")
             print(f"対象基板: {result['hardware']['model']}")
+            if result["compatible"]:
+                print("更新可否: 対象リビジョン確認済み")
+            else:
+                print("更新可否: 実機適合性または基板リビジョンが未確認のため、ダウンロード停止")
             print(f"更新情報: {result['release_url']}")
             for note in result["notes"]:
                 print(f"注意: {note}")
