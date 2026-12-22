@@ -1,7 +1,13 @@
 cmake_minimum_required(VERSION 3.13)
 
-# Pico SDKの場所を PICO_SDK_PATH 環境変数で指定する。
-include($ENV{PICO_SDK_PATH}/external/pico_sdk_import.cmake)
+# Pico SDKの場所は -DPICO_SDK_PATH または環境変数で指定する。
+if(NOT PICO_SDK_PATH AND DEFINED ENV{PICO_SDK_PATH})
+    set(PICO_SDK_PATH $ENV{PICO_SDK_PATH})
+endif()
+if(NOT PICO_SDK_PATH)
+    message(FATAL_ERROR "PICO_SDK_PATHを指定してください")
+endif()
+include(${PICO_SDK_PATH}/external/pico_sdk_import.cmake)
 
 project(karimono_firmware C CXX ASM)
 set(CMAKE_C_STANDARD 11)
