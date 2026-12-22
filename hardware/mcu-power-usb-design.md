@@ -8,8 +8,7 @@
 
 USB-C VBUS (5V)
   -> F1 リセッタブルヒューズ（定格は電流予算後に選定）
-  -> +5V_USB
-  -> F1 リセッタブルヒューズ（定格は電流予算後に選定）
+  -> +5V_PROTECTED
   -> U53 NCP1117ST33T3G（候補）
   -> +3V3_MAIN
       -> RP2040 IOVDD / USB_VDD / ADC_AVDD / VREG_VIN
@@ -30,7 +29,6 @@ RP2040内部コアレギュレータ:
 - VREG_VOUTをDVDDへ接続し、+1V1_COREを構成する。
 - VREG_VINとVREG_VOUTへ各1uFを近接配置。
 - IOVDD x6、DVDD x2、USB_VDD、ADC_AVDDへ各100nFを近接配置（合計10個）。
-- TESTENはGNDへ接続。
 - TESTENはGNDへ接続
 - GND端子/露出パッドは推奨レイアウトに従う
 
