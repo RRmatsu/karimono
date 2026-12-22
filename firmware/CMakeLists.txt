@@ -9,11 +9,17 @@ set(CMAKE_CXX_STANDARD 17)
 
 pico_sdk_init()
 
+# Pico SDKに同梱されたTinyUSBを使用する。
+add_subdirectory(${PICO_SDK_PATH}/lib/tinyusb ${CMAKE_CURRENT_BINARY_DIR}/tinyusb)
+
 add_executable(karimono_firmware
     src/main.c
     src/sensor_scan.c
     src/sensor_calibration.c
     src/rt_engine.c
+    src/keymap.c
+    src/usb_hid.c
+    src/usb_descriptors.c
 )
 
 target_include_directories(karimono_firmware PRIVATE include)
@@ -21,6 +27,7 @@ target_link_libraries(karimono_firmware
     pico_stdlib
     hardware_adc
     hardware_gpio
+    tinyusb_device
 )
 
 pico_enable_stdio_usb(karimono_firmware 0)
