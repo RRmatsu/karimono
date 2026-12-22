@@ -1,11 +1,11 @@
 ref,part,candidate_mpn,quantity,status,notes
 U1,MCU,RP2040,1,candidate,bare MCU; flash crystal power circuit required
 U2,QSPI NOR flash,W25Q128JVSIQ,1,candidate,128Mbit 3.3V SOIC-8 candidate; verify package suffix and supply availability before release
-Y1,12MHz crystal,TBD,1,selection pending,follow RP2040 reference design
+Y1,12MHz crystal,ABM8-272-T3,1,reference design candidate,12MHz 10pF CL 50ohm max ESR; validate exact order code availability
 U3-U5,16:1 analog mux,CD74HC4067M96,3,candidate,3.3V operation
 U6-U52,linear Hall sensor,DRV5055A3DBZR,47,prototype candidate,confirm KS-20 field and sensor geometry before release
 J1,USB-C receptacle,USB2.0 USB-C 16-pin or 24-pin,1,selection pending,top edge near ESC/numeric row
-U53,3.3V LDO,500mA class,1,selection pending,verify total sensor current and thermal dissipation
+U53,3.3V LDO,NCP1117ST33T3G,1,reference design candidate,1A SOT-223; thermal check at measured 3V3 load and use 10uF input/output per datasheet
 D1,USB ESD protector,low-capacitance USB2.0 protector,1,selection pending,place adjacent to connector
 F1,resettable fuse,USB VBUS PTC,1,selection pending,select current rating after power budget
 Rcc1/Rcc2,CC pull-down,5.1k 1%,2,defined,one per CC pin
@@ -19,4 +19,7 @@ Cmux,MUX decoupling,100nF X7R,3,prototype candidate,one near each CD74HC4067
 Crp2040,RP2040 supply decoupling,100nF X7R,10,defined by RP2040 reference design,IOVDD x6 plus DVDD x2 plus USB_VDD plus ADC_AVDD
 Cvreg,RP2040 regulator decoupling,1uF X7R,2,defined by RP2040 datasheet,one each at VREG_VIN and VREG_VOUT
 Cbulk,3.3V rail bulk capacitor,10uF X5R,1,prototype candidate,near 3.3V regulator output; confirm regulator stability requirements
-Cusb_in,USB VBUS input capacitor,10uF X5R,1,prototype candidate,confirm fuse and regulator input requirements
+Cusb_in,USB VBUS input capacitor,10uF X5R,1,reference design candidate,confirm regulator input requirements
+Cldo_out,3.3V regulator output capacitor,10uF X5R,1,reference design candidate,confirm NCP1117 stability requirements
+Cxtal1/2,crystal load capacitor,15pF C0G,2,reference design candidate,with ABM8-272-T3; verify PCB parasitics and oscillator startup
+Rxtal,crystal series damping resistor,1k 1%,1,reference design candidate,RP2040 hardware guide reference circuit; verify startup and drive level
