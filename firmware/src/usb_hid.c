@@ -1,59 +1,166 @@
 #include "usb_hid.h"
 
 #include <string.h>
+#include "sensor_calibration.h"
 #include "tusb.h"
+
+#define KARIMONO_FEATURE_REPORT_ID 2u
+#define KARIMONO_FEATURE_REPORT_SIZE 64u
+
+enum {
+    CMD_GET_INFO = 0x01,
+    CMD_GET_RAW = 0x02,
+    CMD_SET_CALIBRATION = 0x03,
+    CMD_GET_CALIBRATION = 0x04,
+    CMD_SAVE_SETTINGS = 0x05,
+    CMD_LOAD_SETTINGS = 0x06,
+    CMD_GET_STATUS = 0x07
+};
+enum {
+    STATUS_OK = 0x00,
+    STATUS_UNKNOWN_COMMAND = 0x01,
+    STATUS_INVALID_KEY = 0x02,
+    STATUS_INVALID_ARGUMENT = 0x03,
+    STATUS_NOT_CALIBRATED = 0x04,
+    STATUS_FLASH_ERROR = 0x05,
+    STATUS_SENSOR_NOT_READY = 0x07
+};
 
 static uint8_t last_report[8];
 static bool have_last_report;
 static uint8_t host_led_report;
+static uint16_t latest_raw[KARIMONO_KEY_COUNT];
+static bool sensors_ready;
+static uint8_t feature_response[KARIMONO_FEATURE_REPORT_SIZE];
+
+static uint16_t read_u16(const uint8_t *p) {
+    return (uint16_t)p[0] | ((uint16_t)p[1] << 8);
+}
+static void write_u16(uint8_t *p, uint16_t value) {
+    p[0] = (uint8_t)value;
+    p[1] = (uint8_t)(value >> 8);
+}
+static void process_feature_request(const uint8_t *request, uint8_t *response) {
+    memset(response, 0, KARIMONO_FEATURE_REPORT_SIZE);
+    response[0] = request[0];
+    response[2] = request[2]; /* sequence */
+    response[3] = request[3]; /* key_id */
+    const uint8_t key = request[3];
+
+    switch (request[0]) {
+    case CMD_GET_INFO:
+        response[1] = STATUS_OK;
+        write_u16(&response[4], 0x0001); /* protocol 0.1 */
+        write_u16(&response[6], KARIMONO_KEY_COUNT);
+        write_u16(&response[8], 0x0001); /* raw + calibration supported */
+        break;
+    case CMD_GET_RAW:
+        if (key >= KARIMONO_KEY_COUNT) response[1] = STATUS_INVALID_KEY;
+        else if (!sensors_ready) response[1] = STATUS_SENSOR_NOT_READY;
+        else {
+            response[1] = STATUS_OK;
+            write_u16(&response[4], latest_raw[key]);
+        }
+        break;
+    case CMD_SET_CALIBRATION: {
+        if (key >= KARIMONO_KEY_COUNT) response[1] = STATUS_INVALID_KEY;
+        else {
+            uint16_t rest = read_u16(&request[4]);
+            uint16_t bottom = read_u16(&request[6]);
+            response[1] = sensor_calibration_set(key, rest, bottom)
+                ? STATUS_OK : STATUS_INVALID_ARGUMENT;
+            if (response[1] == STATUS_OK) {
+                write_u16(&response[4], rest);
+                write_u16(&response[6], bottom);
+            }
+        }
+        break;
+    }
+    case CMD_GET_CALIBRATION: {
+        sensor_calibration_t value;
+        if (key >= KARIMONO_KEY_COUNT) response[1] = STATUS_INVALID_KEY;
+        else if (!sensor_calibration_get(key, &value) || !value.calibrated)
+            response[1] = STATUS_NOT_CALIBRATED;
+        else {
+            response[1] = STATUS_OK;
+            write_u16(&response[4], value.rest_raw);
+            write_u16(&response[6], value.bottom_raw);
+            write_u16(&response[8], 1);
+        }
+        break;
+    }
+    case CMD_SAVE_SETTINGS:
+    case CMD_LOAD_SETTINGS:
+        /* Flash領域予約・CRC付き保存は未実装。成功扱いにはしない。 */
+        response[1] = STATUS_FLASH_ERROR;
+        break;
+    case CMD_GET_STATUS: {
+        uint16_t calibrated = 0;
+        for (uint8_t i = 0; i < KARIMONO_KEY_COUNT; ++i) {
+            sensor_calibration_t value;
+            if (sensor_calibration_get(i, &value) && value.calibrated) ++calibrated;
+        }
+        response[1] = STATUS_OK;
+        write_u16(&response[4], calibrated);
+        write_u16(&response[6], sensors_ready ? 1u : 0u);
+        write_u16(&response[8], 0u);
+        break;
+    }
+    default:
+        response[1] = STATUS_UNKNOWN_COMMAND;
+        break;
+    }
+}
 
 void usb_hid_init(void) {
     memset(last_report, 0, sizeof(last_report));
+    memset(latest_raw, 0, sizeof(latest_raw));
+    memset(feature_response, 0, sizeof(feature_response));
     have_last_report = false;
+    sensors_ready = false;
+    host_led_report = 0;
     (void)tud_init(0);
 }
+void usb_hid_task(void) { tud_task(); }
+bool usb_hid_is_mounted(void) { return tud_mounted(); }
 
-void usb_hid_task(void) {
-    tud_task();
-}
-
-bool usb_hid_is_mounted(void) {
-    return tud_mounted();
+void usb_hid_set_sensor_frame(const sensor_frame_t *frame, bool ready) {
+    sensors_ready = ready && frame != NULL;
+    if (sensors_ready) memcpy(latest_raw, frame->raw, sizeof(latest_raw));
 }
 
 bool usb_hid_send_keyboard(uint8_t modifier, const uint8_t keycodes[6]) {
     if (!keycodes || !tud_hid_ready()) return false;
-
     uint8_t report[8] = {0};
     report[0] = modifier;
-    report[1] = 0; /* Reserved byte in the standard keyboard input report. */
     memcpy(&report[2], keycodes, 6);
-
-    if (have_last_report && memcmp(report, last_report, sizeof(report)) == 0) {
-        return true;
-    }
-
+    if (have_last_report && memcmp(report, last_report, sizeof(report)) == 0) return true;
     if (!tud_hid_keyboard_report(0, modifier, keycodes)) return false;
     memcpy(last_report, report, sizeof(report));
     have_last_report = true;
     return true;
 }
 
-/* Host GET_REPORT request: return the current 8-byte boot keyboard input report. */
 uint16_t tud_hid_get_report_cb(uint8_t instance, uint8_t report_id,
                                hid_report_type_t report_type,
                                uint8_t *buffer, uint16_t reqlen) {
     (void)instance;
-    if (report_id != 0 || report_type != HID_REPORT_TYPE_INPUT || buffer == NULL) {
-        return 0;
+    if (buffer == NULL) return 0;
+    if (report_id == KARIMONO_FEATURE_REPORT_ID &&
+        report_type == HID_REPORT_TYPE_FEATURE) {
+        uint16_t length = reqlen < KARIMONO_FEATURE_REPORT_SIZE
+            ? reqlen : KARIMONO_FEATURE_REPORT_SIZE;
+        memcpy(buffer, feature_response, length);
+        return length;
     }
-
-    uint16_t length = reqlen < sizeof(last_report) ? reqlen : sizeof(last_report);
-    memcpy(buffer, last_report, length);
-    return length;
+    if (report_id == 0 && report_type == HID_REPORT_TYPE_INPUT) {
+        uint16_t length = reqlen < sizeof(last_report) ? reqlen : sizeof(last_report);
+        memcpy(buffer, last_report, length);
+        return length;
+    }
+    return 0;
 }
 
-/* Host SET_REPORT request: capture the keyboard LED output report. */
 void tud_hid_set_report_cb(uint8_t instance, uint8_t report_id,
                            hid_report_type_t report_type,
                            uint8_t const *buffer, uint16_t bufsize) {
@@ -61,5 +168,9 @@ void tud_hid_set_report_cb(uint8_t instance, uint8_t report_id,
     if (report_id == 0 && report_type == HID_REPORT_TYPE_OUTPUT &&
         buffer != NULL && bufsize > 0) {
         host_led_report = buffer[0];
+    } else if (report_id == KARIMONO_FEATURE_REPORT_ID &&
+               report_type == HID_REPORT_TYPE_FEATURE &&
+               buffer != NULL && bufsize == KARIMONO_FEATURE_REPORT_SIZE) {
+        process_feature_request(buffer, feature_response);
     }
 }
