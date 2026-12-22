@@ -1,0 +1,96 @@
+# karimono USB設定通信仕様 v0.1
+
+## 目的
+
+PC側ツールからセンサー診断、47キー校正、Rapid Trigger設定、キーマップ設定を行うための通信仕様を定義する。初期実装はUSB HIDのFeature Reportを使用し、通常のキーボードInput Reportとは分離する。
+
+## インターフェース
+
+- USB HIDインターフェースは現行のキーボードインターフェースを維持する。
+- HID Report ID 2をkarimono設定用Feature Reportとして追加する。
+- Feature Reportのデータ部は64バイト固定。Report IDはHID上のIDとして別に扱う。
+- PC側ツールはVID/PID 0xCAFE/0x4010を開発用識別子として使用する。製品配布前に正式なVID/PIDへ変更する。
+- Little-endian。未使用バイトは0で送信する。
+- コマンド処理は同期・単一要求応答とし、PCは応答を受け取ってから次の要求を送る。
+
+## Feature Reportデータ部（64 bytes）
+
+| Offset | Size | Field | 説明 |
+|---:|---:|---|---|
+| 0 | 1 | command | コマンド番号 |
+| 1 | 1 | status | 要求時0。応答時は結果コード |
+| 2 | 1 | sequence | PCが設定する連番。応答で同じ値を返す |
+| 3 | 1 | key_id | 0〜46。全キー対象コマンドでは0xFF |
+| 4 | 2 | value1 | コマンド別パラメータ |
+| 6 | 2 | value2 | コマンド別パラメータ |
+| 8 | 2 | value3 | コマンド別パラメータ |
+| 10 | 54 | reserved | 0。将来拡張用 |
+
+## コマンド
+
+| Command | 名前 | 要求パラメータ | 応答 |
+|---:|---|---|---|
+| 0x01 | GET_INFO | なし | value1=protocol major/minor packed、value2=key count、value3=capability flags |
+| 0x02 | GET_RAW | key_id | value1=最新ADC raw値 |
+| 0x03 | SET_CALIBRATION | key_id、value1=rest raw、value2=bottom raw | statusと登録値 |
+| 0x04 | GET_CALIBRATION | key_id | value1=rest raw、value2=bottom raw、value3=calibrated(0/1) |
+| 0x05 | SAVE_SETTINGS | key_id=0xFF | Flash保存結果 |
+| 0x06 | LOAD_SETTINGS | key_id=0xFF | Flash読込結果 |
+| 0x07 | GET_STATUS | なし | value1=校正済みキー数、value2=センサー電源状態、value3=firmware status flags |
+
+## Statusコード
+
+- 0x00: OK
+- 0x01: UNKNOWN_COMMAND
+- 0x02: INVALID_KEY
+- 0x03: INVALID_ARGUMENT
+- 0x04: NOT_CALIBRATED
+- 0x05: FLASH_ERROR
+- 0x06: BUSY
+- 0x07: SENSOR_NOT_READY
+
+## 校正フロー
+
+1. PCがGET_INFOとGET_STATUSを実行する。
+2. センサー電源が安定した状態で、各キーのGET_RAWを複数回実行し、解放位置の代表値を取得する。
+3. ユーザーが対象キーを底まで押し、GET_RAWを複数回実行して底打ち位置の代表値を取得する。
+4. PCがSET_CALIBRATIONでrest rawとbottom rawを登録する。
+5. 全キー登録後、GET_CALIBRATIONで47キー分を読み戻して照合する。
+6. SAVE_SETTINGSでFlashへ保存する。
+7. 再起動後にGET_CALIBRATIONで復元を確認する。
+
+## 校正値の妥当性
+
+- ADC rawは0〜4095。
+- 解放値と底打ち値の絶対差は32以上。
+- 出力極性はキーごとに自動判定する。
+- 0〜1000への正規化は既存sensor_calibrationモジュールで行う。
+- 未校正キーはキー入力を発生させない。
+- PC側は各位置で複数サンプルを取得し、外れ値を除外した中央値を使用する。中央値処理はPC側責務とする。
+
+## Flash保存データ（案）
+
+- 専用の最終Flashセクターを使用し、アプリケーションコード領域と重複させない。
+- ヘッダーにmagic、schema version、payload length、CRC32を含める。
+- 47キー分のrest raw、bottom raw、校正フラグを保存する。
+- 書込み前にRAM上で全データを検証し、Flash消去・書込みはUSB処理の安全なタイミングで実行する。
+- Flash容量・Pico SDKのフラッシュサイズ定義・UF2配置を確認し、リンカ／ビルド設定で保存領域を予約するまでは実装を有効化しない。
+- 将来の設定項目追加に備えてschema versionを持たせる。
+
+## 実装上の注意
+
+- 現行のHIDレポート記述子にはキーボードInput Reportしかないため、Report ID 2のFeature Report記述子を追加する必要がある。
+- TinyUSBのtud_hid_get_report_cb / tud_hid_set_report_cbでFeature Reportを処理する。コールバックのbuffer長とReport IDの扱いをTinyUSBの採用バージョンで確認する。
+- GET_RAWはsensor_scan_readの最新フレームから返す。センサー電源OFFまたはUSB未mount時はSENSOR_NOT_READY。
+- SET_CALIBRATIONはRAM上の値を更新する。永続化はSAVE_SETTINGSで明示的に行う。
+- Rapid Trigger設定とキーマップ設定は後続版で同じ64バイト形式に追加する。v0.1では校正・診断コマンドを優先する。
+
+## 未確定・検証事項
+
+- HID Feature Reportの実際のOS別アクセス方法（Windows / macOS / Linux）とPC側ライブラリ互換性。
+- TinyUSBがFeature Reportをコールバックへ渡す際のbuffer長・Report IDの具体的挙動。
+- Flash保存領域の確保方法とUF2への影響。
+- 47センサー接続時のADC値、ノイズ、温度変化、磁石・センサー位置公差。
+- 実機での全キー校正と再起動後の復元。
+
+この文書は通信仕様の初版であり、実装完了や実機検証完了を意味しない。
