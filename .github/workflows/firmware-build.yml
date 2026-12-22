@@ -23,6 +23,8 @@ jobs:
         run: python3 firmware/tests/test_mux_mapping.py
       - name: センサーネットリスト検証
         run: python3 hardware/tests/validate_sensor_netlist.py
+      - name: BOMと接続表の部品番号検証
+        run: python3 hardware/tests/validate_bom_connection_refs.py
       - name: キーマップ・配置整合性テスト
         run: python3 firmware/tests/test_keymap_layout.py
       - name: USB電源シーケンステスト
