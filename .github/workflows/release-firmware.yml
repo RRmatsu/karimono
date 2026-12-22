@@ -86,15 +86,18 @@ jobs:
               "channel": "stable",
               "hardware": {
                   "model": "karimono-rp2040",
-                  "revision": "未確定",
+                  "revision_min": None,
+                  "revision_max": None,
                   "compatibility_status": "要実機確認"
               },
               "minimum_pc_tool_version": "0.1.0",
               "firmware": {
                   "file": firmware.name,
+                  "asset_name": firmware.name,
                   "sha256": digest
               },
               "release_url": f"https://github.com/{repository}/releases/tag/{version}",
+              "release_notes": [],
               "update_notes": [
                   "基板リビジョンと実機適合性を確認してから書き込んでください。",
                   "初期版ではBOOTSELモードへの手動移行が必要です。"
