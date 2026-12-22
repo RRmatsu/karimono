@@ -1,12 +1,27 @@
 cmake_minimum_required(VERSION 3.13)
-include(pico_sdk_import.cmake)
+
+# Pico SDKの場所を PICO_SDK_PATH 環境変数で指定する。
+include($ENV{PICO_SDK_PATH}/external/pico_sdk_import.cmake)
+
 project(karimono_firmware C CXX ASM)
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_CXX_STANDARD 17)
+
 pico_sdk_init()
-add_executable(karimono_firmware src/main.c src/hall_scan.c src/rapid_trigger.c src/keyboard_hid.c)
+
+add_executable(karimono_firmware
+    src/main.c
+    src/sensor_scan.c
+    src/rt_engine.c
+)
+
 target_include_directories(karimono_firmware PRIVATE include)
-target_link_libraries(karimono_firmware pico_stdlib hardware_adc hardware_gpio tinyusb_device tinyusb_board)
+target_link_libraries(karimono_firmware
+    pico_stdlib
+    hardware_adc
+    hardware_gpio
+)
+
 pico_enable_stdio_usb(karimono_firmware 0)
 pico_enable_stdio_uart(karimono_firmware 0)
 pico_add_extra_outputs(karimono_firmware)
