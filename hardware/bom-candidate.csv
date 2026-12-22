@@ -1,0 +1,17 @@
+ref,part,candidate_mpn,quantity,status,notes
+U1,MCU,RP2040,1,candidate,bare MCU; flash crystal power circuit required
+U2,QSPI NOR flash,TBD 2-16MB,1,selection pending,select after firmware size estimate
+Y1,12MHz crystal,TBD,1,selection pending,follow RP2040 reference design
+U3-U5,16:1 analog mux,CD74HC4067M96,3,candidate,3.3V operation
+U6-U51,linear Hall sensor,DRV5055A3DBZR,46,prototype candidate,confirm KS-20 field and sensor geometry before release
+J1,USB-C receptacle,USB2.0 USB-C 16-pin or 24-pin,1,selection pending,top edge near ESC/numeric row
+U52,3.3V LDO,500mA class,1,selection pending,verify total sensor current and thermal dissipation
+D1,USB ESD protector,low-capacitance USB2.0 protector,1,selection pending,place adjacent to connector
+F1,resettable fuse,USB VBUS PTC,1,selection pending,select current rating after power budget
+Rcc1/Rcc2,CC pull-down,5.1k 1%,2,defined,one per CC pin
+Rusb1/Rusb2,USB series resistor,27R 1%,2,defined,one per D+/D- per RP2040 reference
+Rmux_en,MUX enable pull-up,10k,1,defined,keeps muxes disabled during reset
+Rs0-Rs3,MUX address pull-down,10k,4,defined,stable address during reset
+Radc1-Radc3,ADC series resistor,100R,3,prototype candidate,with 1nF shunt capacitor footprint
+Cadc1-Cadc3,ADC filter capacitor,1nF,3,prototype candidate,adjust after scan settling/noise measurement
+Csensor,Hall sensor decoupling,100nF X7R,46,prototype candidate,one near each sensor
