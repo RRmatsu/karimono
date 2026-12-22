@@ -16,3 +16,4 @@ QSPI_SD2,,54,QSPI,Flash IO2,RP2040 dedicated QSPI pin
 QSPI_SD0,,53,QSPI,Flash IO0,RP2040 dedicated QSPI pin
 QSPI_SCLK,,52,QSPI,Flash CLK,RP2040 dedicated QSPI pin
 QSPI_SD3,,51,QSPI,Flash IO3,RP2040 dedicated QSPI pin
+SENSOR_PWR_EN,8,11,GPIO,TPS22918 ON,active high; 100k pulldown; enable only after USB configured
