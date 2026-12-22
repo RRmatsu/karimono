@@ -6,9 +6,12 @@ U54,5 QOD,+3V3_SENSOR,U54,6 VOUT,Tie QOD to VOUT for internal quick output disch
 U54,6 VOUT,+3V3_SENSOR,POWER,+3V3_SENSOR,Switched sensor and MUX rail
 R54,1,SENSOR_PWR_EN,RP2040,GPIO8,100k pulldown resistor from GPIO8 to GND
 R54,2,GND,POWER,GND,100k pulldown
-C54,1,+3V3_MAIN,POWER,+3V3_MAIN,1uF input capacitor close to VIN
+C54A/C54B,1,+3V3_MAIN,POWER,+3V3_MAIN,2x47uF X7R 10V near VIN; verify DC-bias effective capacitance
 C54,2,GND,POWER,GND,1uF input capacitor ground
-C55,1,+3V3_SENSOR,POWER,+3V3_SENSOR,10uF output bulk capacitor candidate
-C55,2,GND,POWER,GND,10uF output capacitor ground
+C55,1,+3V3_SENSOR,POWER,+3V3_SENSOR,1uF output capacitor candidate
+C55,2,GND,POWER,GND,1uF output capacitor ground
 R55,1,+3V3_SENSOR,POWER,+3V3_SENSOR,10k pull-up supply
 R55,2,MUX_EN,RP2040,GPIO6,10k pull-up keeps mux disabled when rail is on
+
+C56,1,CT,U54,4,470pF C0G timing capacitor to GND
+C56,2,GND,POWER,GND,470pF CT capacitor ground
