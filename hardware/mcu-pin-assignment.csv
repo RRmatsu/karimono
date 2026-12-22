@@ -3,7 +3,7 @@ MUX_S0,2,4,GPIO,CD74HC4067 x3 S0,shared address
 MUX_S1,3,5,GPIO,CD74HC4067 x3 S1,shared address
 MUX_S2,4,6,GPIO,CD74HC4067 x3 S2,shared address
 MUX_S3,5,7,GPIO,CD74HC4067 x3 S3,shared address
-MUX_EN,6,8,GPIO,CD74HC4067 x3 EN,active high disable; 10k pull-up to 3V3
+MUX_EN,6,8,GPIO,CD74HC4067 x3 EN,active high disable; 10k pull-up to +3V3_SENSOR
 STATUS_LED,7,9,GPIO,LED optional,optional
 MUX1_SIG,,38,ADC0,CD74HC4067 U3 COMMON,16 sensors; sequential ADC conversion
 MUX2_SIG,,39,ADC1,CD74HC4067 U4 COMMON,16 sensors; same ADC converter, not simultaneous sampling
