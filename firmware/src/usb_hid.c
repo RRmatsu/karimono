@@ -16,6 +16,10 @@ void usb_hid_task(void) {
     tud_task();
 }
 
+bool usb_hid_is_mounted(void) {
+    return tud_mounted();
+}
+
 bool usb_hid_send_keyboard(uint8_t modifier, const uint8_t keycodes[6]) {
     if (!keycodes || !tud_hid_ready()) return false;
 
