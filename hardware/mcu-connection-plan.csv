@@ -19,9 +19,14 @@ U1,45 VREG_VOUT,DVDD_CORE,U1,50 DVDD,core supply
 U1,19 TESTEN,GND,POWER,GND,Must be tied low
 U1,20 XIN,XTAL_IN,Y1,1,12MHz crystal
 U1,21 XOUT,XTAL_OUT,Y1,2,12MHz crystal
-U1,26 RUN,RESET_N,SW2,1,reset switch to GND; pull-up per reference circuit
+U1,26 RUN,RESET_N,SW2,1,reset switch to GND
+SW2,2,GND,POWER,GND,reset switch return
+R_RUN,1,+3V3_MAIN,POWER,+3V3_MAIN,100k RUN pull-up
+R_RUN,2,RESET_N,U1,26 RUN,100k RUN pull-up
 U1,24 SWCLK,SWCLK,J2,1,SWD debug header
 U1,25 SWDIO,SWDIO,J2,2,SWD debug header
+J2,3,GND,POWER,GND,SWD ground reference
+J2,4,+3V3_MAIN,POWER,+3V3_MAIN,SWD target voltage reference
 U1,56 QSPI_SS_N,FLASH_CS_N,U2,1 CS#,QSPI flash chip select
 U1,55 QSPI_SD1,FLASH_IO1,U2,2 DO/IO1,W25Q128 IO1
 U1,54 QSPI_SD2,FLASH_IO2,U2,3 WP#/IO2,W25Q128 IO2
