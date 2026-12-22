@@ -47,6 +47,8 @@ int main(void) {
             }
         }
 
+        usb_hid_set_sensor_frame(&frame, sensor_ready);
+
         for (uint8_t key = 0; key < KARIMONO_KEY_COUNT; ++key) {
             uint16_t travel = 0;
             if (sensor_ready &&
