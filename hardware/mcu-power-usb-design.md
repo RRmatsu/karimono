@@ -16,11 +16,20 @@ USB-C VBUS (5V)
       -> 3個のCD74HC4067
       -> QSPI Flash
 
+RP2040 QFN-56電源端子（RP2040 Datasheet Release 13）:
+- pin 1/10/22/33/42/49 IOVDD -> +3V3_MAIN
+- pin 43 ADC_AVDD -> +3V3_MAIN
+- pin 48 USB_VDD -> +3V3_MAIN
+- pin 44 VREG_VIN -> +3V3_MAIN
+- pin 45 VREG_VOUT -> +1V1_CORE
+- pin 23/50 DVDD -> +1V1_CORE
+- pin 19 TESTEN -> GND
+
 RP2040内部コアレギュレータ:
-- VREG_VOUT -> DVDD
-- VREG_VINへ1uF以上を近接配置
-- VREG_VOUTへ1uF以上を近接配置
-- 各DVDD/IOVDD/USB_VDD/ADC_AVDDにデータシート指定のデカップリングを配置
+- VREG_VOUTをDVDDへ接続し、+1V1_COREを構成する。
+- VREG_VINとVREG_VOUTへ各1uFを近接配置。
+- IOVDD x6、DVDD x2、USB_VDD、ADC_AVDDへ各100nFを近接配置（合計10個）。
+- TESTENはGNDへ接続。
 - TESTENはGNDへ接続
 - GND端子/露出パッドは推奨レイアウトに従う
 
