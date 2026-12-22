@@ -9,8 +9,35 @@ permissions:
   contents: write
 
 jobs:
+  host-tests:
+    name: ホスト側テスト
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: ソース取得
+        uses: actions/checkout@v4
+      - name: MUX割当整合性テスト
+        run: python3 firmware/tests/test_mux_mapping.py
+      - name: センサーネットリスト検証
+        run: python3 hardware/tests/validate_sensor_netlist.py
+      - name: BOMと接続表の部品番号検証
+        run: python3 hardware/tests/validate_bom_connection_refs.py
+      - name: キーマップ・配置整合性テスト
+        run: python3 firmware/tests/test_keymap_layout.py
+      - name: USB電源シーケンステスト
+        run: python3 firmware/tests/test_usb_power_sequence.py
+      - name: C言語単体テスト
+        run: |
+          cc -std=c11 -Wall -Wextra -Werror -Ifirmware/include firmware/src/rt_engine.c firmware/tests/test_rt_engine.c -o /tmp/test_rt_engine
+          /tmp/test_rt_engine
+          cc -std=c11 -Wall -Wextra -Werror -Ifirmware/include firmware/src/sensor_calibration.c firmware/tests/test_sensor_calibration.c -o /tmp/test_sensor_calibration
+          /tmp/test_sensor_calibration
+          cc -std=c11 -Wall -Wextra -Werror -Ifirmware/include firmware/src/keymap.c firmware/tests/test_keymap.c -o /tmp/test_keymap
+          /tmp/test_keymap
+
   build-and-release:
     name: UF2ビルドとRelease公開
+    needs: host-tests
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
