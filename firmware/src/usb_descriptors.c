@@ -52,7 +52,7 @@ static uint8_t const configuration_descriptor[] = {
         0,
         CONFIG_TOTAL_LEN,
         TUSB_DESC_CONFIG_ATT_REMOTE_WAKEUP,
-        100
+        500
     ),
     TUD_HID_DESCRIPTOR(
         ITF_NUM_HID,
