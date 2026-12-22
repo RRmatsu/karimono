@@ -39,8 +39,8 @@ for row in rows:
         f"{sense_net} missing {mux_ref} channel {channel} pin {mux_pin}"
     )
 
-for mux_ref, pin in (("U3", "4"), ("U3", "5"), ("U3", "6"), ("U3", "7"), ("U3", "8"),
-                     ("U4", "4"), ("U5", "4")):
+for mux_ref, pin in ((ref, pin) for ref in ("U3", "U4", "U5")
+                     for pin in ("10", "11", "14", "13", "15")):
     assert any((node.attrib["ref"], node.attrib["pin"]) == (mux_ref, pin)
                for net in nets.values() for node in net.findall("node")), (
         f"Missing MUX address/enable pin {mux_ref}.{pin}"
