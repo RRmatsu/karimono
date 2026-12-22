@@ -21,7 +21,7 @@ def expand_ref_token(token):
 bom_rows = read_csv(ROOT / "hardware" / "bom-candidate.csv")
 bom_refs = set()
 for row in bom_rows:
-    bom_refs |= expand_ref_token(row["ref"])
+    bom_refs |= {ref.upper() for ref in expand_ref_token(row["ref"])}
 
 connection_files = [
     ROOT / "hardware" / "mcu-connection-plan.csv",
@@ -37,7 +37,7 @@ for path in connection_files:
                 if ref == "RP2040":
                     used_refs.add("U1")
                 continue
-            used_refs.add(ref)
+            used_refs.add(ref.upper())
 
 missing = sorted(ref for ref in used_refs if ref not in bom_refs)
 assert not missing, "Connection-plan components missing from BOM: " + ", ".join(missing)
