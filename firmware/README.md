@@ -33,4 +33,4 @@ cmake -S firmware -B firmware/build -DPICO_BOARD=pico
 cmake --build firmware/build
 ```
 
-このファームウェアはセンサー極性・磁石距離を仮定しません。HID未実装のため、現時点ではUSBキーボードとして動作しません。
+USB HIDは初期実装です。USB VID/PIDは開発用仮値（0xCAFE / 0x4010）であり、製品配布前に正式な割当へ変更します。センサー校正値が未登録のキーは誤入力防止のため解放扱いとなるため、現段階では校正データ保存・初回校正UIが必要です。
