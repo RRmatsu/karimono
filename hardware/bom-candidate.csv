@@ -1,6 +1,6 @@
 ref,part,candidate_mpn,quantity,status,notes
 U1,MCU,RP2040,1,candidate,bare MCU; flash crystal power circuit required
-U2,QSPI NOR flash,TBD 2-16MB,1,selection pending,select after firmware size estimate
+U2,QSPI NOR flash,W25Q128JVSIQ,1,candidate,128Mbit 3.3V SOIC-8 candidate; verify package suffix and supply availability before release
 Y1,12MHz crystal,TBD,1,selection pending,follow RP2040 reference design
 U3-U5,16:1 analog mux,CD74HC4067M96,3,candidate,3.3V operation
 U6-U52,linear Hall sensor,DRV5055A3DBZR,47,prototype candidate,confirm KS-20 field and sensor geometry before release
