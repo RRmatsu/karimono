@@ -26,10 +26,10 @@ static const uint8_t usages[KARIMONO_KEY_COUNT] = {
 };
 
 static const uint8_t modifiers[KARIMONO_KEY_COUNT] = {
-    [40] = HID_MOD_LSHIFT,
-    [43] = HID_MOD_LCTRL,
-    [44] = HID_MOD_LGUI,
-    [45] = HID_MOD_LALT
+    [32] = HID_MOD_LSHIFT,
+    [41] = HID_MOD_LCTRL,
+    [42] = HID_MOD_LGUI,
+    [43] = HID_MOD_LALT
 };
 
 void keymap_build_report(
