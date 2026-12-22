@@ -27,6 +27,8 @@ jobs:
         run: |
           cc -std=c11 -Wall -Wextra -Werror -Ifirmware/include firmware/src/rt_engine.c firmware/tests/test_rt_engine.c -o /tmp/test_rt_engine
           /tmp/test_rt_engine
+          cc -std=c11 -Wall -Wextra -Werror -Ifirmware/include firmware/src/sensor_calibration.c firmware/tests/test_sensor_calibration.c -o /tmp/test_sensor_calibration
+          /tmp/test_sensor_calibration
 
   rp2040:
     runs-on: ubuntu-latest
