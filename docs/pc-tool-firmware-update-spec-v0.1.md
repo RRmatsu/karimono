@@ -96,6 +96,14 @@ RP2040の標準ROMブートローダーはUSB BOOTSELモードでUF2を書き込
 - 上記の安全条件を検証するホスト側単体テスト
 - GitHub ActionsによるRelease用UF2・SHA-256・マニフェスト生成処理
 
+
+### USB機器情報取得（初期実装）
+
+- `tools/karimono_update.py device-info` で開発用VID/PID（0xCAFE:0x4010）のHID Feature Reportを読み取り、ファームウェア版、機種コード、基板リビジョンコード、キー数、VID/PIDを表示する。
+- HID通信ライブラリは `tools/requirements.txt` の依存関係を使用する。
+- 基板リビジョンコード0は未確定として表示し、更新可能なリビジョンとみなさない。
+- USB接続、Feature ReportのOS別挙動、実機からの値の読み取りはまだ実機検証が必要。
+
 ### 未実装・未検証
 
 - GUI化・Windows配布パッケージ
