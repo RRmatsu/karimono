@@ -9,7 +9,8 @@
 USB-C VBUS (5V)
   -> F1 リセッタブルヒューズ（定格は電流予算後に選定）
   -> +5V_USB
-  -> U53 3.3V LDO
+  -> F1 リセッタブルヒューズ（定格は電流予算後に選定）
+  -> U53 NCP1117ST33T3G（候補）
   -> +3V3_MAIN
       -> RP2040 IOVDD / USB_VDD / ADC_AVDD / VREG_VIN
       -> 47個のDRV5055A3
@@ -42,7 +43,7 @@ RP2040内部コアレギュレータ:
 | RP2040 + Flash | 実動作条件で積算 |
 | USB ESD/LED等 | 実装部品に応じて積算 |
 
-LDOは合計電流、USB供給制限、熱抵抗、銅箔面積を確認して選ぶ。現時点では型番を確定しない。
+U53はRP2040最小設計例で使われるNCP1117ST33T3G（SOT-223、1A）を候補にする。入力・出力に各10uFを配置する案。ただし、47センサー最大188mAにRP2040/MUX/Flashの負荷を加えた時の損失と温度上昇を計算し、銅箔面積を決める。発熱が許容外なら降圧型DC/DCへ変更する。
 
 ## USB-C USB 2.0 device
 
@@ -57,7 +58,8 @@ LDOは合計電流、USB供給制限、熱抵抗、銅箔面積を確認して�
 
 ## クロック・Flash・デバッグ
 
-- XIN/XOUTに12MHz水晶を接続。USBブートROMの条件に合わせる。
+- XIN/XOUTにABM8-272-T3（12MHz、CL=10pF、ESR最大50Ω）を候補として接続する。
+- Raspberry PiのRP2040ハードウェア設計例に従い、各側15pF C0G、XOUT側に1kΩ直列抵抗を初期候補とする。基板寄生容量を含め、発振起動・ドライブレベルを試作で確認する。
 - QSPI_CS_N、QSPI_SCLK、QSPI_SD0〜SD3を外部QSPI NOR Flashへ接続。
 - FlashはRP2040推奨回路と対応電圧の部品を選ぶ。容量はファームウェアと設定領域の見積後に決定。
 - RUNにリセットスイッチ（またはテストパッド）を設ける。
@@ -73,3 +75,8 @@ RP2040のGPIO26〜GPIO28はADC0〜ADC2だが、内部ADCは1個の変換器を�
 
 - Raspberry Pi RP2040 datasheet: https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf
 - RP2040 hardware design with RP2040: https://datasheets.raspberrypi.com/rp2040/hardware-design-with-rp2040.pdf
+
+## 参照資料（部品選定）
+
+- Raspberry Pi RP2040 Hardware Design: https://pip-assets.raspberrypi.com/categories/814-rp2040/documents/RP-008279-DS-2-hardware-design-with-rp2040.pdf
+- Raspberry Pi RP2040 Datasheet: https://pip-assets.raspberrypi.com/categories/814-rp2040/documents/RP-008371-DS-2-rp2040-datasheet.pdf
