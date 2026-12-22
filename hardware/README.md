@@ -2,9 +2,27 @@
 
 回路図、基板設計、部品ライブラリ、部品表を管理する。
 
-- `schematic/`：回路図
+- `schematic/`：KiCad回路図
 - `pcb/`：プリント基板データ
 - `library/`：部品・フットプリント等のライブラリ
 - `bom/`：部品表
+- `tests/`：接続表・ネットリストの自動検証
 
-部品型番は仕様照合が完了してから確定する。
+## 現在の設計ファイル
+
+- `netlist-connection-plan.csv`：47キーHallセンサーと3個のMUXの端子接続
+- `mcu-connection-plan.csv`：RP2040、USB-C、QSPI Flashの接続案
+- `mcu-pin-assignment.csv`：RP2040 QFN-56のGPIO/物理端子番号
+- `ic-pinout-reference.md`：DRV5055A3とCD74HC4067の端子対応
+- `karimono-sensor-netlist.xml`：センサー/MUX系統のKiCad XML形式ネットリスト草案
+- `bom-candidate.csv`：部品候補表
+
+## 次の設計工程
+
+1. KiCadシンボルとフットプリントを確定する。
+2. センサー/MUX、MCU/Flash、USB-C/電源の回路図シートを作成する。
+3. ERCで未接続・電源フラグ・端子型を確認する。
+4. 基板配置と配線を行い、DRCを通す。
+5. Gerber、ドリル、BOM、実装座標を出力する。
+
+部品型番・フットプリントは仕様照合が完了してから確定する。現在のXMLは接続確認用の草案であり、完成したKiCad回路図や製造データではない。
