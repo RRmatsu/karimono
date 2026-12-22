@@ -53,10 +53,15 @@ class UpdateToolTests(unittest.TestCase):
         self.assertFalse(revision_in_range("C", "A", "B"))
         self.assertFalse(revision_in_range("未確定", "A", "B"))
 
-    def test_rejects_unverified_hardware(self):
-        manifest, assets, _ = self.manifest(compatibility_status="要実機確認")
-        with self.assertRaisesRegex(UpdateError, "未確認"):
-            validate_manifest(manifest, assets)
+    def test_rejects_unverified_hardware_download(self):
+        manifest, assets, payload = self.manifest(compatibility_status="要実機確認")
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / "firmware.uf2"
+            with patch("karimono_update.load_latest_release", return_value=({}, manifest, assets)), \\
+                 patch("karimono_update.http_get", return_value=payload):
+                with self.assertRaisesRegex(UpdateError, "未確認"):
+                    download_verified(target, "A")
+            self.assertFalse(target.exists())
 
     def test_rejects_wrong_product(self):
         manifest, assets, _ = self.manifest()
