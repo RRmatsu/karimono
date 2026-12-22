@@ -1,7 +1,7 @@
 source_ref,source_pin,net,destination_ref,destination_pin,notes
 J1,A4/A9/B4/B9 VBUS,+5V_USB,F1,1,USB VBUS input
 F1,2,+5V_PROTECTED,U53,IN,3.3V regulator input; regulator topology/part pending
-U1,1/10/22/33/42 IOVDD,+3V3_MAIN,POWER,+3V3,RP2040 digital IO supply pins
+U1,1/10/22/33/42/49 IOVDD,+3V3_MAIN,POWER,+3V3,RP2040 digital IO supply pins
 U1,48 USB_VDD,+3V3_MAIN,POWER,+3V3,USB PHY supply
 U1,43 ADC_AVDD,+3V3_MAIN,POWER,+3V3,ADC analog supply; local decoupling
 U1,44 VREG_VIN,+3V3_MAIN,POWER,+3V3,internal regulator input
