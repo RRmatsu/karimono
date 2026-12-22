@@ -140,12 +140,12 @@ USBはRP2040専用USB端子を使う。GPIO割当はRP2040裸チップの候補�
 |---|---|---:|---|
 | U1 | RP2040 | 1 | 候補 |
 | U2 | QSPI NOR Flash (W25Q128JVSIQ候補) | 1 | 128Mbit候補。正式採用前に電圧・パッケージ確認 |
-| Y1 | 12MHz crystal | 1 | 推奨回路に合わせる |
+| Y1 | ABM8-272-T3 12MHz crystal | 1 | Raspberry Pi推奨候補。15pF×2、1kΩ直列抵抗も候補 |
 | U3-U5 | CD74HC4067 | 3 | 候補確定 |
 | Cmux | 100nF X7R | 3 | 各MUXのVCC-GND間に配置 |
 | U6-U52 | DRV5055A3 | 47 | 磁束/配置試験前の候補 |
 | J1 | USB Type-C receptacle | 1 | USB2.0 device対応 |
-| U53 | 3.3V LDO | 1 | 500mAクラス候補 |
+| U53 | NCP1117ST33T3G 3.3V LDO | 1 | 1A SOT-223候補。熱設計を要確認 |
 | D1 | USB D+/D− ESD protector | 1 | 低容量品 |
 | F1 | Resettable fuse | 1 | 電流定格未確定 |
 | Rcc1/Rcc2 | 5.1kΩ | 2 | CC pull-down |
