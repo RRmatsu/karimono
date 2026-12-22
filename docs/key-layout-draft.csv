@@ -1,6 +1,6 @@
 id,row,label,x_u,y_u,width_u,height_u,kind,notes
-USB-C,上部,USB Type-C,0,-1,1,1,connector,ESCキーの上側に配置
-ESC,最上段,ESC,0,0,1,1,key,数字1キーの左隣
+USB-C,上部,USB Type-C,0,0,1,1,connector,ESC・数字列の上側に配置
+ESC,数字列,ESC,0,1,1,1,key,数字1キーと同じ段で左隣
 N1,数字列,1,1,1,1,1,key,各数字キーを1U間隔で配置
 N2,数字列,2,2,1,1,1,key,各数字キーを1U間隔で配置
 N3,数字列,3,3,1,1,1,key,各数字キーを1U間隔で配置
