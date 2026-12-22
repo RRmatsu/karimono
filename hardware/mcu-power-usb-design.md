@@ -1,0 +1,66 @@
+# RP2040・USB-C・電源 回路接続案 v0.1
+
+更新日: 2026-12-22
+
+この資料はRP2040裸チップを使う前提の電源・USB・クロック周辺の接続要求を整理したもの。KiCadの正式なシンボル接続・フットプリント・ERCは未作成であり、製造データではない。
+
+## 電源ツリー
+
+USB-C VBUS (5V)
+  -> F1 リセッタブルヒューズ（定格は電流予算後に選定）
+  -> +5V_USB
+  -> U53 3.3V LDO
+  -> +3V3_MAIN
+      -> RP2040 IOVDD / USB_VDD / ADC_AVDD / VREG_VIN
+      -> 47個のDRV5055A3
+      -> 3個のCD74HC4067
+      -> QSPI Flash
+
+RP2040内部コアレギュレータ:
+- VREG_VOUT -> DVDD
+- VREG_VINへ1uF以上を近接配置
+- VREG_VOUTへ1uF以上を近接配置
+- 各DVDD/IOVDD/USB_VDD/ADC_AVDDにデータシート指定のデカップリングを配置
+- TESTENはGNDへ接続
+- GND端子/露出パッドは推奨レイアウトに従う
+
+## 電流予算の初期値
+
+| 負荷 | 電流見積もり |
+|---|---:|
+| DRV5055A3 ×47 | 94mA typ / 188mA max |
+| CD74HC4067 ×3 | データシートとスイッチング条件で積算 |
+| RP2040 + Flash | 実動作条件で積算 |
+| USB ESD/LED等 | 実装部品に応じて積算 |
+
+LDOは合計電流、USB供給制限、熱抵抗、銅箔面積を確認して選ぶ。現時点では型番を確定しない。
+
+## USB-C USB 2.0 device
+
+- USB-C receptacleのVBUS端子を+5V_USBへ。
+- CC1とCC2にそれぞれ5.1kΩ RdをGNDへ。
+- USB-CのA側/B側のD+をまとめUSB_DPへ、D−をまとめUSB_DMへ（コネクタの端子表に従って配線）。
+- RP2040 USB_DP/USB_DMにそれぞれ27Ω直列抵抗を配置。
+- D+/D−コネクタ近傍に低容量USB2.0 ESD保護を配置。
+- D+/D−は差動ペアとして連続したGNDリファレンス面上に配線。
+- VBUSをRP2040の3.3V電源へ直接接続しない。
+- USBシェルのGND接続は筐体/EMC方針に合わせて決定。
+
+## クロック・Flash・デバッグ
+
+- XIN/XOUTに12MHz水晶を接続。USBブートROMの条件に合わせる。
+- QSPI_CS_N、QSPI_SCLK、QSPI_SD0〜SD3を外部QSPI NOR Flashへ接続。
+- FlashはRP2040推奨回路と対応電圧の部品を選ぶ。容量はファームウェアと設定領域の見積後に決定。
+- RUNにリセットスイッチ（またはテストパッド）を設ける。
+- BOOTSELはFlashのQSPI_SS_Nを起動時にGNDへ引ける構成とし、押しボタンまたはテストパッドを設ける。
+- SWDIO、SWCLK、GND、3V3のデバッグパッドを設ける。
+- GPIO2〜GPIO6、GPIO26〜GPIO28は現行MUX割当を維持する。
+
+## 設計の注意
+
+RP2040のGPIO26〜GPIO28はADC0〜ADC2だが、内部ADCは1個の変換器をアナログMUXで切り替えて使う。3個のCD74HC4067出力を同時サンプルするわけではなく、ADC0/1/2をソフトウェアで順番に変換する。走査遅延は実測して評価する。
+
+## 参照資料
+
+- Raspberry Pi RP2040 datasheet: https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf
+- RP2040 hardware design with RP2040: https://datasheets.raspberrypi.com/rp2040/hardware-design-with-rp2040.pdf
