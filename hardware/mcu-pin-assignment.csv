@@ -1,10 +1,18 @@
-signal,rp2040_gpio,peripheral,destination,notes
-MUX_S0,2,GPIO,CD74HC4067 x3 S0,shared address
-MUX_S1,3,GPIO,CD74HC4067 x3 S1,shared address
-MUX_S2,4,GPIO,CD74HC4067 x3 S2,shared address
-MUX_S3,5,GPIO,CD74HC4067 x3 S3,shared address
-MUX_EN,6,GPIO,CD74HC4067 x3 EN,active high disable; 10k pull-up to 3V3
-STATUS_LED,7,GPIO,LED optional,optional
-MUX1_SIG,26,ADC0,RP2040 ADC0,16 sensors
-MUX2_SIG,27,ADC1,RP2040 ADC1,16 sensors
-MUX3_SIG,28,ADC2,RP2040 ADC2,14 sensors
+signal,rp2040_gpio,rp2040_qfn56_pin,peripheral,destination,notes
+MUX_S0,2,4,GPIO,CD74HC4067 x3 S0,shared address
+MUX_S1,3,5,GPIO,CD74HC4067 x3 S1,shared address
+MUX_S2,4,6,GPIO,CD74HC4067 x3 S2,shared address
+MUX_S3,5,7,GPIO,CD74HC4067 x3 S3,shared address
+MUX_EN,6,8,GPIO,CD74HC4067 x3 EN,active high disable; 10k pull-up to 3V3
+STATUS_LED,7,9,GPIO,LED optional,optional
+MUX1_SIG,,38,ADC0,CD74HC4067 U3 COMMON,16 sensors; sequential ADC conversion
+MUX2_SIG,,39,ADC1,CD74HC4067 U4 COMMON,16 sensors; same ADC converter, not simultaneous sampling
+MUX3_SIG,,40,ADC2,CD74HC4067 U5 COMMON,15 sensors; same ADC converter, not simultaneous sampling
+USB_DM,,46,USB,USB-C D-,RP2040 dedicated USB pin
+USB_DP,,47,USB,USB-C D+,RP2040 dedicated USB pin
+QSPI_SS_N,,56,QSPI,Flash CS#,RP2040 dedicated QSPI pin
+QSPI_SD1,,55,QSPI,Flash IO1,RP2040 dedicated QSPI pin
+QSPI_SD2,,54,QSPI,Flash IO2,RP2040 dedicated QSPI pin
+QSPI_SD0,,53,QSPI,Flash IO0,RP2040 dedicated QSPI pin
+QSPI_SCLK,,52,QSPI,Flash CLK,RP2040 dedicated QSPI pin
+QSPI_SD3,,51,QSPI,Flash IO3,RP2040 dedicated QSPI pin
