@@ -9,7 +9,7 @@ if(NOT PICO_SDK_PATH)
 endif()
 include(${PICO_SDK_PATH}/external/pico_sdk_import.cmake)
 
-project(karimono_firmware C CXX ASM)
+project(karimono_firmware VERSION 0.1.0 LANGUAGES C CXX ASM)
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_CXX_STANDARD 17)
 
@@ -29,6 +29,11 @@ add_executable(karimono_firmware
 )
 
 target_include_directories(karimono_firmware PRIVATE include)
+target_compile_definitions(karimono_firmware PRIVATE
+    KARIMONO_FW_VERSION_MAJOR=${PROJECT_VERSION_MAJOR}
+    KARIMONO_FW_VERSION_MINOR=${PROJECT_VERSION_MINOR}
+    KARIMONO_FW_VERSION_PATCH=${PROJECT_VERSION_PATCH}
+)
 target_link_libraries(karimono_firmware
     pico_stdlib
     hardware_adc
