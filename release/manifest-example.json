@@ -1,25 +1,23 @@
 {
   "schema_version": 1,
   "product": "karimono",
-  "release_version": "0.2.0",
+  "release_version": "v0.2.0",
   "channel": "stable",
   "hardware": {
     "model": "karimono-rp2040",
-    "revision_min": "A",
-    "revision_max": "A"
+    "revision_min": null,
+    "revision_max": null,
+    "compatibility_status": "要実機確認"
   },
   "minimum_pc_tool_version": "0.1.0",
   "firmware": {
     "file": "karimono_firmware.uf2",
-    "sha256": "RELEASE作成時に実際のSHA-256へ置換",
-    "asset_name": "karimono_firmware.uf2"
+    "asset_name": "karimono_firmware.uf2",
+    "sha256": "RELEASE作成時に実際のSHA-256へ置換"
   },
-  "release_notes": [
-    "センサー走査処理を改善",
-    "Rapid Triggerの動作を改善"
-  ],
+  "release_notes": [],
   "update_notes": [
-    "更新前にUSBケーブルを抜かないでください",
-    "初期版ではBOOTSELモードへの手動移行が必要です"
+    "基板リビジョンと実機適合性を確認してから書き込んでください。",
+    "初期版ではBOOTSELモードへの手動移行が必要です。"
   ]
 }
