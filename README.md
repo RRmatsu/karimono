@@ -42,11 +42,12 @@ Gateron磁気式スイッチを採用した47キーのカスタムキーボー�
 
 ## PCツールとファームウェア更新
 
-- PC側の開発用校正CLIは `tools/karimono_calibrate.py` にあります。現時点では校正・診断用であり、ファームウェア自動更新機能は未実装です。
+- PC側の開発用校正CLIは `tools/karimono_calibrate.py`、Release確認・UF2取得ツールは `tools/karimono_update.py` です。後者はRelease情報の確認、UF2取得、SHA-256検証まで実装済みです。
 - ファームウェア更新はPCツールを主体とし、GitHub Releasesを正式な配布元にする方針です。
 - `v*`タグの公開時に、UF2・SHA-256・配布マニフェストを生成してGitHub Releaseへ添付するワークフローを追加しました（実際のRelease公開は未検証）。
-- 更新時は対象機種・バージョンを確認し、UF2のSHA-256を検証してから書き込みます。
+- `python tools/karimono_update.py check --current-version 0.1.0` で最新版を確認し、`python tools/karimono_update.py download --hardware-revision A` で対象リビジョンのUF2を取得・検証できます。現行Releaseは基板適合性が未確認のため、ツールはダウンロードを拒否します。
 - 初期段階ではRP2040のBOOTSELモードへの手動移行を案内します。通常動作中からの自動移行は実機検証後に対応します。
+- BOOTSELへの移行とUF2書き込みはまだ手動です。PC更新ツールは `tools/tests/test_karimono_update.py` で安全条件をテストします。
 - 詳細仕様：`docs/pc-tool-firmware-update-spec-v0.1.md`
 - 実装管理：GitHub Issue [#2](https://github.com/RRmatsu/karimono/issues/2)
 
