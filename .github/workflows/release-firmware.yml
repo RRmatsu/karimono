@@ -1,0 +1,90 @@
+name: ファームウェアRelease作成
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    name: UF2ビルドとRelease公開
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: ソース取得
+        uses: actions/checkout@v4
+
+      - name: ビルドツール導入
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake gcc-arm-none-eabi libnewlib-arm-none-eabi build-essential
+
+      - name: Raspberry Pi Pico SDK取得
+        run: |
+          git clone --depth 1 --branch 2.1.1 https://github.com/raspberrypi/pico-sdk.git "$RUNNER_TEMP/pico-sdk"
+          git -C "$RUNNER_TEMP/pico-sdk" submodule update --init
+
+      - name: RP2040 UF2ビルド
+        run: |
+          export PICO_SDK_PATH="$RUNNER_TEMP/pico-sdk"
+          cmake -S firmware -B build -DPICO_SDK_PATH="$PICO_SDK_PATH" -DPICO_BOARD=pico
+          cmake --build build --parallel
+
+      - name: UF2とチェックサム・マニフェストを作成
+        env:
+          RELEASE_VERSION: ${{ github.ref_name }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          mkdir -p release-assets
+          cp build/karimono_firmware.uf2 release-assets/karimono_firmware.uf2
+          cd release-assets
+          sha256sum karimono_firmware.uf2 > karimono_firmware.uf2.sha256
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+
+          firmware = Path("karimono_firmware.uf2")
+          digest = hashlib.sha256(firmware.read_bytes()).hexdigest()
+          version = os.environ["RELEASE_VERSION"]
+          repository = os.environ["REPOSITORY"]
+          manifest = {
+              "schema_version": 1,
+              "product": "karimono",
+              "release_version": version,
+              "channel": "stable",
+              "hardware": {
+                  "model": "karimono-rp2040",
+                  "revision": "未確定",
+                  "compatibility_status": "要実機確認"
+              },
+              "minimum_pc_tool_version": "0.1.0",
+              "firmware": {
+                  "file": firmware.name,
+                  "sha256": digest
+              },
+              "release_url": f"https://github.com/{repository}/releases/tag/{version}",
+              "update_notes": [
+                  "基板リビジョンと実機適合性を確認してから書き込んでください。",
+                  "初期版ではBOOTSELモードへの手動移行が必要です。"
+              ]
+          }
+          Path("manifest.json").write_text(
+              json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+              encoding="utf-8"
+          )
+          PY
+
+      - name: GitHub Releaseを作成
+        uses: softprops/action-gh-release@v2
+        with:
+          name: karimono ${{ github.ref_name }}
+          generate_release_notes: true
+          files: |
+            release-assets/karimono_firmware.uf2
+            release-assets/karimono_firmware.uf2.sha256
+            release-assets/manifest.json
