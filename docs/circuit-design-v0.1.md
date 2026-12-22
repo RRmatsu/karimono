@@ -30,7 +30,7 @@
 
 Gateronの製品仕様では、KS-20は磁気式キーボード用で、N極をPCB側へ向ける仕様。全ストロークの磁束値は初期75±15Gs、底打ち700±80Gsとされる。
 
-DRV5055は3.3V/5V動作、VCC/2を静止出力とするアナログHallセンサー。A3は5V条件で25mV/mT、3.3V条件の特性グラフでは概ね13〜17mV/mTの感度域となる。KS-20の公称磁束をそのままセンサー位置での磁束とみなすことはできないため、A3は初期候補であって確定部品ではない。
+DRV5055は3.3V/5V動作、VCC/2を静止出力とするアナログHallセンサー。TIデータシートの3.3V条件でA3の代表感度は15mV/mT（規格値14.3〜15.8mV/mT）、線形磁界範囲は±88mT。A3のDBZ/SOT-23-3端子はpin 1=VCC、pin 2=OUT、pin 3=GND。KS-20の公称磁束をそのままセンサー位置での磁束とみなすことはできないため、A3は初期候補であって確定部品ではない。
 
 ### 3.2 センサー配線
 
@@ -45,12 +45,13 @@ DRV5055は3.3V/5V動作、VCC/2を静止出力とするアナログHallセンサ
 
 ### 4.1 部品と接続
 
-CD74HC4067 ×3:
-- VCC → +3V3
-- GND → GND
-- S0〜S3 → 3個共通のMCU GPIO
-- EN → 3個共通のMUX_EN信号
-- SIG/COM → MCU ADCへ個別接続
+CD74HC4067 ×3（24ピン版の端子番号は `hardware/ic-pinout-reference.md` 参照）:
+- pin 24 VCC → +3V3（各ICに100nFを近接配置）
+- pin 12 GND → GND
+- pin 10 S0 / pin 11 S1 / pin 14 S2 / pin 13 S3 → 3個共通のMCU GPIO
+- pin 15 E → 3個共通のMUX_EN信号（HIGHで無効、LOWで有効）
+- pin 1 COMMON I/O → MCU ADCへ個別接続
+- I0〜I15 → 各HallセンサーOUTへ接続
 
 | MUX | SIG接続 | 使用入力 |
 |---|---|---:|
@@ -109,7 +110,7 @@ USB-Cコネクタはユーザー指定どおりESC・数字列の上側に置く
 
 - VBUS 5Vに入力保護（リセッタブルヒューズ候補）を設ける。
 - 5Vから3.3V LDOで+3V3を生成する。
-- LDOはセンサー47個、MUX3個、RP2040、Flashを含む負荷電流と熱損失を満たすものを選ぶ。500mAクラスを初期候補とするが、センサー実電流とUSB供給条件を積算して最終決定する。
+- DRV5055A3は3.3V時にtyp 2mA、max 4mAのため、47個分で約94〜188mA。これにMUX3個、RP2040、Flash、USB周辺回路の消費を加算する。LDOはセンサー47個、MUX3個、RP2040、Flashを含む負荷電流と熱損失を満たすものを選ぶ。500mAクラスを初期候補とするが、全負荷・USB供給条件を積算して最終決定する。
 - +3V3はセンサー/MUX/MCUへ分配し、アナログセンサー電源には各IC近傍のデカップリングを配置する。
 - USB VBUSと3.3Vを混同しない。ADC入力へ5Vを入れない。
 
@@ -139,6 +140,7 @@ USBはRP2040専用USB端子を使う。GPIO割当はRP2040裸チップの候補�
 | U2 | QSPI NOR Flash | 1 | 容量未確定 |
 | Y1 | 12MHz crystal | 1 | 推奨回路に合わせる |
 | U3-U5 | CD74HC4067 | 3 | 候補確定 |
+| Cmux | 100nF X7R | 3 | 各MUXのVCC-GND間に配置 |
 | U6-U52 | DRV5055A3 | 47 | 磁束/配置試験前の候補 |
 | J1 | USB Type-C receptacle | 1 | USB2.0 device対応 |
 | U53 | 3.3V LDO | 1 | 500mAクラス候補 |
@@ -168,5 +170,6 @@ USBはRP2040専用USB端子を使う。GPIO割当はRP2040裸チップの候補�
 
 - Gateron KS-20製品仕様: https://www.gateron.com/products/gateron-ks-20-dual-rail-magnetic-orange-switch-sat
 - TI DRV5055データシート: https://www.ti.com/lit/ds/symlink/drv5055.pdf
+- IC端子番号対応表: `hardware/ic-pinout-reference.md`
 - TI CD74HC4067製品情報/データシート: https://www.ti.com/product/CD74HC4067
 - RP2040データシート: https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf
