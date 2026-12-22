@@ -4,11 +4,10 @@
 import hashlib
 import tempfile
 import unittest
-import sys
 from pathlib import Path
+import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from pathlib import Path
 from unittest.mock import patch
 
 from karimono_update import (
@@ -57,8 +56,8 @@ class UpdateToolTests(unittest.TestCase):
         manifest, assets, payload = self.manifest(compatibility_status="要実機確認")
         with tempfile.TemporaryDirectory() as directory:
             target = Path(directory) / "firmware.uf2"
-            with patch("karimono_update.load_latest_release", return_value=({}, manifest, assets)), \\
-                 patch("karimono_update.http_get", return_value=payload):
+            with patch("karimono_update.load_latest_release", return_value=({}, manifest, assets)):
+                with patch("karimono_update.http_get", return_value=payload):
                 with self.assertRaisesRegex(UpdateError, "未確認"):
                     download_verified(target, "A")
             self.assertFalse(target.exists())
