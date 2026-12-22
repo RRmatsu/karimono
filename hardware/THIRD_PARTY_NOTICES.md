@@ -13,3 +13,12 @@
 元リポジトリのREADMEにBSD-3-Clauseと記載されています。元リポジトリに独立したLICENSEファイルが見つからなかったため、ここでは元の帰属情報を記録し、karimono側の設計成果物と区別します。配布・製造へ進む前に、元リポジトリのライセンス表記と最新状態を再確認します。
 
 この参考回路はRP2040の最小構成を示すものであり、karimonoの47キーHallセンサー回路、MUX回路、KS-20スイッチ実装、USB-Cコネクタ配置を完成させたものではありません。karimono用に変更した回路図・PCBは別途作成し、元設計のまま製造データとして扱いません。
+
+## UnChat Hall Effect Keyboard reference
+
+- 元リポジトリ: https://github.com/gkanwar/unchat-keeb
+- ファイル: `unchat_keeb_v2/switches.kicad_sch`
+- 元README/ライセンス記載: CC0 1.0 Universal
+- 取り込みファイル: `hardware/schematic/hall-mux-reference-20key.kicad_sch`
+
+この参考回路にはDRV5055A3系HallセンサーとCD74HC4067の接続例が含まれています。20センサー・2MUXの参考シートであり、karimonoの47キー・3MUX設計へそのまま流用するものではありません。
