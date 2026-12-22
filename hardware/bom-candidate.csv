@@ -8,8 +8,9 @@ J1,USB-C receptacle,USB2.0 USB-C 16-pin or 24-pin,1,selection pending,top edge n
 U53,3.3V LDO,NCP1117ST33T3G,1,reference design candidate,1A SOT-223; thermal check at measured 3V3 load and use 10uF input/output per datasheet
 U54,Hall sensor power load switch,TPS22918DBVR,1,selected candidate,2A load switch; ON from GPIO8; VIN +3V3_MAIN; VOUT +3V3_SENSOR; default OFF
 R_PWR_EN,Sensor power enable pulldown,100k 1%,1,prototype candidate,GPIO8 to GND; ensures sensor rail remains off during USB enumeration
-C_PWR_IN,Load switch input capacitor,1uF X7R,1,TI datasheet requirement,near TPS22918 VIN
-C_PWR_OUT,Sensor rail bulk capacitor,10uF X5R,1,prototype candidate,near TPS22918 VOUT; validate inrush with CT rise-time setting
+C_PWR_IN,Load switch input capacitor,47uF X7R 10V,2,prototype candidate,place near TPS22918 VIN; verify effective capacitance under 3.3V bias
+C_PWR_OUT,Sensor rail bulk capacitor,1uF X7R,1,prototype candidate,near TPS22918 VOUT; sensor local decouplers add 4.7uF nominal
+C_PWR_CT,Load switch rise-time capacitor,470pF C0G 25V,1,TI datasheet based candidate,CT pin to GND; nominal rise time about 0.85ms at 3.3V
 D1,USB ESD protector,low-capacitance USB2.0 protector,1,selection pending,place adjacent to connector
 F1,resettable fuse,USB VBUS PTC,1,selection pending,select current rating after power budget
 Rcc1/Rcc2,CC pull-down,5.1k 1%,2,defined,one per CC pin
