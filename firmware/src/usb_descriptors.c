@@ -61,7 +61,7 @@ static uint8_t const configuration_descriptor[] = {
         sizeof(hid_report_descriptor),
         EPNUM_HID,
         CFG_TUD_HID_EP_BUFSIZE,
-        10
+        1
     )
 };
 
