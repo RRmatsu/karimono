@@ -12,6 +12,7 @@ pico_sdk_init()
 add_executable(karimono_firmware
     src/main.c
     src/sensor_scan.c
+    src/sensor_calibration.c
     src/rt_engine.c
 )
 
