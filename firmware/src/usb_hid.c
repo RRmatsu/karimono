@@ -6,6 +6,18 @@
 
 #define KARIMONO_FEATURE_REPORT_ID 2u
 #define KARIMONO_FEATURE_REPORT_SIZE 64u
+#define KARIMONO_USB_VID 0xCAFEu
+#define KARIMONO_USB_PID 0x4010u
+
+#ifndef KARIMONO_FW_VERSION_MAJOR
+#define KARIMONO_FW_VERSION_MAJOR 0
+#endif
+#ifndef KARIMONO_FW_VERSION_MINOR
+#define KARIMONO_FW_VERSION_MINOR 1
+#endif
+#ifndef KARIMONO_FW_VERSION_PATCH
+#define KARIMONO_FW_VERSION_PATCH 0
+#endif
 
 enum {
     CMD_GET_INFO = 0x01,
@@ -53,6 +65,13 @@ static void process_feature_request(const uint8_t *request, uint8_t *response) {
         write_u16(&response[4], 0x0001); /* protocol 0.1 */
         write_u16(&response[6], KARIMONO_KEY_COUNT);
         write_u16(&response[8], 0x0001); /* raw + calibration supported */
+        write_u16(&response[10], KARIMONO_FW_VERSION_MAJOR);
+        write_u16(&response[12], KARIMONO_FW_VERSION_MINOR);
+        write_u16(&response[14], KARIMONO_FW_VERSION_PATCH);
+        write_u16(&response[16], 0x0001); /* hardware model: karimono-rp2040 */
+        write_u16(&response[18], 0x0000); /* hardware revision: 未確定 */
+        write_u16(&response[20], KARIMONO_USB_VID);
+        write_u16(&response[22], KARIMONO_USB_PID);
         break;
     case CMD_GET_RAW:
         if (key >= KARIMONO_KEY_COUNT) response[1] = STATUS_INVALID_KEY;
