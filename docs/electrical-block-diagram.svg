@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+<defs><style>
+text{font-family:Arial,"Noto Sans JP",sans-serif;fill:#17202a}
+.title{font-size:28px;font-weight:700}.sub{font-size:16px;fill:#45515e}
+.box{fill:#f4f7fb;stroke:#35485e;stroke-width:2;rx:12}
+.sensor{fill:#eef6ff;stroke:#3973a8;stroke-width:2;rx:10}
+.power{fill:#fff5e6;stroke:#b47b25;stroke-width:2;rx:10}
+.line{stroke:#35485e;stroke-width:3;fill:none}
+.dash{stroke:#6b7785;stroke-width:2;stroke-dasharray:7 6;fill:none}
+.small{font-size:15px}.label{font-size:19px;font-weight:700}
+</style></defs>
+<rect width="1200" height="720" fill="#fff"/>
+<text class="title" x="48" y="52">karimono — 電気設計ブロック図（初期案）</text>
+<text class="sub" x="48" y="82">47キー / Gateron磁気式スイッチ / アナログHall検出 / USB有線</text>
+
+<rect class="sensor" x="48" y="145" width="250" height="150"/>
+<text class="label" x="173" y="180" text-anchor="middle">キーごとの磁気検出</text>
+<text class="small" x="173" y="215" text-anchor="middle">Gateron KS-20（候補）</text>
+<text class="small" x="173" y="242" text-anchor="middle">Hallセンサー × 47</text>
+<text class="small" x="173" y="269" text-anchor="middle">DRV5055A4（仮候補）</text>
+
+<path class="line" d="M298 220 H370"/>
+<text class="small" x="334" y="204" text-anchor="middle">47ch analog</text>
+
+<rect class="box" x="370" y="135" width="270" height="170"/>
+<text class="label" x="505" y="174" text-anchor="middle">アナログ入力選択</text>
+<rect class="sensor" x="395" y="194" width="65" height="70"/><text class="small" x="427" y="222" text-anchor="middle">MUX</text><text class="small" x="427" y="244" text-anchor="middle">16ch</text>
+<rect class="sensor" x="472" y="194" width="65" height="70"/><text class="small" x="504" y="222" text-anchor="middle">MUX</text><text class="small" x="504" y="244" text-anchor="middle">16ch</text>
+<rect class="sensor" x="549" y="194" width="65" height="70"/><text class="small" x="581" y="222" text-anchor="middle">MUX</text><text class="small" x="581" y="244" text-anchor="middle">16ch</text>
+<text class="small" x="505" y="286" text-anchor="middle">計48ch（47使用・1予備）</text>
+
+<path class="line" d="M640 220 H720"/>
+<text class="small" x="680" y="204" text-anchor="middle">ADC</text>
+
+<rect class="box" x="720" y="135" width="220" height="170"/>
+<text class="label" x="830" y="178" text-anchor="middle">制御マイコン</text>
+<text class="small" x="830" y="215" text-anchor="middle">RP2040（候補）</text>
+<text class="small" x="830" y="244" text-anchor="middle">位置演算・校正</text>
+<text class="small" x="830" y="273" text-anchor="middle">Rapid Trigger処理</text>
+
+<path class="line" d="M940 220 H1010"/>
+<text class="small" x="975" y="204" text-anchor="middle">USB</text>
+<rect class="box" x="1010" y="165" width="145" height="110"/>
+<text class="label" x="1082" y="207" text-anchor="middle">USB-C</text>
+<text class="small" x="1082" y="236" text-anchor="middle">PCへHID出力</text>
+
+<rect class="power" x="370" y="405" width="270" height="120"/>
+<text class="label" x="505" y="445" text-anchor="middle">電源回路</text>
+<text class="small" x="505" y="477" text-anchor="middle">USB 5V → 3.3V</text>
+<text class="small" x="505" y="502" text-anchor="middle">レギュレータ・デカップリング</text>
+<path class="dash" d="M505 405 V305"/>
+<path class="dash" d="M505 525 V570 H830 V305"/>
+<text class="small" x="660" y="558" text-anchor="middle">センサー / MUX / MCUへ電源供給</text>
+
+<rect class="power" x="720" y="405" width="220" height="120"/>
+<text class="label" x="830" y="445" text-anchor="middle">USB保護</text>
+<text class="small" x="830" y="477" text-anchor="middle">CC抵抗・ESD保護</text>
+<text class="small" x="830" y="502" text-anchor="middle">回路詳細は次工程で確定</text>
+<path class="dash" d="M830 405 V305"/>
+
+<rect x="48" y="610" width="1107" height="60" rx="10" fill="#f7f8fa" stroke="#c5ccd4"/>
+<text class="small" x="68" y="636">注意：部品型番・MUX型番・電源回路・USB保護回路は未確定。磁束・センサー出力・走査周期を試作で検証してから回路図を確定する。</text>
+<text class="small" x="68" y="658">本図は機能ブロック図であり、電気的接続を示す確定回路図ではない。</text>
+</svg>
