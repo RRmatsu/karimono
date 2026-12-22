@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """karimono GitHub Release確認・安全なUF2取得ツール（初期版）。
 
-このツールはRelease情報の確認とUF2の取得・SHA-256検証を行います。
+このツールはRelease情報の確認、UF2の取得・SHA-256検証、
+USB HID経由の機器情報取得を行います。
 BOOTSELへの移行やUF2書き込みはまだ自動化しません。
 """
 
@@ -19,6 +20,11 @@ LATEST_RELEASE_API = f"https://api.github.com/repos/{REPOSITORY}/releases/latest
 USER_AGENT = "karimono-pc-tool/0.1.0"
 PRODUCT = "karimono"
 HARDWARE_MODEL = "karimono-rp2040"
+USB_VID = 0xCAFE
+USB_PID = 0x4010
+FEATURE_REPORT_ID = 2
+FEATURE_REPORT_SIZE = 64
+CMD_GET_INFO = 0x01
 
 
 class UpdateError(RuntimeError):
@@ -38,10 +44,80 @@ def http_get(url):
 
 
 def parse_version(value):
-    match = re.fullmatch(r"v?(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:[-+]([0-9A-Za-z.-]+))?", value)
+    match = re.fullmatch(r"v?(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:[-+]([0-9A-Za-z.-]+))?", value)
     if not match:
         raise UpdateError(f"バージョン形式が不正です: {value}")
     return tuple(int(match.group(i)) for i in range(1, 4))
+
+
+def _read_u16(data, offset):
+    return data[offset] | (data[offset + 1] << 8)
+
+
+def decode_device_info(data):
+    """64バイトのFeature Reportデータ部を機器情報へ変換する。"""
+    if len(data) != FEATURE_REPORT_SIZE:
+        raise UpdateError(f"機器情報応答の長さが不正です: {len(data)}")
+    if data[0] != CMD_GET_INFO:
+        raise UpdateError("機器情報応答のコマンド番号が一致しません")
+    if data[1] != 0:
+        raise UpdateError(f"機器情報取得に失敗しました（状態コード: 0x{data[1]:02X}）")
+    model_code = _read_u16(data, 16)
+    revision_code = _read_u16(data, 18)
+    return {
+        "protocol": f"{_read_u16(data, 4) >> 8}.{_read_u16(data, 4) & 0xFF}",
+        "key_count": _read_u16(data, 6),
+        "capabilities": _read_u16(data, 8),
+        "firmware_version": (
+            f"{_read_u16(data, 10)}."
+            f"{_read_u16(data, 12)}."
+            f"{_read_u16(data, 14)}"
+        ),
+        "hardware_model": "karimono-rp2040" if model_code == 1 else f"不明（0x{model_code:04X}）",
+        "hardware_model_code": model_code,
+        "hardware_revision": None if revision_code == 0 else str(revision_code),
+        "hardware_revision_code": revision_code,
+        "vid": _read_u16(data, 20),
+        "pid": _read_u16(data, 22),
+    }
+
+
+def read_device_info(device_factory=None):
+    """開発用VID/PIDのHID機器からGET_INFOを読み取る。"""
+    if device_factory is None:
+        try:
+            import hid
+        except ImportError as exc:
+            raise UpdateError(
+                "HIDライブラリがありません。python -m pip install -r tools/requirements.txt を実行してください"
+            ) from exc
+        device_factory = hid.device
+
+    device = device_factory()
+    try:
+        device.open(USB_VID, USB_PID)
+        request = bytearray(FEATURE_REPORT_SIZE)
+        request[0] = CMD_GET_INFO
+        request[2] = 1  # sequence
+        request[3] = 0xFF  # 全キー対象
+        written = device.send_feature_report(bytes([FEATURE_REPORT_ID]) + request)
+        if written != FEATURE_REPORT_SIZE + 1:
+            raise UpdateError(f"Feature Report送信長が不正です: {written}")
+        response = device.get_feature_report(
+            FEATURE_REPORT_ID, FEATURE_REPORT_SIZE + 1
+        )
+        if response is None or len(response) != FEATURE_REPORT_SIZE + 1:
+            raise UpdateError("Feature Report応答を取得できません")
+        if response[0] != FEATURE_REPORT_ID:
+            raise UpdateError("Feature Report IDが一致しません")
+        data = bytes(response[1:])
+        if data[2] != request[2]:
+            raise UpdateError("応答の連番が要求と一致しません")
+        return decode_device_info(data)
+    except OSError as exc:
+        raise UpdateError(f"karimonoとのUSB通信に失敗しました: {exc}") from exc
+    finally:
+        device.close()
 
 
 def load_latest_release():
@@ -148,12 +224,25 @@ def main():
     sub = parser.add_subparsers(dest="command", required=True)
     check = sub.add_parser("check", help="最新の安定版Releaseを確認")
     check.add_argument("--current-version", help="現在のファームウェア版（例: 0.1.0）")
+    sub.add_parser("device-info", help="USB接続中のkarimonoから機器情報を取得")
     download = sub.add_parser("download", help="対象リビジョン用UF2を取得してSHA-256を検証")
     download.add_argument("--hardware-revision", required=True, help="基板リビジョン（例: A）")
     download.add_argument("--output", default="karimono_firmware.uf2", help="保存先")
     args = parser.parse_args()
 
     try:
+        if args.command == "device-info":
+            info = read_device_info()
+            print(f"ファームウェア: {info['firmware_version']}")
+            print(f"ハードウェア: {info['hardware_model']}")
+            print(
+                "基板リビジョン: "
+                + (info["hardware_revision"] or "未確定（実機リビジョン情報なし）")
+            )
+            print(f"キー数: {info['key_count']}")
+            print(f"USB VID/PID: {info['vid']:04X}:{info['pid']:04X}")
+            print(f"通信プロトコル: {info['protocol']}")
+            return 0
         if args.command == "check":
             result = check_release(args.current_version)
             print(f"状態: {result['state']}")
