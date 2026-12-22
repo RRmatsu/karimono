@@ -37,7 +37,18 @@ uint8_t const *tud_descriptor_device_cb(void) {
 }
 
 uint8_t const hid_report_descriptor[] = {
-    TUD_HID_REPORT_DESC_KEYBOARD()
+    TUD_HID_REPORT_DESC_KEYBOARD(),
+    0x06, 0x00, 0xFF,       /* Usage Page (Vendor 0xFF00) */
+    0x09, 0x01,             /* Usage */
+    0xA1, 0x01,             /* Collection (Application) */
+    0x85, 0x02,             /* Report ID 2 */
+    0x09, 0x02,             /* Usage */
+    0x15, 0x00,             /* Logical Minimum 0 */
+    0x26, 0xFF, 0x00,       /* Logical Maximum 255 */
+    0x75, 0x08,             /* Report Size 8 bits */
+    0x96, 0x40, 0x00,       /* Report Count 64 */
+    0xB1, 0x02,             /* Feature (Data, Variable, Absolute) */
+    0xC0                    /* End Collection */
 };
 
 uint8_t const *tud_hid_descriptor_report_cb(uint8_t instance) {
