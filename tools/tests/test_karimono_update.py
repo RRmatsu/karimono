@@ -2,13 +2,13 @@
 """Release更新ツールの安全条件テスト。"""
 
 import hashlib
+import sys
 import tempfile
 import unittest
 from pathlib import Path
-import sys
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from unittest.mock import patch
 
 from karimono_update import (
     UpdateError,
@@ -29,17 +29,21 @@ class UpdateToolTests(unittest.TestCase):
         }
         hardware.update(hardware_overrides)
         payload = b"test uf2 data"
-        return ({
-            "schema_version": 1,
-            "product": "karimono",
-            "channel": "stable",
-            "release_version": "v0.2.0",
-            "hardware": hardware,
-            "firmware": {
-                "file": "karimono_firmware.uf2",
-                "sha256": hashlib.sha256(payload).hexdigest(),
+        return (
+            {
+                "schema_version": 1,
+                "product": "karimono",
+                "channel": "stable",
+                "release_version": "v0.2.0",
+                "hardware": hardware,
+                "firmware": {
+                    "file": "karimono_firmware.uf2",
+                    "sha256": hashlib.sha256(payload).hexdigest(),
+                },
             },
-        }, {"karimono_firmware.uf2": "https://example.invalid/fw.uf2"}, payload)
+            {"karimono_firmware.uf2": "https://example.invalid/fw.uf2"},
+            payload,
+        )
 
     def test_version_comparison_values(self):
         self.assertEqual(parse_version("v1.2.3"), (1, 2, 3))
@@ -58,8 +62,8 @@ class UpdateToolTests(unittest.TestCase):
             target = Path(directory) / "firmware.uf2"
             with patch("karimono_update.load_latest_release", return_value=({}, manifest, assets)):
                 with patch("karimono_update.http_get", return_value=payload):
-                with self.assertRaisesRegex(UpdateError, "未確認"):
-                    download_verified(target, "A")
+                    with self.assertRaisesRegex(UpdateError, "未確認"):
+                        download_verified(target, "A")
             self.assertFalse(target.exists())
 
     def test_rejects_wrong_product(self):
@@ -72,19 +76,19 @@ class UpdateToolTests(unittest.TestCase):
         manifest, assets, _ = self.manifest()
         with tempfile.TemporaryDirectory() as directory:
             target = Path(directory) / "firmware.uf2"
-            with patch("karimono_update.load_latest_release", return_value=({}, manifest, assets)), \
-                 patch("karimono_update.http_get", return_value=b"tampered"):
-                with self.assertRaisesRegex(UpdateError, "SHA-256"):
-                    download_verified(target, "A")
+            with patch("karimono_update.load_latest_release", return_value=({}, manifest, assets)):
+                with patch("karimono_update.http_get", return_value=b"tampered"):
+                    with self.assertRaisesRegex(UpdateError, "SHA-256"):
+                        download_verified(target, "A")
             self.assertFalse(target.exists())
 
     def test_download_valid_file(self):
         manifest, assets, payload = self.manifest()
         with tempfile.TemporaryDirectory() as directory:
             target = Path(directory) / "firmware.uf2"
-            with patch("karimono_update.load_latest_release", return_value=({}, manifest, assets)), \
-                 patch("karimono_update.http_get", return_value=payload):
-                version, path, digest = download_verified(target, "A")
+            with patch("karimono_update.load_latest_release", return_value=({}, manifest, assets)):
+                with patch("karimono_update.http_get", return_value=payload):
+                    version, path, digest = download_verified(target, "A")
             self.assertEqual(version, "v0.2.0")
             self.assertEqual(path.read_bytes(), payload)
             self.assertEqual(digest, hashlib.sha256(payload).hexdigest())
