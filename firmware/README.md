@@ -12,6 +12,20 @@ RP2040、CD74HC4067×3、アナログHallセンサー×47を想定した初期�
 - USB configuration完了後にGPIO8でHallセンサー電源を投入するシーケンス
 - 47キーのUS配列初期キーマップ（右側2キーは未割当）
 
+## PC側校正ツール
+
+`tools/karimono_calibrate.py` はUSB HID経由で情報・状態・ADC値を取得し、47キーの校正値を登録する開発用コマンドラインツールです。Python 3と`hid`パッケージ（hidapi）が必要です。
+
+```sh
+python -m pip install hid
+python tools/karimono_calibrate.py info
+python tools/karimono_calibrate.py status
+python tools/karimono_calibrate.py raw --key 0
+python tools/karimono_calibrate.py calibrate
+```
+
+校正時は画面の指示に従い、各キーの解放位置と底打ち位置を採取します。各位置は9回読み取りの中央値を使用します。現行ファームウェアでは校正値はRAM上のみで、電源断で失われます。WindowsでHIDデバイスを開けない場合は、HIDアクセス権限・ドライバー・VID/PIDを確認してください。
+
 ## 未実装・未検証
 - 校正値の保存・読み出しとユーザー向け校正手順
 - raw ADC値から校正値への初回登録インターフェース
