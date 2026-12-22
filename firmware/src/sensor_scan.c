@@ -65,6 +65,8 @@ void sensor_scan_read(sensor_frame_t *frame) {
         /* 3つのADC入力はRP2040内部ADCを共有するため逐次変換。 */
         for (uint8_t adc_input = 0; adc_input < 3; ++adc_input) {
             adc_select_input(adc_input);
+            /* RP2040内部ADC入力MUXの切替直後のサンプルは捨てる。 */
+            (void)adc_read();
             const uint16_t value = adc_read();
 
             for (uint8_t key = 0; key < KARIMONO_KEY_COUNT; ++key) {
