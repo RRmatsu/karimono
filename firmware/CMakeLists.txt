@@ -23,6 +23,7 @@ add_executable(karimono_firmware
     src/main.c
     src/sensor_scan.c
     src/sensor_calibration.c
+    src/sensor_power.c
     src/rt_engine.c
     src/keymap.c
     src/usb_hid.c
