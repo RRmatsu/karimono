@@ -6,6 +6,7 @@
 #include "sensor_calibration.h"
 #include "sensor_settings.h"
 #include "rt_engine.h"
+#include "keymap.h"
 
 uint8_t mock_flash[8192];
 
@@ -42,6 +43,7 @@ int main(void) {
     sensor_calibration_reset();
 
     rt_engine_init();
+    keymap_init();
     /* 初回起動時に保存データがなければ未校正として扱う。 */
     assert(!sensor_settings_load());
 
@@ -50,8 +52,12 @@ int main(void) {
     assert(sensor_calibration_set(46, 4095, 2000));
     rt_config_t custom = {.actuation = 620, .release = 510, .rapid_trigger = 24, .rapid_trigger_enabled = true};
     rt_engine_set_config(46, &custom);
+    const keymap_entry_t custom_map = {.usage = 0x04, .modifier = 0x02};
+    assert(keymap_set(46, &custom_map));
     assert(sensor_settings_save());
     sensor_calibration_reset();
+    rt_engine_init();
+    keymap_init();
     assert(sensor_settings_load());
     assert_calibration(0, 1000, 3000);
     assert_calibration(46, 4095, 2000);
@@ -59,6 +65,9 @@ int main(void) {
     assert(rt_engine_get_config(46, &restored));
     assert(restored.actuation == 620 && restored.release == 510);
     assert(restored.rapid_trigger == 24 && restored.rapid_trigger_enabled);
+    keymap_entry_t restored_map;
+    assert(keymap_get(46, &restored_map));
+    assert(restored_map.usage == 0x04 && restored_map.modifier == 0x02);
 
     /* 2回目は別スロットへ保存し、最新スロットを優先する。 */
     assert(sensor_calibration_set(1, 500, 1500));
