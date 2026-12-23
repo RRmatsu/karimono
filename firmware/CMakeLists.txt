@@ -21,6 +21,7 @@ add_executable(karimono_firmware
     src/main.c
     src/sensor_scan.c
     src/sensor_calibration.c
+    src/sensor_settings.c
     src/sensor_power.c
     src/rt_engine.c
     src/keymap.c
@@ -38,9 +39,32 @@ target_link_libraries(karimono_firmware
     pico_stdlib
     hardware_adc
     hardware_gpio
+    hardware_flash
+    pico_flash
     tinyusb_device
 )
 
 pico_enable_stdio_usb(karimono_firmware 0)
 pico_enable_stdio_uart(karimono_firmware 0)
 pico_add_extra_outputs(karimono_firmware)
+
+
+# 校正値保存用にFlash末尾の2セクター（8KiB）をアプリ領域から除外する。
+# PICO_FLASH_SIZE_BYTESは物理Flash容量を示す値のまま維持し、
+# リンカーの実行領域だけを縮小する。
+set(KARIMONO_FLASH_RESERVED_BYTES "2 * 4096")
+math(EXPR KARIMONO_APP_FLASH_SIZE_BYTES
+    "(\${PICO_FLASH_SIZE_BYTES}) - (\${KARIMONO_FLASH_RESERVED_BYTES})")
+set(PICO_FLASH_SIZE_BYTES_STRING "\${KARIMONO_APP_FLASH_SIZE_BYTES}")
+set(KARIMONO_FLASH_LINKER_DIR "\${CMAKE_CURRENT_BINARY_DIR}/karimono_flash_region")
+file(MAKE_DIRECTORY "\${KARIMONO_FLASH_LINKER_DIR}")
+configure_file(
+    "\${PICO_SDK_PATH}/src/rp2_common/pico_standard_link/pico_flash_region.template.ld"
+    "\${KARIMONO_FLASH_LINKER_DIR}/pico_flash_region.ld"
+    @ONLY
+)
+pico_add_linker_script_override_path(
+    karimono_firmware
+    "\${KARIMONO_FLASH_LINKER_DIR}"
+    FILES pico_flash_region.ld
+)
