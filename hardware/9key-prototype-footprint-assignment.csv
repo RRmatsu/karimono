@@ -1,0 +1,10 @@
+reference,quantity,manufacturer,manufacturer_part_number,ti_package_code,ti_package_type,kicad_footprint_candidate,assignment_status,required_verification
+U1-U9,9,Texas Instruments,DRV5055A3QDBZR,DBZ,SOT-23 (3-pin),Package_TO_SOT_SMD:SOT-23,候補割当,TI外形図とKiCadランド寸法・ピン1方向を照合して確定
+U10-U12,3,Texas Instruments,CD74HC4067M96,DW,SOIC (24-pin),Package_SO:SOIC-24W_7.5x15.4mm_P1.27mm,候補割当,TI DW外形図とKiCadランド寸法・ピン1方向を照合して確定
+U13,1,Texas Instruments,TPS22919DCKR,DCK,SOT-SC70 (6-pin),Package_TO_SOT_SMD:SOT-363_SC-70-6,候補割当,TI DCK外形図とKiCadランド寸法・ピン1方向を照合して確定
+C1-C9,9,未確定,未確定,未確定,未確定,未確定,保留,容量・定格電圧・誘電体・DCバイアス特性を確定してから選定
+C10-C12,3,未確定,未確定,未確定,未確定,未確定,保留,容量・定格電圧・誘電体・DCバイアス特性を確定してから選定
+C13,1,未確定,未確定,未確定,未確定,未確定,保留,1uFの定格電圧・誘電体・TPS22919入力条件を照合して選定
+C14,1,未確定,未確定,未確定,未確定,未確定,保留,4.7uFの実効容量・突入電流・電源立上り条件を照合して選定
+R1,1,未確定,未確定,未確定,未確定,未確定,保留,抵抗値・許容差・定格電力を確定してから選定
+SW1-SW9,9,Gateron,KS-20,未確定,未確定,未割当,機械図面待ち,最新版メーカー図面でスイッチ外形・ピン/接点・磁石位置・保持方法を確認するまで割当禁止
