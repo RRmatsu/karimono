@@ -17,7 +17,7 @@
 - `sensor-power-sequencing.md`：電源起動順序とUSB電流制限
 - `mcu-connection-plan.csv`：RP2040、USB-C、QSPI Flashの接続案
 - `mcu-pin-assignment.csv`：RP2040 QFN-56のGPIO/物理端子番号
-- `ic-pinout-reference.md`：DRV5055A3とCD74HC4067の端子対応
+- `ic-pinout-reference.md`：DRV5055A3QDBZRとCD74HC4067の端子対応
 - `karimono-sensor-netlist.xml`：センサー/MUX系統のKiCad XML形式ネットリスト草案
 - `bom-candidate.csv`：部品候補表
 
