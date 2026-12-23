@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""9キー3x3テンキー試作の割当・ネットリスト整合性を検証する。"""
+"""9キー3x3テンキー試作の配置・割当・ネットリスト整合性を検証する。"""
 import csv
 from pathlib import Path
 
@@ -14,15 +14,15 @@ netlist = read_csv(ROOT / "hardware/6key-prototype-netlist.csv")
 mcu = read_csv(ROOT / "hardware/mcu-pin-assignment.csv")
 
 expected = {
-    "7": ("U18", "U3", "0", "9", "26", "ADC0", "0", "0"),
-    "8": ("U19", "U4", "0", "9", "27", "ADC1", "1", "0"),
-    "9": ("U20", "U5", "0", "9", "28", "ADC2", "2", "0"),
-    "4": ("U21", "U3", "1", "8", "26", "ADC0", "0", "1"),
-    "5": ("U22", "U4", "1", "8", "27", "ADC1", "1", "1"),
-    "6": ("U23", "U5", "1", "8", "28", "ADC2", "2", "1"),
-    "1": ("U24", "U3", "2", "7", "26", "ADC0", "0", "2"),
-    "2": ("U25", "U4", "2", "7", "27", "ADC1", "1", "2"),
-    "3": ("U26", "U5", "2", "7", "28", "ADC2", "2", "2"),
+    "7": ("U1", "U10", "0", "9", "26", "ADC0", "0", "0"),
+    "8": ("U2", "U11", "0", "9", "27", "ADC1", "1", "0"),
+    "9": ("U3", "U12", "0", "9", "28", "ADC2", "2", "0"),
+    "4": ("U4", "U10", "1", "8", "26", "ADC0", "0", "1"),
+    "5": ("U5", "U11", "1", "8", "27", "ADC1", "1", "1"),
+    "6": ("U6", "U12", "1", "8", "28", "ADC2", "2", "1"),
+    "1": ("U7", "U10", "2", "7", "26", "ADC0", "0", "2"),
+    "2": ("U8", "U11", "2", "7", "27", "ADC1", "1", "2"),
+    "3": ("U9", "U12", "2", "7", "28", "ADC2", "2", "2"),
 }
 assert len(assignment) == 9, f"expected 9 keys, got {len(assignment)}"
 assert {row["key_id"] for row in assignment} == set(expected)
@@ -43,7 +43,7 @@ for key, (sensor, mux, channel, pin, _, _, _, _) in expected.items():
     assert (sensor, "1 VCC", "+3V3_SENSOR", "POWER", "+3V3_SENSOR") in connections
     assert (sensor, "3 GND", "GND", "POWER", "GND") in connections
 
-for mux, gpio, adc in (("U3", "26", "ADC0"), ("U4", "27", "ADC1"), ("U5", "28", "ADC2")):
+for mux, gpio, adc in (("U10", "26", "ADC0"), ("U11", "27", "ADC1"), ("U12", "28", "ADC2")):
     assert (mux, "1 COMMON", f"MUX{mux[-1]}_SIG", "RP2040", f"GPIO{gpio} {adc}") in connections
     for pin, net, g in (("10 S0", "MUX_S0", "2"), ("11 S1", "MUX_S1", "3"), ("14 S2", "MUX_S2", "4"), ("13 S3", "MUX_S3", "5"), ("15 EN", "MUX_EN", "6")):
         assert (mux, pin, net, "RP2040", f"GPIO{g}") in connections
