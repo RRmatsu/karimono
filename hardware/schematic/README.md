@@ -16,7 +16,7 @@ GPIO割当: [9キー試作 GPIO割当表](../9key-prototype-gpio-assignment.csv)
 
 - U1〜U9: DRV5055A3QDBZR
 - U10〜U12: CD74HC4067
-- U13: TPS22919DBVR（Hallセンサー電源スイッチ）
+- U13: TPS22919DCKR（SC-70 6ピン）（Hallセンサー電源スイッチ）
 - GPIO2〜GPIO5: MUXアドレスS0〜S3
 - GPIO6: MUX_EN（LOW有効）
 - GPIO7: SENSOR_POWER_EN（HIGH給電）
@@ -46,7 +46,7 @@ GPIO割当、電源制御方針、MUX接続、ADCスキャン順序を文書・C
 ## 次の設計作業
 
 1. KiCad上で9キー統合回路図を作成し、上記GPIO・電源・MUX設計を回路接続へ反映する。
-2. CD74HC4067M96、DRV5055A3QDBZR、TPS22919DBVRのシンボル・フットプリント・端子番号を照合する。
+2. CD74HC4067M96、DRV5055A3QDBZR、TPS22919DCKR（SC-70 6ピン）のシンボル・フットプリント・端子番号を照合する。
 3. センサー出力の電圧範囲、MUX整定時間、ADC取得条件をデータシートと実測で確認する。
 4. ERCを実行し、未接続・電源・ピン種別の警告を一件ずつ処理する。
 5. センサーの機械配置確定後にPCBを作成し、DRCと製造データ照合を行う。
