@@ -4,10 +4,10 @@ U1,MCU,RP2040,1,candidate,bare MCU; flash crystal power circuit required
 U2,QSPI NOR flash,W25Q128JVSIQ,1,candidate,128Mbit 3.3V SOIC-8 candidate; verify package suffix and supply availability before release
 Y1,12MHz crystal,ABM8-272-T3,1,reference design candidate,12MHz 10pF CL 50ohm max ESR; validate exact order code availability
 U3-U5,16:1 analog mux,CD74HC4067M96,3,candidate,3.3V operation
-U6-U52,linear Hall sensor,DRV5055A3QDBZR,47,prototype candidate,KS-20U010B045NW-X14のセンサー開口直下に配置する案。高さ・XY位置・検出軸・磁束実測が終わるまで確定しない
+U6-U52,linear Hall sensor,DRV5055A3QDBZR,47,prototype candidate,KS-20U010B045NW-X14のセンサー開口直下に配置する案。高さ・XY位置・検出軸・磁束実測が終わるまで確定しない。DRV5055-Q1 Rev.E基準で47個合計282mA typ/470mA max
 J1,USB-C receptacle,USB2.0 USB-C 16-pin or 24-pin,1,selection pending,top edge near ESC/numeric row
-U53,3.3V LDO,NCP1117ST33T3G,1,reference design candidate,1A SOT-223; thermal check at measured 3V3 load and use 10uF input/output per datasheet
-U54,Hall sensor power load switch,TPS22918DBVR,1,selected candidate,2A load switch; ON from GPIO8; VIN +3V3_MAIN; VOUT +3V3_SENSOR; default OFF
+U53,3.3V LDO,NCP1117ST33T3G,1,reference design candidate,1A SOT-223候補。47個のHallセンサーだけで最大470mAとなり、5V→3.3V時のセンサー分損失概算は0.799W。MCU等の負荷を加えた熱設計・USB電流予算が未成立のため採用未承認
+U54,Hall sensor power load switch,TPS22918DBVR,1,selected candidate,2A load switch候補。47キー版専用の旧案。9キー試作TPS22919DCKRとは別部品。ON from GPIO8; VIN +3V3_MAIN; VOUT +3V3_SENSOR; default OFF
 R54,Sensor power enable pulldown,100k 1%,1,prototype candidate,GPIO8 to GND; ensures sensor rail remains off during USB enumeration
 C54/C57,Load switch input capacitor,47uF X7R 10V,2,prototype candidate,place near TPS22918 VIN; verify effective capacitance under 3.3V bias
 C55,Sensor rail bulk capacitor,1uF X7R,1,prototype candidate,near TPS22918 VOUT; sensor local decouplers add 4.7uF nominal
