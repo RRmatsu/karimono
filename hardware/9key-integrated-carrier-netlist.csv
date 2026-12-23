@@ -1,6 +1,6 @@
 refdes,signal,pico_gpio,pico_physical_pin,destination,notes
-MOD1,3V3,,,Pico 3V3(OUT) pin36,"Existing KiCad MOD1 is a logical 11-signal MCU interface, not a physical Pico footprint"
-MOD1,GND,,,Pico GND pins,"Connect multiple Pico GND pins; carrier ground plane"
+MOD1,3V3,,36,Pico 3V3(OUT) pin36,"Pico module 3.3V output; powers MUX and sensor load switch"
+MOD1,GND,,"3,8,13,18,23,28,33,38",Pico GND/AGND pins,"All Pico ground pins connect to carrier ground plane; AGND pin33 joins GND"
 MOD1,MUX_S0,2,4,U10/U11/U12 pin10,"Shared address bit0"
 MOD1,MUX_S1,3,5,U10/U11/U12 pin11,"Shared address bit1"
 MOD1,MUX_S2,4,6,U10/U11/U12 pin14,"Shared address bit2"
