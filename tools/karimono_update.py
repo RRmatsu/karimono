@@ -282,9 +282,8 @@ def install_uf2_to_bootsel(uf2_path, drive_root, expected_sha256):
         shutil.copyfile(source, destination)
     except OSError as exc:
         raise UpdateError("BOOTSELドライブへの書き込みに失敗しました: " + str(exc)) from exc
-    written_hash = hashlib.sha256(destination.read_bytes()).hexdigest()
-    if written_hash.lower() != expected_sha256.lower():
-        raise UpdateError("書き込み後のSHA-256が一致しません")
+    # UF2ブートローダーは転送完了直後にドライブを切断するため、
+    # 書き込み後の再読込ではなく、コピー完了と再接続後のFW版で確認する。
     return destination
 
 
