@@ -1,0 +1,56 @@
+// karimono 9-key MX 1U mechanical clearance envelope
+// 目的: 19.05 mmピッチの3x3配置で、キーキャップ外形包絡を可視化する。
+// 注意: 実キーキャップの曲面・裾・内側リブ・ステム・傾き公差を再現した製品CADではない。
+// OpenSCADで開き、F5プレビュー / F6レンダリングできる。
+
+$fn = 48;
+
+// 設計パラメータ（mm）
+pitch = 19.05;
+cap_xy = 18.50;       // 暫定の最大平面包絡。実物の寸法ではない
+cap_height = 10.0;    // 表示用仮値。採用品の高さではない
+switch_xy = [15.40, 15.10]; // KS-20U外形図の平面寸法
+switch_height = 11.10; // メーカー図面の側面寸法を参考表示。基準面の解釈要確認
+plate_z = 0;
+show_switches = true;
+show_pitch_grid = true;
+show_keycaps = true;
+
+// 中央キーを原点とし、3x3の全キーを配置
+module cap_envelope() {
+    // 四角い直方体で外形包絡を表す。角Rや上面形状は未再現。
+    color([0.15, 0.55, 0.95, 0.35])
+        translate([-cap_xy/2, -cap_xy/2, plate_z + switch_height])
+            cube([cap_xy, cap_xy, cap_height]);
+}
+
+module switch_envelope() {
+    color([0.95, 0.55, 0.12, 1.0])
+        translate([-switch_xy[0]/2, -switch_xy[1]/2, plate_z])
+            cube([switch_xy[0], switch_xy[1], switch_height]);
+}
+
+module key_position(ix, iy) {
+    translate([ix*pitch, iy*pitch, 0]) {
+        if (show_switches) switch_envelope();
+        if (show_keycaps) cap_envelope();
+    }
+}
+
+for (ix = [-1:1])
+    for (iy = [-1:1])
+        key_position(ix, iy);
+
+// ピッチ中心線（XY平面）
+if (show_pitch_grid) {
+    color([0.2, 0.2, 0.2, 0.35])
+    for (i = [-1:1]) {
+        translate([i*pitch, -pitch*1.15, plate_z-0.05])
+            cube([0.15, pitch*2.3, 0.05]);
+        translate([-pitch*1.15, i*pitch, plate_z-0.05])
+            cube([pitch*2.3, 0.15, 0.05]);
+    }
+}
+
+// 寸法確認用の注記用ダミー（形状のみ）
+// キーキャップ包絡 18.50 mm / ピッチ 19.05 mm → 静止時隙間 0.55 mm
