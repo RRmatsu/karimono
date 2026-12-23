@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """karimono Windows向けPCツール GUI初期版。
 
-USB機器情報の表示とGitHub安定版Releaseの確認を行う。
-ファームウェアの書き込み・BOOTSEL移行は実行しない。
+USB機器情報、Release確認、キーごとのセンサー校正を行う。
+Flashへの保存とファームウェア書き込みは未実装。
 """
 
 import queue
@@ -11,84 +11,170 @@ import tkinter as tk
 from tkinter import messagebox, ttk
 
 import karimono_update
+from karimono_calibrate import (
+    Karimono,
+    CMD_GET_CALIBRATION,
+    CMD_GET_STATUS,
+    CMD_SET_CALIBRATION,
+    get_u16,
+)
 
 
 class KarimonoApp:
     def __init__(self, root):
         self.root = root
         self.root.title("karimono PCツール")
-        self.root.geometry("560x430")
-        self.root.minsize(480, 360)
+        self.root.geometry("760x650")
+        self.root.minsize(620, 540)
         self.results = queue.Queue()
         self.busy = False
+        self.rest_value = None
+        self.bottom_value = None
+        self.action_buttons = []
 
-        frame = ttk.Frame(root, padding=18)
-        frame.pack(fill="both", expand=True)
-
-        ttk.Label(frame, text="karimono PCツール", font=("", 18, "bold")).pack(anchor="w")
+        outer = ttk.Frame(root, padding=16)
+        outer.pack(fill="both", expand=True)
+        ttk.Label(outer, text="karimono PCツール", font=("", 18, "bold")).pack(anchor="w")
         ttk.Label(
-            frame,
-            text="機器情報の確認とファームウェア更新情報の取得を行います。",
-            wraplength=500,
-        ).pack(anchor="w", pady=(4, 14))
+            outer,
+            text="USB機器情報・ファームウェア確認・47キーのセンサー校正を行います。",
+            wraplength=700,
+        ).pack(anchor="w", pady=(4, 12))
 
-        device = ttk.LabelFrame(frame, text="接続機器", padding=12)
-        device.pack(fill="x", pady=(0, 10))
-        self.device_text = tk.StringVar(value="未取得")
-        ttk.Label(device, textvariable=self.device_text, justify="left").pack(anchor="w")
-        self.device_button = ttk.Button(
-            device, text="USB機器情報を読み取る", command=self.read_device
-        )
-        self.device_button.pack(anchor="e", pady=(8, 0))
+        tabs = ttk.Notebook(outer)
+        tabs.pack(fill="both", expand=True)
 
-        release = ttk.LabelFrame(frame, text="ファームウェア", padding=12)
-        release.pack(fill="x", pady=(0, 10))
-        self.release_text = tk.StringVar(value="未確認")
-        ttk.Label(release, textvariable=self.release_text, justify="left").pack(anchor="w")
-        self.check_button = ttk.Button(
-            release, text="接続機器の現在版と最新版を比較", command=self.check_release
-        )
-        self.check_button.pack(anchor="e", pady=(8, 0))
+        device_tab = ttk.Frame(tabs, padding=14)
+        tabs.add(device_tab, text="機器情報")
+        self.build_device_tab(device_tab)
+
+        calibration_tab = ttk.Frame(tabs, padding=14)
+        tabs.add(calibration_tab, text="センサー校正")
+        self.build_calibration_tab(calibration_tab)
 
         self.status = tk.StringVar(value="USBケーブルでkarimonoを接続してください。")
-        ttk.Label(frame, textvariable=self.status, wraplength=500).pack(
-            anchor="w", pady=(6, 8)
+        ttk.Label(outer, textvariable=self.status, wraplength=700).pack(
+            anchor="w", pady=(10, 4)
         )
         ttk.Label(
-            frame,
-            text="注意：この初期版は情報取得のみです。UF2の書き込みや設定保存は行いません。"
-                 "基板適合性が未確認のファームウェアは更新できません。",
-            wraplength=500,
+            outer,
+            text="注意：校正値は現在RAMにのみ保存されます。電源を切ると失われます。"
+                 "Flash保存とファームウェア書き込みは未実装です。",
+            wraplength=700,
         ).pack(anchor="w")
 
         self.root.after(100, self.poll_results)
+
+    def add_button(self, parent, text, command):
+        button = ttk.Button(parent, text=text, command=command)
+        button.pack(anchor="e", pady=(8, 0))
+        self.action_buttons.append(button)
+        return button
+
+    def build_device_tab(self, parent):
+        device = ttk.LabelFrame(parent, text="接続機器", padding=12)
+        device.pack(fill="x", pady=(0, 12))
+        self.device_text = tk.StringVar(value="未取得")
+        ttk.Label(device, textvariable=self.device_text, justify="left").pack(anchor="w")
+        self.add_button(device, "USB機器情報を読み取る", self.read_device)
+
+        release = ttk.LabelFrame(parent, text="ファームウェア", padding=12)
+        release.pack(fill="x")
+        self.release_text = tk.StringVar(value="未確認")
+        ttk.Label(release, textvariable=self.release_text, justify="left").pack(anchor="w")
+        self.add_button(release, "接続機器の現在版と最新版を比較", self.check_release)
+
+    def build_calibration_tab(self, parent):
+        ttk.Label(
+            parent,
+            text="各キーについて、解放位置と底打ち位置を測定して校正値を設定します。",
+            wraplength=680,
+        ).pack(anchor="w", pady=(0, 12))
+
+        selector = ttk.Frame(parent)
+        selector.pack(fill="x", pady=(0, 12))
+        ttk.Label(selector, text="キーID：").pack(side="left")
+        self.key_var = tk.StringVar(value="0")
+        self.key_select = ttk.Combobox(
+            selector, textvariable=self.key_var,
+            values=[str(i) for i in range(47)], state="readonly", width=8
+        )
+        self.key_select.pack(side="left")
+        self.key_select.bind("<<ComboboxSelected>>", self.reset_capture)
+
+        readings = ttk.LabelFrame(parent, text="測定値（ADC 0〜4095）", padding=12)
+        readings.pack(fill="x", pady=(0, 12))
+        self.raw_text = tk.StringVar(value="現在値：未取得")
+        ttk.Label(readings, textvariable=self.raw_text).pack(anchor="w")
+        self.rest_text = tk.StringVar(value="解放位置：未測定")
+        ttk.Label(readings, textvariable=self.rest_text).pack(anchor="w", pady=(5, 0))
+        self.bottom_text = tk.StringVar(value="底打ち位置：未測定")
+        ttk.Label(readings, textvariable=self.bottom_text).pack(anchor="w", pady=(5, 0))
+
+        controls = ttk.LabelFrame(parent, text="校正操作", padding=12)
+        controls.pack(fill="x", pady=(0, 12))
+        self.add_button(controls, "現在のADC値を取得", self.read_raw)
+        self.add_button(controls, "解放位置を記録（キーから手を離す）", self.capture_rest)
+        self.add_button(controls, "底打ち位置を記録（キーを押し切る）", self.capture_bottom)
+        self.add_button(controls, "このキーの校正値を設定", self.apply_calibration)
+
+        self.calibration_status = tk.StringVar(value="校正状態：未取得")
+        ttk.Label(parent, textvariable=self.calibration_status).pack(anchor="w")
+
+    def selected_key(self):
+        try:
+            key = int(self.key_var.get())
+        except ValueError as exc:
+            raise RuntimeError("キーIDを選択してください") from exc
+        if not 0 <= key < 47:
+            raise RuntimeError("キーIDは0〜46で指定してください")
+        return key
+
+    def reset_capture(self, _event=None):
+        self.rest_value = None
+        self.bottom_value = None
+        self.rest_text.set("解放位置：未測定")
+        self.bottom_text.set("底打ち位置：未測定")
+        self.calibration_status.set("校正状態：測定値を取得してください")
+
+    def board_task(self, operation):
+        def task():
+            board = Karimono()
+            try:
+                return operation(board)
+            finally:
+                board.close()
+        return task
 
     def start_task(self, label, function, success):
         if self.busy:
             return
         self.busy = True
-        self.device_button.configure(state="disabled")
-        self.check_button.configure(state="disabled")
+        for button in self.action_buttons:
+            button.configure(state="disabled")
         self.status.set(label)
 
         def worker():
             try:
                 self.results.put((True, function(), success))
-            except Exception as exc:  # UIへ安全にエラーを渡す
+            except Exception as exc:
                 self.results.put((False, str(exc), None))
 
         threading.Thread(target=worker, daemon=True).start()
 
+    def show_device(self, info):
+        revision = info["hardware_revision"] or "未確定"
+        self.device_text.set(
+            f"機種：{info['hardware_model']}\n"
+            f"ファームウェア：{info['firmware_version']}\n"
+            f"基板リビジョン：{revision}\n"
+            f"キー数：{info['key_count']}\n"
+            f"USB VID/PID：{info['vid']:04X}:{info['pid']:04X}"
+        )
+
     def read_device(self):
         def show(info):
-            revision = info["hardware_revision"] or "未確定"
-            self.device_text.set(
-                f"機種：{info['hardware_model']}\n"
-                f"ファームウェア：{info['firmware_version']}\n"
-                f"基板リビジョン：{revision}\n"
-                f"キー数：{info['key_count']}\n"
-                f"USB VID/PID：{info['vid']:04X}:{info['pid']:04X}"
-            )
+            self.show_device(info)
             self.status.set("USB機器情報を取得しました。")
         self.start_task("USB機器情報を取得しています…", karimono_update.read_device_info, show)
 
@@ -100,14 +186,7 @@ class KarimonoApp:
 
         def show(data):
             info, result = data
-            revision = info["hardware_revision"] or "未確定"
-            self.device_text.set(
-                f"機種：{info['hardware_model']}\n"
-                f"ファームウェア：{info['firmware_version']}\n"
-                f"基板リビジョン：{revision}\n"
-                f"キー数：{info['key_count']}\n"
-                f"USB VID/PID：{info['vid']:04X}:{info['pid']:04X}"
-            )
+            self.show_device(info)
             compatible = "更新適合性確認済み" if result["compatible"] else "更新停止（実機適合性／基板リビジョン未確認）"
             self.release_text.set(
                 f"状態：{result['state']}\n"
@@ -119,13 +198,77 @@ class KarimonoApp:
             self.status.set("Release情報を確認しました。")
         self.start_task("USB機器とGitHub Releaseを確認しています…", task, show)
 
+    def read_raw(self):
+        key = self.selected_key()
+        def show(value):
+            self.raw_text.set(f"キーID {key} の現在値（9回測定の中央値）：{value}")
+            self.status.set("ADC値を取得しました。")
+        self.start_task(
+            f"キーID {key} のADC値を測定しています…",
+            self.board_task(lambda board: board.raw(key)),
+            show,
+        )
+
+    def capture_rest(self):
+        key = self.selected_key()
+        def show(value):
+            self.rest_value = value
+            self.rest_text.set(f"解放位置：{value}")
+            self.status.set("解放位置を記録しました。")
+        self.start_task(
+            f"キーID {key} の解放位置を測定しています…",
+            self.board_task(lambda board: board.raw(key)),
+            show,
+        )
+
+    def capture_bottom(self):
+        key = self.selected_key()
+        def show(value):
+            self.bottom_value = value
+            self.bottom_text.set(f"底打ち位置：{value}")
+            self.status.set("底打ち位置を記録しました。")
+        self.start_task(
+            f"キーID {key} の底打ち位置を測定しています…",
+            self.board_task(lambda board: board.raw(key)),
+            show,
+        )
+
+    def apply_calibration(self):
+        key = self.selected_key()
+        if self.rest_value is None or self.bottom_value is None:
+            messagebox.showwarning("校正値が不足しています", "解放位置と底打ち位置の両方を測定してください。")
+            return
+        if abs(self.rest_value - self.bottom_value) < 32:
+            messagebox.showwarning("測定範囲が不足しています", "解放位置と底打ち位置のADC差が32未満です。測定し直してください。")
+            return
+        rest, bottom = self.rest_value, self.bottom_value
+
+        def task(board):
+            response = board.request(CMD_SET_CALIBRATION, key, rest, bottom)
+            verify = board.request(CMD_GET_CALIBRATION, key)
+            status = board.request(CMD_GET_STATUS)
+            if get_u16(verify, 4) != rest or get_u16(verify, 6) != bottom:
+                raise RuntimeError("校正値の読み戻し結果が一致しません")
+            return get_u16(status, 4)
+
+        def show(count):
+            self.calibration_status.set(f"校正状態：設定済み（全47キー中 {count} キー）")
+            self.status.set(
+                f"キーID {key} の校正値をRAMに設定しました。電源を切ると失われます。"
+            )
+        self.start_task(
+            f"キーID {key} の校正値を設定・照合しています…",
+            self.board_task(task),
+            show,
+        )
+
     def poll_results(self):
         try:
             while True:
                 ok, value, callback = self.results.get_nowait()
                 self.busy = False
-                self.device_button.configure(state="normal")
-                self.check_button.configure(state="normal")
+                for button in self.action_buttons:
+                    button.configure(state="normal")
                 if ok:
                     callback(value)
                 else:
