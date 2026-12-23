@@ -1,10 +1,20 @@
 source_ref,source_pin,net,destination_ref,destination_pin,notes
 J1,A4/A9/B4/B9 VBUS,+5V_USB,F1,1,USB VBUS input
-F1,2,+5V_PROTECTED,U53,3 VIN,NCP1117 input
-U53,3 VIN,+5V_PROTECTED,POWER,+5V_PROTECTED,LDO input
-U53,1 GND,GND,POWER,GND,LDO ground
-U53,2 VOUT,+3V3_MAIN,POWER,+3V3_MAIN,LDO output
-U53,4 TAB,+3V3_MAIN,POWER,+3V3_MAIN,SOT-223 tab connected to VOUT
+F1,2,+5V_PROTECTED,U53,2 VIN,TPS62162DSGR buck input
+U53,1 PGND,GND,POWER,GND,Power ground; place input capacitor return close
+U53,2 VIN,+5V_PROTECTED,POWER,+5V_PROTECTED,Buck input supply
+U53,3 EN,+5V_PROTECTED,POWER,+5V_PROTECTED,Enable when protected USB VBUS is present; validate startup sequence
+U53,4 AGND,GND,POWER,GND,Analog ground
+U53,5 FB,GND,POWER,GND,Fixed 3.3V TPS62162 version; connect FB to AGND
+U53,6 VOS,+3V3_MAIN,POWER,+3V3_MAIN,Output voltage sense
+U53,7 SW,BUCK_SW,L53,1,Switch node to inductor
+L53,2,+3V3_MAIN,POWER,+3V3_MAIN,2.2uH buck output inductor
+U53,8 PG,BUCK_PG,TP1,1,Open-drain power-good test point; pull-up or MCU connection to be decided
+U53,EP AGND,GND,POWER,GND,Exposed thermal pad must be soldered and connected to AGND
+C58,1,+5V_PROTECTED,POWER,+5V_PROTECTED,10uF buck input capacitor
+C58,2,GND,POWER,GND,Input capacitor return
+C59,1,+3V3_MAIN,POWER,+3V3_MAIN,22uF buck output capacitor
+C59,2,GND,POWER,GND,Output capacitor return
 U1,1 IOVDD,+3V3_MAIN,POWER,+3V3_MAIN,RP2040 digital IO supply
 U1,10 IOVDD,+3V3_MAIN,POWER,+3V3_MAIN,RP2040 digital IO supply
 U1,22 IOVDD,+3V3_MAIN,POWER,+3V3_MAIN,RP2040 digital IO supply
