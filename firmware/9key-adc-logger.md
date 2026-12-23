@@ -26,9 +26,9 @@
 
 USB CDCからCSVを出力する。
 
-\`\`\`csv
+```csv
 timestamp_us,sequence,key1_raw,key2_raw,key3_raw,key4_raw,key5_raw,key6_raw,key7_raw,key8_raw,key9_raw
-\`\`\`
+```
 
 - timestamp_us: RP2040起動後のマイクロ秒
 - sequence: 0から増加するサンプル番号
