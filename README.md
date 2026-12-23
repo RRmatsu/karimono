@@ -42,12 +42,12 @@ Gateron磁気式スイッチを採用した47キーのカスタムキーボー�
 
 ## PCツールとファームウェア更新
 
-- GUI初期版は `tools/karimono_pc.py`、機器情報・Release処理は `tools/karimono_update.py`、開発用校正CLIは `tools/karimono_calibrate.py` です。GUIには47キーのセンサー校正画面を追加し、キーごとのADC測定、解放位置・底打ち位置の記録、校正値の設定・読み戻し確認ができます。
-- WindowsではPythonを用意し、リポジトリのルートで `python -m pip install -r tools/requirements.txt` を実行してから、`python tools/karimono_pc.py` でGUIを起動します。GUIはUSB機器情報の取得とGitHub安定版Releaseの確認を行います。
+- GUI初期版は `tools/karimono_pc.py`、機器情報・Release処理は `tools/karimono_update.py`、開発用校正CLIは `tools/karimono_calibrate.py` です。GUIには47キーのセンサー校正画面を追加し、キーごとのADC測定、解放位置・底打ち位置の記録、校正値の設定・読み戻し確認、Flash保存・読み込み操作ができます。
+- WindowsではPythonを用意し、リポジトリのルートで `python -m pip install -r tools/requirements.txt` を実行してから、`python tools/karimono_pc.py` でGUIを起動します。校正タブで各キーを設定後、「47キーの校正値をFlashへ保存」を実行します。GUIはUSB機器情報の取得とGitHub安定版Releaseの確認を行います。
 - コマンドラインでは `python tools/karimono_update.py device-info` でUSB機器情報を取得し、`python tools/karimono_update.py check --device` で接続機器の現在版と最新版を比較できます。
 - ファームウェア更新はPCツールを主体とし、GitHub Releasesを正式な配布元にする方針です。`v*`タグの公開時にUF2・SHA-256・配布マニフェストを生成してGitHub Releaseへ添付するワークフローを追加しました（実際のRelease公開は未検証）。
 - UF2の取得には `python tools/karimono_update.py download --hardware-revision A` を使用します。ただし現行Releaseは基板適合性が未確認のため、ツールはダウンロードを拒否します。
-- GUI・CLIともにUSB実機通信は未検証です。校正値は現状RAMにのみ保存され、電源断で失われます。BOOTSELへの移行とUF2書き込みはまだ手動です。
+- GUI・CLIともにUSB実機通信は未検証です。校正値はFeature ReportのSAVE_SETTINGSでFlashへ保存し、起動時に復元するコードを追加しました。2スロット・CRC32方式で、アプリ領域末尾から8KiBをリンカーで予約します。Flash書込み・電源断復元は実機未検証です。BOOTSELへの移行とUF2書き込みはまだ手動です。
 - 詳細仕様：`docs/pc-tool-firmware-update-spec-v0.1.md`
 - 実装管理：GitHub Issue [#2](https://github.com/RRmatsu/karimono/issues/2)
 
