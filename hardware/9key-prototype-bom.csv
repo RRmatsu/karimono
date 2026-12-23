@@ -1,5 +1,5 @@
 reference,quantity,manufacturer,manufacturer_part_number,value_or_model,package_or_mechanical,footprint_status,design_status,notes
-SW1-SW9,9,Gateron,KS-20,KS-20 magnetic switch,mechanical switch,未確定,要メーカー最新版図面,プレート穴・ホットスワップ接点・磁石位置を図面照合するまで製造寸法を確定しない
+SW1-SW9,9,候補メーカー:Gateron,KS-20系候補,磁気式スイッチ（磁気式採用方針確認済み）,機械部品・磁石内蔵,未確定,磁気式方針確定・型番未確定,磁気式スイッチを使用する方針は確認済み。具体的な派生型番・磁石寸法/極性・接点・固定方式はメーカー最新版図面と実物仕様の照合後に確定
 U1-U9,9,Texas Instruments,DRV5055A3QDBZR,Hall sensor,SOT-23,要照合,候補採用,磁石極性・検出軸・センサー高さを機械断面で確定する
 U10-U12,3,Texas Instruments,CD74HC4067M96,16-channel analog MUX,SOIC-24,要照合,候補採用,ピン配置・電源範囲・オン抵抗・漏れ電流を最新版データシートで照合
 U13,1,Texas Instruments,TPS22919DCKR,Load switch,SC-70-6,要照合,型番確定・実装照合待ち,TIデータシート端子 1 IN 2 GND 3 ON 4 NC 5 QOD 6 OUT。QODをOUTへ直結
