@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""9キー試作BOMと接続表の主要部品・受動部品数を検証する。"""
+"""9キー試作BOMと接続表の主要部品・受動部品数・正式注文型番を検証する。"""
 import csv
 from pathlib import Path
 
