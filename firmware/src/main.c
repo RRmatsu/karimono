@@ -5,12 +5,14 @@
 #include "sensor_calibration.h"
 #include "sensor_power.h"
 #include "sensor_scan.h"
+#include "sensor_settings.h"
 #include "usb_hid.h"
 
 int main(void) {
     sensor_power_init();  /* GPIO8 pulldownでもハードウェアOFFを保証 */
     sensor_scan_init();   /* MUX_ENは無効状態で待機 */
     sensor_calibration_reset();
+    (void)sensor_settings_load(); /* 保存済み校正値があれば起動時に復元 */
     rt_engine_init();
     usb_hid_init();
 
