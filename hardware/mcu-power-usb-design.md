@@ -9,7 +9,7 @@
 USB-C VBUS (5V)
   -> F1 リセッタブルヒューズ（定格は電流予算後に選定）
   -> +5V_PROTECTED
-  -> U53 NCP1117ST33T3G（候補）
+  -> U53 TPS62162DSGR（Buck候補）
   -> +3V3_MAIN
       -> RP2040 IOVDD / USB_VDD / ADC_AVDD / VREG_VIN
       -> QSPI Flash
@@ -38,12 +38,12 @@ RP2040内部コアレギュレータ:
 
 | 負荷 | 電流見積もり |
 |---|---:|
-| DRV5055A3 ×47 | 94mA typ / 188mA max |
+| DRV5055A3 ×47 | 282mA typ / 470mA max |
 | CD74HC4067 ×3 | データシートとスイッチング条件で積算 |
 | RP2040 + Flash | 実動作条件で積算 |
 | USB ESD/LED等 | 実装部品に応じて積算 |
 
-U53はRP2040最小設計例で使われるNCP1117ST33T3G（SOT-223、1A）を候補にする。入力・出力に各10uFを配置する案。センサー47個は最大188mAだが、列挙前はU54で切り離す。U53はRP2040/MUX/Flash等の合計負荷で損失・温度を計算し、銅箔面積を決める。発熱が許容外なら降圧型DC/DCへ変更する。
+従来のNCP1117ST33T3G LDO案は、Hallセンサーだけで最大470mA、5V→3.3V時の損失概算0.799Wとなるため採用しない。U53はTPS62162DSGR（3.3V固定、1A Buck）を暫定候補とし、入力10uF・出力22uF・2.2uHインダクタを初期候補とする。部品値・電流余裕・効率・温度・USB入力電流・ADCノイズを確認するまで確定しない。詳細は `47key-power-architecture-review.md` を参照。
 
 ## Hallセンサー電源制御
 

@@ -1,12 +1,16 @@
 ref,part,candidate_mpn,quantity,status,notes
+SW1-SW47,磁気式スイッチ,Gateron KS-20U010B045NW-X14,47,mechanical candidate,KS-20 Dual-rail Magnetic Orange; 公式図面の基板穴・ランド形状を採用候補とする。ホットスワップ保持方法と3ランドの用途はメーカー確認待ち
 U1,MCU,RP2040,1,candidate,bare MCU; flash crystal power circuit required
-U2,QSPI NOR flash,W25Q128JVSIQ,1,candidate,128Mbit 3.3V SOIC-8 candidate; verify package suffix and supply availability before release
+U2,QSPI NOR flash,W25Q128JVSIQ,1,candidate,128Mbit 3.3V SOP-8 candidate; W25Q128JVデータシート最大20mA read/25mA page program。量産品番・供給・温度グレードを発注前に確認
 Y1,12MHz crystal,ABM8-272-T3,1,reference design candidate,12MHz 10pF CL 50ohm max ESR; validate exact order code availability
 U3-U5,16:1 analog mux,CD74HC4067M96,3,candidate,3.3V operation
-U6-U52,linear Hall sensor,DRV5055A3DBZR,47,prototype candidate,confirm KS-20 field and sensor geometry before release
+U6-U52,linear Hall sensor,DRV5055A3QDBZR,47,prototype candidate,KS-20U010B045NW-X14のセンサー開口直下に配置する案。高さ・XY位置・検出軸・磁束実測が終わるまで確定しない。DRV5055-Q1 Rev.E基準で47個合計282mA typ/470mA max
 J1,USB-C receptacle,USB2.0 USB-C 16-pin or 24-pin,1,selection pending,top edge near ESC/numeric row
-U53,3.3V LDO,NCP1117ST33T3G,1,reference design candidate,1A SOT-223; thermal check at measured 3V3 load and use 10uF input/output per datasheet
-U54,Hall sensor power load switch,TPS22918DBVR,1,selected candidate,2A load switch; ON from GPIO8; VIN +3V3_MAIN; VOUT +3V3_SENSOR; default OFF
+U53,3.3V降圧レギュレータ,TPS62162DSGR,1,provisional candidate,TI 3.3V固定1A Buck候補。USB 5Vから+3V3_MAINを生成。電流・効率・熱・USB入力予算・ADCノイズの検証前につき採用未承認。従来NCP1117ST33T3GのLDO案は不採用方向
+L53,Buck converter inductor,Coilcraft XFL3012-332MEC,1,provisional candidate - electrical and footprint validation required,3.3uH ±20%。TI TPS6216xデータシートの推奨インダクタ一覧に掲載され、低入力電圧で最大出力電流を確保するための3.3uH推奨にも合致する候補。Coilcraft公称値はIsat 1.4A（30%低下）、Irms 1.6A（40°C上昇）、DCR最大0.13Ω、外形3.0×3.0×1.2mm。TIの電流リップル式で5V→3.3V・最小L・実際のスイッチング周波数・最大負荷を評価し、20%の飽和電流余裕と温度条件を確認して確定する。旧TI例のTDK VLF3012ST-2R2M1R4は生産中止。TDK推奨代替VLS3012CX-2R2M-1は互換性保証なし。2.2uHの代替品は比較用として別途評価し、旧フットプリントを流用しない
+C58,Buck input capacitor,TDK C3225X7R1E106K250AC 10uF 25V X7R ±10% 1210,1,provisional candidate,TDK公式製品情報は量産。公式DCバイアス曲線あり。5V印加時の実効容量を正確に読み取り納入仕様書で確認するまで未確定
+C59,Buck output capacitor,Murata GRM32ER71C226KEA8L 22uF 16V X7R ±10% 1210,1,provisional candidate - DC-bias verification pending,Murata公式部品一覧で汎用（General Purpose）22uF/16V/X7R/±10%/1210を確認。TDK C3225X7R1C226K250ACも±10%だがNRNDのため新規設計候補から除外。Mouser掲載に2025-09-12付の製品廃止通知（EOL）あり。一方Murata SimSurfing一覧はIn Production表示で情報が不一致。供給継続・後継品をMurataへ確認するまで新規設計採用不可。3.3V実効容量・正式承認仕様書・TI LC安定性照合・実機検証も未完了
+U54,Hall sensor power load switch,TPS22918DBVR,1,provisional candidate,47キー版のセンサー電源スイッチ候補。9キー試作のTPS22919DCKRとは別部品。GPIO8で制御しVINを+3V3_MAIN、VOUTを+3V3_SENSORへ接続。USB列挙前はOFF。突入電流と電圧降下を実測して確定
 R54,Sensor power enable pulldown,100k 1%,1,prototype candidate,GPIO8 to GND; ensures sensor rail remains off during USB enumeration
 C54/C57,Load switch input capacitor,47uF X7R 10V,2,prototype candidate,place near TPS22918 VIN; verify effective capacitance under 3.3V bias
 C55,Sensor rail bulk capacitor,1uF X7R,1,prototype candidate,near TPS22918 VOUT; sensor local decouplers add 4.7uF nominal
@@ -25,7 +29,6 @@ Crp2040,RP2040 supply decoupling,100nF X7R,10,defined by RP2040 reference design
 Cvreg,RP2040 regulator decoupling,1uF X7R,2,defined by RP2040 datasheet,one each at VREG_VIN and VREG_VOUT
 Cbulk,3.3V rail bulk capacitor,10uF X5R,1,prototype candidate,near 3.3V regulator output; confirm regulator stability requirements
 Cusb_in,USB VBUS input capacitor,10uF X5R,1,reference design candidate,confirm regulator input requirements
-Cldo_out,3.3V regulator output capacitor,10uF X5R,1,reference design candidate,confirm NCP1117 stability requirements
 Cxtal1/2,crystal load capacitor,15pF C0G,2,reference design candidate,with ABM8-272-T3; verify PCB parasitics and oscillator startup
 Rxtal,crystal series damping resistor,1k 1%,1,reference design candidate,RP2040 hardware guide reference circuit; verify startup and drive level
 SW2,Reset switch,momentary tactile switch NO 3x6mm,1,prototype candidate,RESET_N to GND; verify footprint before layout

@@ -1,0 +1,2915 @@
+(kicad_sch
+(version 20231120)
+(generator "eeschema")
+(generator_version "8.0")
+(uuid "8b23d3f1-5f8e-4a18-9c22-000000000101")
+(paper "A3")
+(title_block (title "karimono 9-key sensor and MUX test circuit") (date "2026-12-23") (rev "0.1") (comment 1 "試作回路。RP2040本体・USB回路は別設計。製造用ではない。"))
+(lib_symbols
+(symbol "karimono_9key:DRV5055A3QDBZR"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U1"
+				(at -5.842 3.556 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify right)
+				)
+			)
+			(property "Value" "DRV5055"
+				(at -6.604 1.27 90)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify right)
+				)
+			)
+			(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/drv5055-q1.pdf"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "25 mV/mT,±85-mT, 20-kHz, 3.3/5V, SOT-23"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "Automotive Ratiometric Linear Hall Effect Sensor AEC-Q100"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "SOT?23*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "DRV5055A3QDBZR_1_1"
+				(rectangle
+					(start -5.08 5.08)
+					(end 0 -7.62)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin power_in line
+					(at -2.54 7.62 270)
+					(length 2.54)
+					(name "VCC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 2.54 -1.27 180)
+					(length 2.54)
+					(name "OUT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -2.54 -10.16 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+		)
+(symbol "karimono_9key:CD74HC4067M96"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at -8.89 22.86 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "CD74HC4067M96"
+				(at 1.27 22.86 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "Package_SO:SOIC-24W_7.5x15.4mm_P1.27mm"
+				(at 26.67 -25.4 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(italic yes)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "http://www.ti.com/lit/ds/symlink/cd74hc4067.pdf"
+				(at -8.89 21.59 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "High-Speed CMOS Logic 16-Channel Analog Multiplexer/Demultiplexer, SOIC-24W"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "multiplexer demultiplexer mux demux"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "SOIC*7.5x15.4mm*P1.27mm*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "CD74HC4067M96_0_1"
+				(rectangle
+					(start -8.89 21.59)
+					(end 8.89 -24.13)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "CD74HC4067M96_1_1"
+				(pin passive line
+					(at -12.7 12.7 0)
+					(length 3.81)
+					(name "COM"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -12.7 2.54 0)
+					(length 3.81)
+					(name "S0"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -12.7 0 0)
+					(length 3.81)
+					(name "S1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 -27.94 90)
+					(length 3.81)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -12.7 -5.08 0)
+					(length 3.81)
+					(name "S3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -12.7 -2.54 0)
+					(length 3.81)
+					(name "S2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "14"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -12.7 -15.24 0)
+					(length 3.81)
+					(name "~{E}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "15"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 -20.32 180)
+					(length 3.81)
+					(name "I15"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "16"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 -17.78 180)
+					(length 3.81)
+					(name "I14"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "17"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 -15.24 180)
+					(length 3.81)
+					(name "I13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "18"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 -12.7 180)
+					(length 3.81)
+					(name "I12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "19"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 0 180)
+					(length 3.81)
+					(name "I7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 -10.16 180)
+					(length 3.81)
+					(name "I11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "20"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 -7.62 180)
+					(length 3.81)
+					(name "I10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "21"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 -5.08 180)
+					(length 3.81)
+					(name "I9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "22"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 -2.54 180)
+					(length 3.81)
+					(name "I8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "23"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 25.4 270)
+					(length 3.81)
+					(name "VCC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "24"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 2.54 180)
+					(length 3.81)
+					(name "I6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 5.08 180)
+					(length 3.81)
+					(name "I5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 7.62 180)
+					(length 3.81)
+					(name "I4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 10.16 180)
+					(length 3.81)
+					(name "I3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 12.7 180)
+					(length 3.81)
+					(name "I2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 15.24 180)
+					(length 3.81)
+					(name "I1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 17.78 180)
+					(length 3.81)
+					(name "I0"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+		)
+(symbol "karimono_9key:C"
+			(pin_numbers hide)
+			(pin_names
+				(offset 0.254)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "C"
+				(at 0.635 2.54 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "C"
+				(at 0.635 -2.54 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 0.9652 -3.81 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "~"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Unpolarized capacitor"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "cap capacitor"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "C_*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "C_0_1"
+				(polyline
+					(pts
+						(xy -2.032 -0.762) (xy 2.032 -0.762)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.032 0.762) (xy 2.032 0.762)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "C_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 2.794)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 2.794)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+		)
+(symbol "karimono_9key:TPS22919DCKR"
+  (pin_names (offset 0.5))
+  (exclude_from_sim no)
+  (in_bom yes)
+  (on_board yes)
+  (property "Reference" "U" (at 0 8.89 0) (effects (font (size 1.27 1.27))))
+  (property "Value" "TPS22919DCKR" (at 0 -8.89 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "Package_TO_SOT_SMD:SOT-363_SC-70-6" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps22919.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (symbol "TPS22919DCKR_0_1"
+    (rectangle (start -5.08 6.35) (end 5.08 -6.35) (stroke (width 0.254) (type default)) (fill (type background))))
+  (symbol "TPS22919DCKR_1_1"
+    (pin power_in line (at -7.62 5.08 0) (length 2.54) (name "IN" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+    (pin power_in line (at -7.62 2.54 0) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+    (pin input line (at -7.62 0 0) (length 2.54) (name "ON" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
+    (pin passive line (at 7.62 5.08 180) (length 2.54) (name "NC" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))
+    (pin passive line (at 7.62 2.54 180) (length 2.54) (name "QOD" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27)))))
+    (pin power_out line (at 7.62 0 180) (length 2.54) (name "OUT" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27)))))
+  )
+)
+(symbol "karimono_9key:R"
+  (pin_names (offset 0.5))
+  (exclude_from_sim no)
+  (in_bom yes)
+  (on_board yes)
+  (property "Reference" "R" (at 0 3.81 0) (effects (font (size 1.27 1.27))))
+  (property "Value" "R" (at 0 -3.81 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (symbol "R_0_1"
+    (rectangle (start -2.54 2.54) (end 2.54 -2.54) (stroke (width 0.254) (type default)) (fill (type background))))
+  (symbol "R_1_1"
+    (pin passive line (at 0 5.08 270) (length 2.54) (name "~" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+    (pin passive line (at 0 -5.08 90) (length 2.54) (name "~" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+  )
+)
+(symbol "karimono_9key:RP2040_IO"
+  (pin_names (offset 0.5))
+  (exclude_from_sim no)
+  (in_bom no)
+  (on_board no)
+  (property "Reference" "J" (at 0 15.24 0) (effects (font (size 1.27 1.27))))
+  (property "Value" "RP2040_IO" (at 0 -12.7 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Description" "外部RP2040基板との電源・GPIO・ADC接続境界" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (symbol "RP2040_IO_0_1"
+    (rectangle (start -5.08 12.7) (end 5.08 -10.16) (stroke (width 0.254) (type default)) (fill (type background))))
+  (symbol "RP2040_IO_1_1"
+    (pin power_out line (at -7.62 10.16 0) (length 2.54) (name "+3V3" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+    (pin power_out line (at -7.62 7.62 0) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+    (pin output line (at -7.62 5.08 0) (length 2.54) (name "GPIO2" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
+    (pin output line (at -7.62 2.54 0) (length 2.54) (name "GPIO3" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))
+    (pin output line (at -7.62 0 0) (length 2.54) (name "GPIO4" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27)))))
+    (pin output line (at -7.62 -2.54 0) (length 2.54) (name "GPIO5" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27)))))
+    (pin output line (at -7.62 -5.08 0) (length 2.54) (name "GPIO6" (effects (font (size 1.27 1.27)))) (number "7" (effects (font (size 1.27 1.27)))))
+    (pin output line (at -7.62 -7.62 0) (length 2.54) (name "GPIO8" (effects (font (size 1.27 1.27)))) (number "8" (effects (font (size 1.27 1.27)))))
+    (pin passive line (at 7.62 10.16 180) (length 2.54) (name "ADC0" (effects (font (size 1.27 1.27)))) (number "9" (effects (font (size 1.27 1.27)))))
+    (pin passive line (at 7.62 7.62 180) (length 2.54) (name "ADC1" (effects (font (size 1.27 1.27)))) (number "10" (effects (font (size 1.27 1.27)))))
+    (pin passive line (at 7.62 5.08 180) (length 2.54) (name "ADC2" (effects (font (size 1.27 1.27)))) (number "11" (effects (font (size 1.27 1.27)))))
+  )
+)
+)
+(symbol
+		(lib_id "karimono_9key:DRV5055A3QDBZR")
+		(at 50.8 55.88 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "8b23d3f1-5f8e-4a18-9c22-000000000300")
+		(property "Reference" "U1"
+			(at 44.45 55.8799 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "DRV5055A3QDBZR"
+			(at 44.45 58.4199 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+			(at 50.8 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/drv5055-q1.pdf"
+			(at 50.8 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "25 mV/mT,±85-mT, 20-kHz, 3.3/5V, SOT-23"
+			(at 50.8 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000301")
+		)
+		(pin "1"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000302")
+		)
+		(pin "3"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000303")
+		)
+		(instances (project "karimono-9key-sensor-mux" (path "/8b23d3f1-5f8e-4a18-9c22-000000000101/8b23d3f1-5f8e-4a18-9c22-000000000102" (reference "U1") (unit 1))))
+	)
+(symbol
+		(lib_id "karimono_9key:DRV5055A3QDBZR")
+		(at 88.9 55.88 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "8b23d3f1-5f8e-4a18-9c22-000000000311")
+		(property "Reference" "U2"
+			(at 82.55 55.8799 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "DRV5055A3QDBZR"
+			(at 82.55 58.4199 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+			(at 88.9 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/drv5055-q1.pdf"
+			(at 88.9 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "25 mV/mT,±85-mT, 20-kHz, 3.3/5V, SOT-23"
+			(at 88.9 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000312")
+		)
+		(pin "1"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000313")
+		)
+		(pin "3"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000314")
+		)
+		(instances (project "karimono-9key-sensor-mux" (path "/8b23d3f1-5f8e-4a18-9c22-000000000101/8b23d3f1-5f8e-4a18-9c22-000000000102" (reference "U2") (unit 1))))
+	)
+(symbol
+		(lib_id "karimono_9key:DRV5055A3QDBZR")
+		(at 127 55.88 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "8b23d3f1-5f8e-4a18-9c22-000000000322")
+		(property "Reference" "U3"
+			(at 120.65 55.8799 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "DRV5055A3QDBZR"
+			(at 120.65 58.4199 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+			(at 127 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/drv5055-q1.pdf"
+			(at 127 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "25 mV/mT,±85-mT, 20-kHz, 3.3/5V, SOT-23"
+			(at 127 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000323")
+		)
+		(pin "1"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000324")
+		)
+		(pin "3"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000325")
+		)
+		(instances (project "karimono-9key-sensor-mux" (path "/8b23d3f1-5f8e-4a18-9c22-000000000101/8b23d3f1-5f8e-4a18-9c22-000000000102" (reference "U3") (unit 1))))
+	)
+(symbol
+		(lib_id "karimono_9key:DRV5055A3QDBZR")
+		(at 50.8 100.33 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "8b23d3f1-5f8e-4a18-9c22-000000000333")
+		(property "Reference" "U4"
+			(at 44.45 100.3299 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "DRV5055A3QDBZR"
+			(at 44.45 102.8699 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+			(at 50.8 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/drv5055-q1.pdf"
+			(at 50.8 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "25 mV/mT,±85-mT, 20-kHz, 3.3/5V, SOT-23"
+			(at 50.8 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000334")
+		)
+		(pin "1"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000335")
+		)
+		(pin "3"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000336")
+		)
+		(instances (project "karimono-9key-sensor-mux" (path "/8b23d3f1-5f8e-4a18-9c22-000000000101/8b23d3f1-5f8e-4a18-9c22-000000000102" (reference "U4") (unit 1))))
+	)
+(symbol
+		(lib_id "karimono_9key:DRV5055A3QDBZR")
+		(at 88.9 100.33 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "8b23d3f1-5f8e-4a18-9c22-000000000344")
+		(property "Reference" "U5"
+			(at 82.55 100.3299 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "DRV5055A3QDBZR"
+			(at 82.55 102.8699 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+			(at 88.9 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/drv5055-q1.pdf"
+			(at 88.9 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "25 mV/mT,±85-mT, 20-kHz, 3.3/5V, SOT-23"
+			(at 88.9 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000345")
+		)
+		(pin "1"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000346")
+		)
+		(pin "3"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000347")
+		)
+		(instances (project "karimono-9key-sensor-mux" (path "/8b23d3f1-5f8e-4a18-9c22-000000000101/8b23d3f1-5f8e-4a18-9c22-000000000102" (reference "U5") (unit 1))))
+	)
+(symbol
+		(lib_id "karimono_9key:DRV5055A3QDBZR")
+		(at 127 100.33 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "8b23d3f1-5f8e-4a18-9c22-000000000355")
+		(property "Reference" "U6"
+			(at 120.65 100.3299 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "DRV5055A3QDBZR"
+			(at 120.65 102.8699 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+			(at 127 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/drv5055-q1.pdf"
+			(at 127 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "25 mV/mT,±85-mT, 20-kHz, 3.3/5V, SOT-23"
+			(at 127 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000356")
+		)
+		(pin "1"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000357")
+		)
+		(pin "3"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000358")
+		)
+		(instances (project "karimono-9key-sensor-mux" (path "/8b23d3f1-5f8e-4a18-9c22-000000000101/8b23d3f1-5f8e-4a18-9c22-000000000102" (reference "U6") (unit 1))))
+	)
+(symbol
+		(lib_id "karimono_9key:DRV5055A3QDBZR")
+		(at 50.8 144.78 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "8b23d3f1-5f8e-4a18-9c22-000000000366")
+		(property "Reference" "U7"
+			(at 44.45 144.7799 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "DRV5055A3QDBZR"
+			(at 44.45 147.3199 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+			(at 50.8 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/drv5055-q1.pdf"
+			(at 50.8 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "25 mV/mT,±85-mT, 20-kHz, 3.3/5V, SOT-23"
+			(at 50.8 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000367")
+		)
+		(pin "1"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000368")
+		)
+		(pin "3"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000369")
+		)
+		(instances (project "karimono-9key-sensor-mux" (path "/8b23d3f1-5f8e-4a18-9c22-000000000101/8b23d3f1-5f8e-4a18-9c22-000000000102" (reference "U7") (unit 1))))
+	)
+(symbol
+		(lib_id "karimono_9key:DRV5055A3QDBZR")
+		(at 88.9 144.78 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "8b23d3f1-5f8e-4a18-9c22-000000000377")
+		(property "Reference" "U8"
+			(at 82.55 144.7799 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "DRV5055A3QDBZR"
+			(at 82.55 147.3199 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+			(at 88.9 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/drv5055-q1.pdf"
+			(at 88.9 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "25 mV/mT,±85-mT, 20-kHz, 3.3/5V, SOT-23"
+			(at 88.9 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000378")
+		)
+		(pin "1"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000379")
+		)
+		(pin "3"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000380")
+		)
+		(instances (project "karimono-9key-sensor-mux" (path "/8b23d3f1-5f8e-4a18-9c22-000000000101/8b23d3f1-5f8e-4a18-9c22-000000000102" (reference "U8") (unit 1))))
+	)
+(symbol
+		(lib_id "karimono_9key:DRV5055A3QDBZR")
+		(at 127 144.78 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "8b23d3f1-5f8e-4a18-9c22-000000000388")
+		(property "Reference" "U9"
+			(at 120.65 144.7799 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "DRV5055A3QDBZR"
+			(at 120.65 147.3199 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+			(at 127 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/drv5055-q1.pdf"
+			(at 127 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "25 mV/mT,±85-mT, 20-kHz, 3.3/5V, SOT-23"
+			(at 127 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000389")
+		)
+		(pin "1"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000390")
+		)
+		(pin "3"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000391")
+		)
+		(instances (project "karimono-9key-sensor-mux" (path "/8b23d3f1-5f8e-4a18-9c22-000000000101/8b23d3f1-5f8e-4a18-9c22-000000000102" (reference "U9") (unit 1))))
+	)
+(symbol
+		(lib_id "karimono_9key:CD74HC4067M96")
+		(at 210.82 64.77 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "8b23d3f1-5f8e-4a18-9c22-000000000399")
+		(property "Reference" "U10"
+			(at 213.8365 35.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "CD74HC4067M96"
+			(at 213.8365 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Package_SO:SOIC-24W_7.5x15.4mm_P1.27mm"
+			(at 184.15 39.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/cd74hc4067.pdf"
+			(at 219.71 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "High-Speed CMOS Logic 16-Channel Analog Multiplexer/Demultiplexer, SOIC-24W"
+			(at 210.82 64.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "24"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000400")
+		)
+		(pin "2"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000401")
+		)
+		(pin "21"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000402")
+		)
+		(pin "4"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000403")
+		)
+		(pin "22"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000404")
+		)
+		(pin "18"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000405")
+		)
+		(pin "11"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000406")
+		)
+		(pin "6"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000407")
+		)
+		(pin "19"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000408")
+		)
+		(pin "17"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000409")
+		)
+		(pin "23"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000410")
+		)
+		(pin "9"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000411")
+		)
+		(pin "7"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000412")
+		)
+		(pin "1"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000413")
+		)
+		(pin "20"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000414")
+		)
+		(pin "10"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000415")
+		)
+		(pin "15"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000416")
+		)
+		(pin "12"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000417")
+		)
+		(pin "14"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000418")
+		)
+		(pin "13"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000419")
+		)
+		(pin "3"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000420")
+		)
+		(pin "5"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000421")
+		)
+		(pin "8"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000422")
+		)
+		(pin "16"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000423")
+		)
+		(instances (project "karimono-9key-sensor-mux" (path "/8b23d3f1-5f8e-4a18-9c22-000000000101/8b23d3f1-5f8e-4a18-9c22-000000000102" (reference "U10") (unit 1))))
+	)
+(symbol
+		(lib_id "karimono_9key:CD74HC4067M96")
+		(at 210.82 120.65 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "8b23d3f1-5f8e-4a18-9c22-000000000452")
+		(property "Reference" "U11"
+			(at 213.8365 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "CD74HC4067M96"
+			(at 213.8365 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Package_SO:SOIC-24W_7.5x15.4mm_P1.27mm"
+			(at 184.15 95.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/cd74hc4067.pdf"
+			(at 219.71 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "High-Speed CMOS Logic 16-Channel Analog Multiplexer/Demultiplexer, SOIC-24W"
+			(at 210.82 120.65 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "24"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000453")
+		)
+		(pin "2"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000454")
+		)
+		(pin "21"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000455")
+		)
+		(pin "4"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000456")
+		)
+		(pin "22"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000457")
+		)
+		(pin "18"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000458")
+		)
+		(pin "11"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000459")
+		)
+		(pin "6"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000460")
+		)
+		(pin "19"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000461")
+		)
+		(pin "17"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000462")
+		)
+		(pin "23"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000463")
+		)
+		(pin "9"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000464")
+		)
+		(pin "7"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000465")
+		)
+		(pin "1"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000466")
+		)
+		(pin "20"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000467")
+		)
+		(pin "10"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000468")
+		)
+		(pin "15"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000469")
+		)
+		(pin "12"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000470")
+		)
+		(pin "14"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000471")
+		)
+		(pin "13"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000472")
+		)
+		(pin "3"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000473")
+		)
+		(pin "5"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000474")
+		)
+		(pin "8"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000475")
+		)
+		(pin "16"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000476")
+		)
+		(instances (project "karimono-9key-sensor-mux" (path "/8b23d3f1-5f8e-4a18-9c22-000000000101/8b23d3f1-5f8e-4a18-9c22-000000000102" (reference "U11") (unit 1))))
+	)
+(symbol
+		(lib_id "karimono_9key:CD74HC4067M96")
+		(at 210.82 175.26 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "8b23d3f1-5f8e-4a18-9c22-000000000505")
+		(property "Reference" "U12"
+			(at 213.8365 146.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "CD74HC4067M96"
+			(at 213.8365 148.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Package_SO:SOIC-24W_7.5x15.4mm_P1.27mm"
+			(at 184.15 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/cd74hc4067.pdf"
+			(at 219.71 196.85 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "High-Speed CMOS Logic 16-Channel Analog Multiplexer/Demultiplexer, SOIC-24W"
+			(at 210.82 175.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "24"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000506")
+		)
+		(pin "2"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000507")
+		)
+		(pin "21"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000508")
+		)
+		(pin "4"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000509")
+		)
+		(pin "22"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000510")
+		)
+		(pin "18"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000511")
+		)
+		(pin "11"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000512")
+		)
+		(pin "6"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000513")
+		)
+		(pin "19"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000514")
+		)
+		(pin "17"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000515")
+		)
+		(pin "23"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000516")
+		)
+		(pin "9"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000517")
+		)
+		(pin "7"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000518")
+		)
+		(pin "1"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000519")
+		)
+		(pin "20"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000520")
+		)
+		(pin "10"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000521")
+		)
+		(pin "15"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000522")
+		)
+		(pin "12"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000523")
+		)
+		(pin "14"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000524")
+		)
+		(pin "13"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000525")
+		)
+		(pin "3"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000526")
+		)
+		(pin "5"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000527")
+		)
+		(pin "8"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000528")
+		)
+		(pin "16"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000529")
+		)
+		(instances (project "karimono-9key-sensor-mux" (path "/8b23d3f1-5f8e-4a18-9c22-000000000101/8b23d3f1-5f8e-4a18-9c22-000000000102" (reference "U12") (unit 1))))
+	)
+(symbol (lib_id "karimono_9key:TPS22919DCKR") (at 330.2 76.2 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000558")
+(property "Reference" "U13" (at 320.2 68.2 0) (effects (font (size 1.27 1.27))))
+(property "Value" "TPS22919DCKR" (at 330.2 66.2 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "Package_TO_SOT_SMD:SOT-363_SC-70-6" (at 330.2 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps22919.pdf" (at 330.2 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "8b23d3f1-5f8e-4a18-9c22-000000000559"))
+(pin "2" (uuid "8b23d3f1-5f8e-4a18-9c22-000000000560"))
+(pin "3" (uuid "8b23d3f1-5f8e-4a18-9c22-000000000561"))
+(pin "4" (uuid "8b23d3f1-5f8e-4a18-9c22-000000000562"))
+(pin "5" (uuid "8b23d3f1-5f8e-4a18-9c22-000000000563"))
+(pin "6" (uuid "8b23d3f1-5f8e-4a18-9c22-000000000564"))
+(instances (project "karimono-9key-sensor-mux" (path "/8b23d3f1-5f8e-4a18-9c22-000000000101/8b23d3f1-5f8e-4a18-9c22-000000000102" (reference "U13") (unit 1)))))
+(symbol (lib_id "karimono_9key:R") (at 330.2 130.81 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000571")
+(property "Reference" "R1" (at 335.2 130.81 90) (effects (font (size 1.27 1.27))))
+(property "Value" "10k" (at 325.2 130.81 90) (effects (font (size 1.27 1.27))))
+(property "Footprint" "" (at 330.2 130.81 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "8b23d3f1-5f8e-4a18-9c22-000000000572")) (pin "2" (uuid "8b23d3f1-5f8e-4a18-9c22-000000000573"))
+(instances (project "karimono-9key-sensor-mux" (path "/8b23d3f1-5f8e-4a18-9c22-000000000101/8b23d3f1-5f8e-4a18-9c22-000000000102" (reference "R1") (unit 1)))))
+(symbol
+		(lib_id "karimono_9key:C")
+		(at 45.72 234.95 0)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "8b23d3f1-5f8e-4a18-9c22-000000000576")
+		(property "Reference" "C1"
+			(at 43.18 236.22 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100nF"
+			(at 43.688 233.68 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 49.53 235.9152 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 45.72 234.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 45.72 234.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000577")
+		)
+		(pin "1"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000578")
+		)
+		(instances (project "karimono-9key-sensor-mux" (path "/8b23d3f1-5f8e-4a18-9c22-000000000101/8b23d3f1-5f8e-4a18-9c22-000000000102" (reference "C1") (unit 1))))
+	)
+(symbol
+		(lib_id "karimono_9key:C")
+		(at 69.85 234.95 0)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "8b23d3f1-5f8e-4a18-9c22-000000000585")
+		(property "Reference" "C2"
+			(at 67.31 236.22 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100nF"
+			(at 67.818 233.68 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 73.66 235.9152 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 69.85 234.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 69.85 234.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000586")
+		)
+		(pin "1"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000587")
+		)
+		(instances (project "karimono-9key-sensor-mux" (path "/8b23d3f1-5f8e-4a18-9c22-000000000101/8b23d3f1-5f8e-4a18-9c22-000000000102" (reference "C2") (unit 1))))
+	)
+(symbol
+		(lib_id "karimono_9key:C")
+		(at 93.97999999999999 234.95 0)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "8b23d3f1-5f8e-4a18-9c22-000000000594")
+		(property "Reference" "C3"
+			(at 91.44 236.22 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100nF"
+			(at 91.948 233.68 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 97.79 235.9152 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 93.98 234.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 93.98 234.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000595")
+		)
+		(pin "1"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000596")
+		)
+		(instances (project "karimono-9key-sensor-mux" (path "/8b23d3f1-5f8e-4a18-9c22-000000000101/8b23d3f1-5f8e-4a18-9c22-000000000102" (reference "C3") (unit 1))))
+	)
+(symbol
+		(lib_id "karimono_9key:C")
+		(at 118.11 234.95 0)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "8b23d3f1-5f8e-4a18-9c22-000000000603")
+		(property "Reference" "C4"
+			(at 115.57 236.22 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100nF"
+			(at 116.078 233.68 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 121.92 235.9152 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 118.11 234.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 118.11 234.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000604")
+		)
+		(pin "1"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000605")
+		)
+		(instances (project "karimono-9key-sensor-mux" (path "/8b23d3f1-5f8e-4a18-9c22-000000000101/8b23d3f1-5f8e-4a18-9c22-000000000102" (reference "C4") (unit 1))))
+	)
+(symbol
+		(lib_id "karimono_9key:C")
+		(at 142.24 234.95 0)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "8b23d3f1-5f8e-4a18-9c22-000000000612")
+		(property "Reference" "C5"
+			(at 139.7 236.22 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100nF"
+			(at 140.208 233.68 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 146.05 235.9152 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 142.24 234.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 142.24 234.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000613")
+		)
+		(pin "1"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000614")
+		)
+		(instances (project "karimono-9key-sensor-mux" (path "/8b23d3f1-5f8e-4a18-9c22-000000000101/8b23d3f1-5f8e-4a18-9c22-000000000102" (reference "C5") (unit 1))))
+	)
+(symbol
+		(lib_id "karimono_9key:C")
+		(at 166.37 234.95 0)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "8b23d3f1-5f8e-4a18-9c22-000000000621")
+		(property "Reference" "C6"
+			(at 163.83 236.22 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100nF"
+			(at 164.338 233.68 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 170.18 235.9152 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 166.37 234.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 166.37 234.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000622")
+		)
+		(pin "1"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000623")
+		)
+		(instances (project "karimono-9key-sensor-mux" (path "/8b23d3f1-5f8e-4a18-9c22-000000000101/8b23d3f1-5f8e-4a18-9c22-000000000102" (reference "C6") (unit 1))))
+	)
+(symbol
+		(lib_id "karimono_9key:C")
+		(at 190.5 234.95 0)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "8b23d3f1-5f8e-4a18-9c22-000000000630")
+		(property "Reference" "C7"
+			(at 187.96 236.22 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100nF"
+			(at 188.468 233.68 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 194.31 235.9152 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 190.5 234.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 190.5 234.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000631")
+		)
+		(pin "1"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000632")
+		)
+		(instances (project "karimono-9key-sensor-mux" (path "/8b23d3f1-5f8e-4a18-9c22-000000000101/8b23d3f1-5f8e-4a18-9c22-000000000102" (reference "C7") (unit 1))))
+	)
+(symbol
+		(lib_id "karimono_9key:C")
+		(at 45.72 254 0)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "8b23d3f1-5f8e-4a18-9c22-000000000639")
+		(property "Reference" "C8"
+			(at 43.18 255.27 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100nF"
+			(at 43.688 252.73 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 49.53 254.9652 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 45.72 254 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 45.72 254 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000640")
+		)
+		(pin "1"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000641")
+		)
+		(instances (project "karimono-9key-sensor-mux" (path "/8b23d3f1-5f8e-4a18-9c22-000000000101/8b23d3f1-5f8e-4a18-9c22-000000000102" (reference "C8") (unit 1))))
+	)
+(symbol
+		(lib_id "karimono_9key:C")
+		(at 69.85 254 0)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "8b23d3f1-5f8e-4a18-9c22-000000000648")
+		(property "Reference" "C9"
+			(at 67.31 255.27 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100nF"
+			(at 67.818 252.73 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 73.66 254.9652 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 69.85 254 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 69.85 254 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000649")
+		)
+		(pin "1"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000650")
+		)
+		(instances (project "karimono-9key-sensor-mux" (path "/8b23d3f1-5f8e-4a18-9c22-000000000101/8b23d3f1-5f8e-4a18-9c22-000000000102" (reference "C9") (unit 1))))
+	)
+(symbol
+		(lib_id "karimono_9key:C")
+		(at 93.97999999999999 254 0)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "8b23d3f1-5f8e-4a18-9c22-000000000657")
+		(property "Reference" "C10"
+			(at 91.44 255.27 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100nF"
+			(at 91.948 252.73 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 97.79 254.9652 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 93.98 254 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 93.98 254 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000658")
+		)
+		(pin "1"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000659")
+		)
+		(instances (project "karimono-9key-sensor-mux" (path "/8b23d3f1-5f8e-4a18-9c22-000000000101/8b23d3f1-5f8e-4a18-9c22-000000000102" (reference "C10") (unit 1))))
+	)
+(symbol
+		(lib_id "karimono_9key:C")
+		(at 118.11 254 0)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "8b23d3f1-5f8e-4a18-9c22-000000000666")
+		(property "Reference" "C11"
+			(at 115.57 255.27 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100nF"
+			(at 116.078 252.73 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 121.92 254.9652 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 118.11 254 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 118.11 254 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000667")
+		)
+		(pin "1"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000668")
+		)
+		(instances (project "karimono-9key-sensor-mux" (path "/8b23d3f1-5f8e-4a18-9c22-000000000101/8b23d3f1-5f8e-4a18-9c22-000000000102" (reference "C11") (unit 1))))
+	)
+(symbol
+		(lib_id "karimono_9key:C")
+		(at 142.24 254 0)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "8b23d3f1-5f8e-4a18-9c22-000000000675")
+		(property "Reference" "C12"
+			(at 139.7 255.27 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100nF"
+			(at 140.208 252.73 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 146.05 254.9652 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 142.24 254 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 142.24 254 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000676")
+		)
+		(pin "1"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000677")
+		)
+		(instances (project "karimono-9key-sensor-mux" (path "/8b23d3f1-5f8e-4a18-9c22-000000000101/8b23d3f1-5f8e-4a18-9c22-000000000102" (reference "C12") (unit 1))))
+	)
+(symbol
+		(lib_id "karimono_9key:C")
+		(at 166.37 254 0)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "8b23d3f1-5f8e-4a18-9c22-000000000684")
+		(property "Reference" "C13"
+			(at 163.83 255.27 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1uF"
+			(at 164.338 252.73 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 170.18 254.9652 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 166.37 254 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 166.37 254 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000685")
+		)
+		(pin "1"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000686")
+		)
+		(instances (project "karimono-9key-sensor-mux" (path "/8b23d3f1-5f8e-4a18-9c22-000000000101/8b23d3f1-5f8e-4a18-9c22-000000000102" (reference "C13") (unit 1))))
+	)
+(symbol
+		(lib_id "karimono_9key:C")
+		(at 190.5 254 0)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "8b23d3f1-5f8e-4a18-9c22-000000000693")
+		(property "Reference" "C14"
+			(at 187.96 255.27 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "4.7uF"
+			(at 188.468 252.73 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 194.31 254.9652 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 190.5 254 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 190.5 254 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000694")
+		)
+		(pin "1"
+			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000695")
+		)
+		(instances (project "karimono-9key-sensor-mux" (path "/8b23d3f1-5f8e-4a18-9c22-000000000101/8b23d3f1-5f8e-4a18-9c22-000000000102" (reference "C14") (unit 1))))
+	)
+(global_label "+3V3_SENSOR" (shape input) (at 48.26 48.26 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000308") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 53.34 48.26 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "KEY7_SENSE" (shape input) (at 53.34 57.15 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000309") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 58.42 57.15 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "GND" (shape input) (at 48.26 66.04 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000310") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 53.34 66.04 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "+3V3_SENSOR" (shape input) (at 86.36 48.26 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000319") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 91.44 48.26 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "KEY8_SENSE" (shape input) (at 91.44 57.15 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000320") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 96.52 57.15 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "GND" (shape input) (at 86.36 66.04 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000321") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 91.44 66.04 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "+3V3_SENSOR" (shape input) (at 124.46 48.26 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000330") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 129.54 48.26 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "KEY9_SENSE" (shape input) (at 129.54 57.15 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000331") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 134.62 57.15 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "GND" (shape input) (at 124.46 66.04 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000332") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 129.54 66.04 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "+3V3_SENSOR" (shape input) (at 48.26 92.71 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000341") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 53.34 92.71 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "KEY4_SENSE" (shape input) (at 53.34 101.6 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000342") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 58.42 101.6 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "GND" (shape input) (at 48.26 110.49 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000343") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 53.34 110.49 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "+3V3_SENSOR" (shape input) (at 86.36 92.71 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000352") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 91.44 92.71 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "KEY5_SENSE" (shape input) (at 91.44 101.6 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000353") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 96.52 101.6 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "GND" (shape input) (at 86.36 110.49 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000354") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 91.44 110.49 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "+3V3_SENSOR" (shape input) (at 124.46 92.71 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000363") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 129.54 92.71 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "KEY6_SENSE" (shape input) (at 129.54 101.6 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000364") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 134.62 101.6 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "GND" (shape input) (at 124.46 110.49 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000365") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 129.54 110.49 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "+3V3_SENSOR" (shape input) (at 48.26 137.16 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000374") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 53.34 137.16 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "KEY1_SENSE" (shape input) (at 53.34 146.05 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000375") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 58.42 146.05 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "GND" (shape input) (at 48.26 154.94 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000376") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 53.34 154.94 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "+3V3_SENSOR" (shape input) (at 86.36 137.16 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000385") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 91.44 137.16 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "KEY2_SENSE" (shape input) (at 91.44 146.05 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000386") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 96.52 146.05 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "GND" (shape input) (at 86.36 154.94 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000387") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 91.44 154.94 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "+3V3_SENSOR" (shape input) (at 124.46 137.16 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000396") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 129.54 137.16 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "KEY3_SENSE" (shape input) (at 129.54 146.05 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000397") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 134.62 146.05 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "GND" (shape input) (at 124.46 154.94 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000398") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 129.54 154.94 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "ADC0_GPIO26" (shape input) (at 223.52 77.47 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000428") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 228.6 52.07 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "KEY7_SENSE" (shape input) (at 198.12 82.55 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000429") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 203.2 46.99 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "KEY4_SENSE" (shape input) (at 198.12 80.01 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000430") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 203.2 49.53 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "KEY1_SENSE" (shape input) (at 198.12 77.47 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000431") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 203.2 52.07 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "MUX_S0" (shape input) (at 223.52 67.31 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000432") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 228.6 62.23 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "MUX_S1" (shape input) (at 223.52 64.77 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000433") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 228.6 64.77 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "MUX_S2" (shape input) (at 223.52 62.23 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000434") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 228.6 67.31 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "MUX_S3" (shape input) (at 223.52 59.69 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000435") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 228.6 69.85 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "MUX_EN" (shape input) (at 223.52 49.53 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000436") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 228.6 80.01 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "+3V3" (shape input) (at 210.82 90.17 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000437") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 215.9 39.37 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "GND" (shape input) (at 210.82 36.83 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000438") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 215.9 36.83 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "ADC1_GPIO27" (shape input) (at 223.52 133.35 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000481") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 228.6 107.95 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "KEY8_SENSE" (shape input) (at 198.12 138.43 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000482") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 203.2 102.87 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "KEY5_SENSE" (shape input) (at 198.12 135.89 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000483") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 203.2 105.41 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "KEY2_SENSE" (shape input) (at 198.12 133.35 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000484") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 203.2 107.95 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "MUX_S0" (shape input) (at 223.52 123.19 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000485") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 228.6 118.11 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "MUX_S1" (shape input) (at 223.52 120.65 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000486") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 228.6 120.65 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "MUX_S2" (shape input) (at 223.52 118.11 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000487") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 228.6 123.19 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "MUX_S3" (shape input) (at 223.52 115.57 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000488") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 228.6 125.73 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "MUX_EN" (shape input) (at 223.52 105.41 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000489") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 228.6 135.89 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "+3V3" (shape input) (at 210.82 146.05 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000490") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 215.9 95.25 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "GND" (shape input) (at 210.82 92.71 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000491") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 215.9 92.71 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "ADC2_GPIO28" (shape input) (at 223.52 187.96 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000534") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 228.6 162.56 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "KEY9_SENSE" (shape input) (at 198.12 193.04 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000535") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 203.2 157.48 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "KEY6_SENSE" (shape input) (at 198.12 190.5 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000536") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 203.2 160.02 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "KEY3_SENSE" (shape input) (at 198.12 187.96 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000537") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 203.2 162.56 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "MUX_S0" (shape input) (at 223.52 177.8 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000538") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 228.6 172.72 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "MUX_S1" (shape input) (at 223.52 175.26 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000539") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 228.6 175.26 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "MUX_S2" (shape input) (at 223.52 172.72 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000540") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 228.6 177.8 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "MUX_S3" (shape input) (at 223.52 170.18 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000541") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 228.6 180.34 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "MUX_EN" (shape input) (at 223.52 160.02 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000542") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 228.6 190.5 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "+3V3" (shape input) (at 210.82 200.66 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000543") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 215.9 149.86 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "GND" (shape input) (at 210.82 147.32 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000544") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 215.9 147.32 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "+3V3" (shape input) (at 322.58 71.12 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000565") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 327.66 71.12 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "GND" (shape input) (at 322.58 73.66 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000566") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 327.66 73.66 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "SENSOR_PWR_EN" (shape input) (at 322.58 76.2 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000567") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 327.66 76.2 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "+3V3_SENSOR" (shape input) (at 337.82 73.66 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000569") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 342.9 73.66 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "+3V3_SENSOR" (shape input) (at 337.82 76.2 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000570") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 342.9 76.2 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "+3V3" (shape input) (at 330.2 125.73 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000574") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 335.28 125.73 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "MUX_EN" (shape input) (at 330.2 135.89 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000575") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 335.28 135.89 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "+3V3_SENSOR" (shape input) (at 45.72 238.76 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000583") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 50.8 238.76 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "GND" (shape input) (at 45.72 231.14 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000584") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 50.8 231.14 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "+3V3_SENSOR" (shape input) (at 69.85 238.76 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000592") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 74.93 238.76 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "GND" (shape input) (at 69.85 231.14 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000593") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 74.93 231.14 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "+3V3_SENSOR" (shape input) (at 93.98 238.76 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000601") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 99.06 238.76 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "GND" (shape input) (at 93.98 231.14 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000602") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 99.06 231.14 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "+3V3_SENSOR" (shape input) (at 118.11 238.76 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000610") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 123.19 238.76 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "GND" (shape input) (at 118.11 231.14 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000611") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 123.19 231.14 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "+3V3_SENSOR" (shape input) (at 142.24 238.76 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000619") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 147.32 238.76 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "GND" (shape input) (at 142.24 231.14 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000620") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 147.32 231.14 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "+3V3_SENSOR" (shape input) (at 166.37 238.76 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000628") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 171.45 238.76 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "GND" (shape input) (at 166.37 231.14 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000629") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 171.45 231.14 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "+3V3_SENSOR" (shape input) (at 190.5 238.76 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000637") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 195.58 238.76 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "GND" (shape input) (at 190.5 231.14 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000638") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 195.58 231.14 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "+3V3_SENSOR" (shape input) (at 45.72 257.81 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000646") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 50.8 257.81 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "GND" (shape input) (at 45.72 250.19 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000647") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 50.8 250.19 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "+3V3_SENSOR" (shape input) (at 69.85 257.81 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000655") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 74.93 257.81 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "GND" (shape input) (at 69.85 250.19 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000656") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 74.93 250.19 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "+3V3" (shape input) (at 93.98 257.81 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000664") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 99.06 257.81 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "GND" (shape input) (at 93.98 250.19 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000665") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 99.06 250.19 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "+3V3" (shape input) (at 118.11 257.81 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000673") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 123.19 257.81 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "GND" (shape input) (at 118.11 250.19 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000674") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 123.19 250.19 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "+3V3" (shape input) (at 142.24 257.81 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000682") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 147.32 257.81 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "GND" (shape input) (at 142.24 250.19 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000683") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 147.32 250.19 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "+3V3" (shape input) (at 166.37 257.81 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000691") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 171.45 257.81 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "GND" (shape input) (at 166.37 250.19 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000692") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 171.45 250.19 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "+3V3_SENSOR" (shape input) (at 190.5 257.81 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000700") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 195.58 257.81 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "GND" (shape input) (at 190.5 250.19 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000701") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 195.58 250.19 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+(no_connect (at 337.82 71.12) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000568"))
+(no_connect (at 198.12 64.77) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000900"))
+(no_connect (at 198.12 67.31) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000901"))
+(no_connect (at 198.12 69.85) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000902"))
+(no_connect (at 198.12 72.39) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000903"))
+(no_connect (at 198.12 74.93) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000904"))
+(no_connect (at 198.12 44.45) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000905"))
+(no_connect (at 198.12 46.99) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000906"))
+(no_connect (at 198.12 49.53) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000907"))
+(no_connect (at 198.12 52.07) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000908"))
+(no_connect (at 198.12 54.61) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000909"))
+(no_connect (at 198.12 57.15) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000910"))
+(no_connect (at 198.12 59.69) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000911"))
+(no_connect (at 198.12 62.23) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000912"))
+(no_connect (at 198.12 120.65) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000913"))
+(no_connect (at 198.12 123.19) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000914"))
+(no_connect (at 198.12 125.73) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000915"))
+(no_connect (at 198.12 128.27) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000916"))
+(no_connect (at 198.12 130.81) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000917"))
+(no_connect (at 198.12 100.33) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000918"))
+(no_connect (at 198.12 102.87) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000919"))
+(no_connect (at 198.12 105.41) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000920"))
+(no_connect (at 198.12 107.95) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000921"))
+(no_connect (at 198.12 110.49) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000922"))
+(no_connect (at 198.12 113.03) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000923"))
+(no_connect (at 198.12 115.57) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000924"))
+(no_connect (at 198.12 118.11) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000925"))
+(no_connect (at 198.12 175.26) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000926"))
+(no_connect (at 198.12 177.80) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000927"))
+(no_connect (at 198.12 180.34) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000928"))
+(no_connect (at 198.12 182.88) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000929"))
+(no_connect (at 198.12 185.42) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000930"))
+(no_connect (at 198.12 154.94) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000931"))
+(no_connect (at 198.12 157.48) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000932"))
+(no_connect (at 198.12 160.02) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000933"))
+(no_connect (at 198.12 162.56) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000934"))
+(no_connect (at 198.12 165.10) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000935"))
+(no_connect (at 198.12 167.64) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000936"))
+(no_connect (at 198.12 170.18) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000937"))
+(no_connect (at 198.12 172.72) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000938"))
+(symbol (lib_id "karimono_9key:RP2040_IO") (at 330.2 180.34 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "8b23d3f1-5f8e-4a18-9c22-000000003000")
+(property "Reference" "J1" (at 330.2 165.1 0) (effects (font (size 1.27 1.27))))
+(property "Value" "RP2040_IO" (at 330.2 195.58 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "" (at 330.2 180.34 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "8b23d3f1-5f8e-4a18-9c22-000000003001"))
+(pin "2" (uuid "8b23d3f1-5f8e-4a18-9c22-000000003002"))
+(pin "3" (uuid "8b23d3f1-5f8e-4a18-9c22-000000003003"))
+(pin "4" (uuid "8b23d3f1-5f8e-4a18-9c22-000000003004"))
+(pin "5" (uuid "8b23d3f1-5f8e-4a18-9c22-000000003005"))
+(pin "6" (uuid "8b23d3f1-5f8e-4a18-9c22-000000003006"))
+(pin "7" (uuid "8b23d3f1-5f8e-4a18-9c22-000000003007"))
+(pin "8" (uuid "8b23d3f1-5f8e-4a18-9c22-000000003008"))
+(pin "9" (uuid "8b23d3f1-5f8e-4a18-9c22-000000003009"))
+(pin "10" (uuid "8b23d3f1-5f8e-4a18-9c22-000000003010"))
+(pin "11" (uuid "8b23d3f1-5f8e-4a18-9c22-000000003011"))
+(instances (project "karimono-9key-sensor-mux" (path "/8b23d3f1-5f8e-4a18-9c22-000000000101/8b23d3f1-5f8e-4a18-9c22-000000000102" (reference "J1") (unit 1)))))
+(global_label "+3V3" (shape input) (at 322.58 170.18 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000003012") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 327.66 170.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "GND" (shape input) (at 322.58 172.72 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000003013") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 327.66 172.72 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "MUX_S0" (shape input) (at 322.58 175.26 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000003014") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 327.66 175.26 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "MUX_S1" (shape input) (at 322.58 177.8 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000003015") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 327.66 177.8 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "MUX_S2" (shape input) (at 322.58 180.34 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000003016") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 327.66 180.34 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "MUX_S3" (shape input) (at 322.58 182.88 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000003017") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 327.66 182.88 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "MUX_EN" (shape input) (at 322.58 185.42 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000003018") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 327.66 185.42 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "SENSOR_PWR_EN" (shape input) (at 322.58 187.96 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000003019") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 327.66 187.96 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "ADC0_GPIO26" (shape input) (at 337.82 170.18 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000003020") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 342.90 170.18 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "ADC1_GPIO27" (shape input) (at 337.82 172.72 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000003021") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 342.90 172.72 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(global_label "ADC2_GPIO28" (shape input) (at 337.82 175.26 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000003022") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 342.90 175.26 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+(sheet_instances (path "/" (page "1")))
+)

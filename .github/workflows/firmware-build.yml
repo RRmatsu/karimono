@@ -36,8 +36,26 @@ jobs:
         run: python3 firmware/tests/test_mux_mapping.py
       - name: センサーネットリスト検証
         run: python3 hardware/tests/validate_sensor_netlist.py
+      - name: 9キー試作の割当・接続整合性検証
+        run: python3 hardware/tests/validate_6key_prototype.py
+      - name: 9キー試作の実寸配置検証
+        run: python3 hardware/tests/validate_9key_prototype_placement.py
+      - name: 9キー試作BOM検証
+        run: python3 hardware/tests/validate_9key_prototype_bom.py
+      - name: 9キー/47キー Hall電源予算検証
+        run: python3 hardware/tests/validate_9key_prototype_power_budget.py
+      - name: 9キー試作シンボル端子検証
+        run: python3 hardware/tests/validate_9key_prototype_symbol_pin_map.py
+      - name: 9キー試作フットプリント割当検証
+        run: python3 hardware/tests/validate_9key_footprint_assignments.py
+      - name: KiCadシンボルライブラリ検証
+        run: python3 hardware/tests/validate_9key_kicad_symbol_library.py
+      - name: 9キー統合KiCad回路図構造検証
+        run: python3 hardware/tests/validate_9key_kicad_schematic.py
       - name: BOMと接続表の部品番号検証
         run: python3 hardware/tests/validate_bom_connection_refs.py
+      - name: HallセンサーのTI注文型番検証
+        run: python3 hardware/tests/validate_sensor_part_numbers.py
       - name: キーマップ・配置整合性テスト
         run: python3 firmware/tests/test_keymap_layout.py
       - name: USB電源シーケンステスト
@@ -86,3 +104,25 @@ jobs:
           name: karimono-rp2040-firmware
           path: build/karimono_firmware.uf2
           if-no-files-found: error
+
+  kicad-validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: ソース取得
+        uses: actions/checkout@v4
+      - name: KiCad CLI導入
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y kicad
+      - name: 回路図のKiCad読込・ネットリスト出力
+        run: |
+          kicad-cli version
+          kicad-cli sch export netlist --format kicadxml -o /tmp/karimono-9key.net hardware/schematic/karimono-9key-sensor-mux.kicad_sch
+          test -s /tmp/karimono-9key.net
+          python3 hardware/tests/validate_9key_kicad_netlist.py /tmp/karimono-9key.net
+      - name: KiCad ERCレポート取得（初回確認）
+        run: |
+          kicad-cli sch erc --severity-all --output /tmp/karimono-9key-erc.rpt hardware/schematic/karimono-9key-sensor-mux.kicad_sch
+          cat /tmp/karimono-9key-erc.rpt
+          grep -Fq '** ERC messages: 0  Errors 0  Warnings 0' /tmp/karimono-9key-erc.rpt || { echo 'ERCにエラーまたは警告があるため失敗'; exit 1; }
