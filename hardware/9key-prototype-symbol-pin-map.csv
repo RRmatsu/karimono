@@ -36,3 +36,14 @@ Capacitor,汎用,未確定,1,端子1,電源ネット,値・パッケージ別途
 Capacitor,汎用,未確定,2,端子2,GND,値・パッケージ別途
 Resistor,汎用,未確定,1,端子1,+3V3,プルアップ側
 Resistor,汎用,未確定,2,端子2,MUX_EN,GPIO6側
+RP2040_Interface,RP2040_IO,外部基板インターフェース,1,+3V3,+3V3,外部RP2040基板から供給
+RP2040_Interface,RP2040_IO,外部基板インターフェース,2,GND,GND,外部RP2040基板のGND
+RP2040_Interface,RP2040_IO,外部基板インターフェース,3,GPIO2,MUX_S0,MUXアドレス
+RP2040_Interface,RP2040_IO,外部基板インターフェース,4,GPIO3,MUX_S1,MUXアドレス
+RP2040_Interface,RP2040_IO,外部基板インターフェース,5,GPIO4,MUX_S2,MUXアドレス
+RP2040_Interface,RP2040_IO,外部基板インターフェース,6,GPIO5,MUX_S3,MUXアドレス
+RP2040_Interface,RP2040_IO,外部基板インターフェース,7,GPIO6,MUX_EN,MUX有効制御
+RP2040_Interface,RP2040_IO,外部基板インターフェース,8,GPIO8,SENSOR_PWR_EN,センサー電源制御
+RP2040_Interface,RP2040_IO,外部基板インターフェース,9,ADC0,ADC0_GPIO26,RP2040 GPIO26
+RP2040_Interface,RP2040_IO,外部基板インターフェース,10,ADC1,ADC1_GPIO27,RP2040 GPIO27
+RP2040_Interface,RP2040_IO,外部基板インターフェース,11,ADC2,ADC2_GPIO28,RP2040 GPIO28
