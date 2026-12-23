@@ -19,6 +19,7 @@ required = {
     "C1-C9": ("9", "value_or_model", "100nF"),
     "C10-C12": ("3", "value_or_model", "100nF"),
     "C13": ("1", "value_or_model", "1uF"),
+    "C14": ("1", "value_or_model", "4.7uF"),
     "R1": ("1", "value_or_model", "10kΩ"),
 }
 for ref, (qty, field, expected_value) in required.items():
@@ -35,6 +36,8 @@ for i in range(10, 13):
     assert (f"C{i}", "2 ~", "GND", "POWER", "GND") in connections
 assert ("C13", "1 ~", "+3V3", "POWER", "+3V3") in connections
 assert ("C13", "2 ~", "GND", "POWER", "GND") in connections
+assert ("C14", "1 ~", "+3V3_SENSOR", "POWER", "+3V3_SENSOR") in connections
+assert ("C14", "2 ~", "GND", "POWER", "GND") in connections
 assert ("R1", "1 ~", "+3V3", "POWER", "+3V3") in connections
 assert ("R1", "2 ~", "MUX_EN", "RP2040", "GPIO6") in connections
 print("9-key prototype BOM validation: PASS")
