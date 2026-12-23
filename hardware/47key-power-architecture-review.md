@@ -146,6 +146,7 @@ TPS22918はセンサー側をUSB列挙完了後に投入する用途の候補。
 - TI TPS62162製品情報: https://www.ti.com/product/TPS62162
 - TI TPS6216xデータシート（Rev.E、効率曲線・熱特性）: https://www.ti.com/lit/ds/symlink/tps62162.pdf
 - TDK VLS3012CX-2R2M-1製品情報（旧候補の推奨代替品。互換性保証なし）: https://product.tdk.com/ja/search/inductor/inductor/smd/info?part_no=VLS3012CX-2R2M-1
+- TDK VLS3012CX-3R3M-1製品情報（3.3µH比較候補）: https://product.tdk.com/ja/search/inductor/inductor/smd/info?part_no=VLS3012CX-3R3M-1
 - TDK VLF3012ST-2R2M1R4製品情報（生産中止情報）: https://product.tdk.com/ja/search/inductor/inductor/smd/info?part_no=VLF3012ST-2R2M1R4
 - Raspberry Pi RP2040データシート（電源レール・電流測定例）: https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf
 - onsemi NCP1117データシート: https://www.onsemi.jp/download/data-sheet/pdf/ncp1117-d.pdf
