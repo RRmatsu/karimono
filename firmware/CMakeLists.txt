@@ -54,17 +54,17 @@ pico_add_extra_outputs(karimono_firmware)
 # リンカーの実行領域だけを縮小する。
 set(KARIMONO_FLASH_RESERVED_BYTES "2 * 4096")
 math(EXPR KARIMONO_APP_FLASH_SIZE_BYTES
-    "(\${PICO_FLASH_SIZE_BYTES}) - (\${KARIMONO_FLASH_RESERVED_BYTES})")
-set(PICO_FLASH_SIZE_BYTES_STRING "\${KARIMONO_APP_FLASH_SIZE_BYTES}")
-set(KARIMONO_FLASH_LINKER_DIR "\${CMAKE_CURRENT_BINARY_DIR}/karimono_flash_region")
-file(MAKE_DIRECTORY "\${KARIMONO_FLASH_LINKER_DIR}")
+    "(${PICO_FLASH_SIZE_BYTES}) - (${KARIMONO_FLASH_RESERVED_BYTES})")
+set(PICO_FLASH_SIZE_BYTES_STRING "${KARIMONO_APP_FLASH_SIZE_BYTES}")
+set(KARIMONO_FLASH_LINKER_DIR "${CMAKE_CURRENT_BINARY_DIR}/karimono_flash_region")
+file(MAKE_DIRECTORY "${KARIMONO_FLASH_LINKER_DIR}")
 configure_file(
-    "\${PICO_SDK_PATH}/src/rp2_common/pico_standard_link/pico_flash_region.template.ld"
-    "\${KARIMONO_FLASH_LINKER_DIR}/pico_flash_region.ld"
+    "${PICO_SDK_PATH}/src/rp2_common/pico_standard_link/pico_flash_region.template.ld"
+    "${KARIMONO_FLASH_LINKER_DIR}/pico_flash_region.ld"
     @ONLY
 )
 pico_add_linker_script_override_path(
     karimono_firmware
-    "\${KARIMONO_FLASH_LINKER_DIR}"
+    "${KARIMONO_FLASH_LINKER_DIR}"
     FILES pico_flash_region.ld
 )
