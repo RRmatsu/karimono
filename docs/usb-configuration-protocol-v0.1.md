@@ -68,6 +68,14 @@ GET_INFOのcapability flags（offset 8）はビットフラグとする。bit 0�
 - 0x06: BUSY
 - 0x07: SENSOR_NOT_READY
 
+## キーマップ設定
+
+- `usage`は0（未割当）またはHID Keyboard/Keypad Usage 0x04〜0x73。
+- `modifier`は8ビットのビットマスク。bit 0=左Ctrl、bit 1=左Shift、bit 2=左Alt、bit 3=左GUI、bit 4=右Ctrl、bit 5=右Shift、bit 6=右Alt、bit 7=右GUI。
+- SET_KEYMAPはusageとmodifierをRAM上へ反映する。永続化はSAVE_SETTINGSで明示的に行う。
+- 起動時は標準US配列を初期化した後、Flashに有効なschema v3設定があればキーマップを復元する。
+- schema v2の保存データは校正値・Rapid Trigger設定を維持し、キーマップのみ標準US配列としてschema v3へ移行する。
+
 ## 校正フロー
 
 1. PCがGET_INFOとGET_STATUSを実行する。
