@@ -9,10 +9,10 @@ J1,USB-C receptacle,USB2.0 USB-C 16-pin or 24-pin,1,selection pending,top edge n
 U53,3.3V降圧レギュレータ,TPS62162DSGR,1,provisional candidate,TI 3.3V固定1A Buck候補。USB 5Vから+3V3_MAINを生成。電流・効率・熱・USB入力予算・ADCノイズの検証前につき採用未承認。従来NCP1117ST33T3GのLDO案は不採用方向
 L53,Buck converter inductor,Coilcraft XFL3012-332MEC,1,provisional candidate - electrical and footprint validation required,3.3uH ±20%。TI TPS6216xデータシートの推奨インダクタ一覧に掲載され、低入力電圧で最大出力電流を確保するための3.3uH推奨にも合致する候補。Coilcraft公称値はIsat 1.4A（30%低下）、Irms 1.6A（40°C上昇）、DCR最大0.13Ω、外形3.0×3.0×1.2mm。TIの電流リップル式で5V→3.3V・最小L・実際のスイッチング周波数・最大負荷を評価し、20%の飽和電流余裕と温度条件を確認して確定する。旧TI例のTDK VLF3012ST-2R2M1R4は生産中止。TDK推奨代替VLS3012CX-2R2M-1は互換性保証なし。2.2uHの代替品は比較用として別途評価し、旧フットプリントを流用しない
 C58,Buck input capacitor,TDK C3225X7R1E106K250AC 10uF 25V X7R ±10% 1210,1,provisional candidate,TDK公式製品情報は量産。公式DCバイアス曲線あり。5V印加時の実効容量を正確に読み取り納入仕様書で確認するまで未確定
-C59,Buck output capacitor,Murata GRM32ER71C226KEA8L 22uF 16V X7R ±10% 1210,1,provisional candidate - DC-bias verification pending,Murata公式部品一覧で汎用（General Purpose）22uF/16V/X7R/±10%/1210を確認。TDK C3225X7R1C226K250ACも±10%だがNRNDのため新規設計候補から除外。Mouser掲載に2025-09-12付の製品廃止通知（EOL）あり。一方Murata SimSurfing一覧はIn Production表示で情報が不一致。供給継続・後継品をMurataへ確認するまで新規設計採用不可。3.3V実効容量・正式承認仕様書・TI LC安定性照合・実機検証も未完了
+C59,Buck output capacitor,TDK C3225X7R1E226M250AB 22uF 25V X7R ±20% 1210,1,provisional candidate - DC-bias verification pending,TDK公式特性資料にDCバイアス曲線がある量産候補。3.3V時の正確な実効容量・温度/公差を含む下限は未確定。TI TPS62162の3.3uH/22uF安定性条件との適合を保証しない。納入仕様書と曲線を確認し、起動・負荷過渡・リップル実測後に採否決定
 U54,Hall sensor power load switch,TPS22918DBVR,1,provisional candidate,47キー版のセンサー電源スイッチ候補。9キー試作のTPS22919DCKRとは別部品。GPIO8で制御しVINを+3V3_MAIN、VOUTを+3V3_SENSORへ接続。USB列挙前はOFF。突入電流と電圧降下を実測して確定
 R54,Sensor power enable pulldown,100k 1%,1,prototype candidate,GPIO8 to GND; ensures sensor rail remains off during USB enumeration
-C54/C57,Load switch input capacitor,47uF X7R 10V,2,prototype candidate,place near TPS22918 VIN; verify effective capacitance under 3.3V bias
+C54/C57,Load switch input capacitor,未確定（現行47uF×2案は保留）,2,redesign required,47uF×2をTPS22918 VINへ置く現行案は採用しない。TI資料では通常1uF CINで十分とされ、CIN/CL比と電源断時の逆流・VIN droopを再設計する。容量値は突入/過渡測定後に決定
 C55,Sensor rail bulk capacitor,1uF X7R,1,prototype candidate,near TPS22918 VOUT; sensor local decouplers add 4.7uF nominal
 C56,Load switch rise-time capacitor,470pF C0G 25V,1,TI datasheet based candidate,CT pin to GND; nominal rise time about 0.85ms at 3.3V
 D1,USB ESD protector,low-capacitance USB2.0 protector,1,selection pending,place adjacent to connector
@@ -23,12 +23,12 @@ R55,MUX enable pull-up,10k,1,defined,keeps muxes disabled during reset
 Rs0-Rs3,MUX address pull-down,10k,4,defined,stable address during reset
 Radc1-Radc3,ADC series resistor,100R,3,prototype candidate,with 1nF shunt capacitor footprint
 Cadc1-Cadc3,ADC filter capacitor,1nF,3,prototype candidate,adjust after scan settling/noise measurement
-Csensor,Hall sensor decoupling,100nF X7R,47,prototype candidate,one near each sensor
-Cmux,MUX decoupling,100nF X7R,3,prototype candidate,one near each CD74HC4067
-Crp2040,RP2040 supply decoupling,100nF X7R,10,defined by RP2040 reference design,IOVDD x6 plus DVDD x2 plus USB_VDD plus ADC_AVDD
-Cvreg,RP2040 regulator decoupling,1uF X7R,2,defined by RP2040 datasheet,one each at VREG_VIN and VREG_VOUT
-Cbulk,3.3V rail bulk capacitor,10uF X5R,1,prototype candidate,near 3.3V regulator output; confirm regulator stability requirements
-Cusb_in,USB VBUS input capacitor,10uF X5R,1,reference design candidate,confirm regulator input requirements
+Csensor,Hall sensor decoupling,Murata GRM188R72A104KA35D 100nF 100V X7R ±10% 0603,47,provisional candidate,各HallセンサーのVCC-GND直近に1個。TI DRV5055-Q1の推奨最小0.01uFを上回る。正式承認仕様・実装後ノイズ確認は未完了
+Cmux,MUX decoupling,Murata GRM188R72A104KA35D 100nF 100V X7R ±10% 0603,3,provisional candidate,各CD74HC4067のVCC-GND直近に1個。電源入口のバルク容量とは別配置
+Crp2040,RP2040 supply decoupling,Murata GRM188R72A104KA35D 100nF 100V X7R ±10% 0603,10,provisional candidate,IOVDD×6/DVDD×2/USB_VDD/ADC_AVDD各ピン近傍。RP2040公式資料の配置条件に従う
+Cvreg,RP2040 regulator decoupling,TDK C1608X7R1C105K080AC 1uF 16V X7R ±10% 0603,2,provisional candidate,VREG_VINとVREG_VOUT各1個。正式仕様・配置・電源波形を確認
+Cbulk,3.3V rail bulk capacitor,TDK C3225X7R1E106K250AC 10uF 25V X7R ±10% 1210,1,provisional candidate,3.3V出力バルク候補。5V時のDCバイアス曲線を参照した型番だが3.3V時の保証実効容量は未確認。TPS62162のCOUTとは別ネット/位置の要否を回路図で確認
+Cusb_in,USB VBUS input capacitor,TDK C3225X7R1E106K250AC 10uF 25V X7R ±10% 1210,1,provisional candidate,TPS62162 VIN直近の入力容量候補。5V時の代表DCバイアス変化は約-3%だが保証値ではない。保守スクリーニングでは約7.42uF相当となるため単独でTI推奨10uFを満たすと断定しない。並列/大容量化を評価
 Cxtal1/2,crystal load capacitor,15pF C0G,2,reference design candidate,with ABM8-272-T3; verify PCB parasitics and oscillator startup
 Rxtal,crystal series damping resistor,1k 1%,1,reference design candidate,RP2040 hardware guide reference circuit; verify startup and drive level
 SW2,Reset switch,momentary tactile switch NO 3x6mm,1,prototype candidate,RESET_N to GND; verify footprint before layout

@@ -1,0 +1,41 @@
+pico_physical_pin,pico_signal,karimono_net,status,notes
+1,GP0,未使用,予約
+2,GP1,未使用,予約
+3,GND,GND,GND
+4,GP2,MUX_S0,使用
+5,GP3,MUX_S1,使用
+6,GP4,MUX_S2,使用
+7,GP5,MUX_S3,使用
+8,GND,GND,GND
+9,GP6,MUX_EN,使用
+10,GP7,未使用,予約
+11,GP8,SENSOR_PWR_EN,使用
+12,GP9,未使用,予約
+13,GND,GND,GND
+14,GP10,未使用,予約
+15,GP11,未使用,予約
+16,GP12,未使用,予約
+17,GP13,未使用,予約
+18,GND,GND,GND
+19,GP14,未使用,予約
+20,GP15,未使用,予約
+21,GP16,未使用,予約
+22,GP17,未使用,予約
+23,GND,GND,GND
+24,GP18,未使用,予約
+25,GP19,未使用,予約
+26,GP20,未使用,予約
+27,GP21,未使用,予約
+28,GND,GND,GND
+29,GP22,未使用,予約
+30,RUN,未使用,予約
+31,GP26 / ADC0,ADC0_GPIO26,使用
+32,GP27 / ADC1,ADC1_GPIO27,使用
+33,GND,GND,GND
+34,GP28 / ADC2,ADC2_GPIO28,使用
+35,ADC_VREF,未使用,予約
+36,3V3(OUT),3V3,使用
+37,3V3_EN,未使用,予約・Pico既定回路を維持
+38,GND,GND,GND
+39,VSYS,未使用,予約・Picoへの電源入力用途と混同しない
+40,VBUS,未接続,外部NC,"Pico内蔵Micro-USBのVBUS。キャリア側では接続しない"

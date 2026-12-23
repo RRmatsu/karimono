@@ -30,15 +30,22 @@ key_map = {
 for key, (sensor, mux, mux_pin) in key_map.items():
     require(f"KEY{key}_SENSE", (sensor, "2"), (mux, mux_pin))
 
-for mux, adc in (("U10", "ADC0_GPIO26"), ("U11", "ADC1_GPIO27"), ("U12", "ADC2_GPIO28")):
-    require(adc, (mux, "1"), ("J1", str({"ADC0_GPIO26":9,"ADC1_GPIO27":10,"ADC2_GPIO28":11}[adc])))
-for pin, net in (("10", "MUX_S0"), ("11", "MUX_S1"), ("14", "MUX_S2"), ("13", "MUX_S3"), ("15", "MUX_EN")):
-    require(net, ("U10", pin), ("U11", pin), ("U12", pin), ("J1", str({"10":"3","11":"4","14":"5","13":"6","15":"7"}[pin])))
-require("MUX_EN", ("R1", "2"), ("J1", "7"))
-require("SENSOR_PWR_EN", ("U13", "3"), ("J1", "8"))
+for mux, adc, pico_pin in (("U10", "ADC0_GPIO26", "31"), ("U11", "ADC1_GPIO27", "32"), ("U12", "ADC2_GPIO28", "34")):
+    require(adc, ("MOD1", pico_pin))
+    
+    require(adc, (mux, "1"))
+for pin, net, pico_pin in (("10", "MUX_S0", "4"), ("11", "MUX_S1", "5"), ("14", "MUX_S2", "6"), ("13", "MUX_S3", "7"), ("15", "MUX_EN", "9")):
+    require(net, ("MOD1", pico_pin))
+    
+    require(net, ("U10", pin), ("U11", pin), ("U12", pin))
+require("MUX_EN", ("R1", "2"))
+require("SENSOR_PWR_EN", ("U13", "3"), ("MOD1", "11"))
+require("+3V3", ("MOD1", "36"))
+for pin in ("3", "8", "13", "18", "23", "28", "33", "38"):
+    require("GND", ("MOD1", pin))
 require("+3V3_SENSOR", ("U13", "5"), ("U13", "6"), ("C14", "1"))
-require("+3V3", ("U13", "1"), ("U10", "24"), ("U11", "24"), ("U12", "24"), ("R1", "1"), ("J1", "1"))
-require("GND", ("U13", "2"), ("U10", "12"), ("U11", "12"), ("U12", "12"), ("J1", "2"))
+require("+3V3", ("U13", "1"), ("U10", "24"), ("U11", "24"), ("U12", "24"), ("R1", "1"), ("MOD1", "36"))
+require("GND", ("U13", "2"), ("U10", "12"), ("U11", "12"), ("U12", "12"))
 
 for i in range(1, 10):
     require("+3V3_SENSOR", (f"U{i}", "1"), (f"C{i}", "1"))

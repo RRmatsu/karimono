@@ -83,3 +83,31 @@ BOM: [9キー試作 暫定部品表](../9key-prototype-bom.csv)
 6. 試作基板で磁気干渉・電源・MUX整定時間・ADC取得条件を測定する。
 
 参考回路をそのままkarimonoの製造用回路図として使用しないこと。
+
+
+### Picoモジュールとの物理接続（2026-12-23追記）
+
+既存の `karimono-9key-sensor-mux.kicad_sch` のJ1は、Pico実物の40ピンコネクタではなく、11信号の論理インターフェースです。Picoへ実装する場合の物理ピン対応表を [9key-pico-physical-pin-map.csv](./9key-pico-physical-pin-map.csv) に追加しました。接続レビューは [9key-pico-integration-review.md](./9key-pico-integration-review.md) を参照してください。
+
+- GP2/3/4/5 = Pico物理4/5/6/7
+- GP6 = Pico物理9（MUX_EN）
+- GP8 = Pico物理11（SENSOR_PWR_EN）
+- GP26/27/28 = Pico物理31/32/34（ADC0/1/2）
+- 3V3(OUT) = Pico物理36
+- USBデータ接続はPico基板上のMicro-USBコネクタを使用する。キャリア基板にUSB-Cを追加する設計ではありません。
+
+Pico物理ピン表はCIで自動検証します。ただし、今回のピン対応表追加は既存KiCad回路図のJ1を物理40ピンコネクタに置換したことを意味しません。KiCad上の実コネクタ置換、回路図ネット接続、ERC再実行、PCB配置・配線・DRCは未完了です。
+
+
+### Picoモジュール実装（2026-12-23更新）
+
+- `MOD1` にPicoの物理40ピンを持つ専用シンボルを追加し、9キー回路と同一シートで接続した。
+- J1の抽象RP2040_IO境界シンボルは削除し、Picoの実ピンをネットリスト検証対象にした。
+- Pico 3V3(OUT) pin36から3V3、GND各ピンとAGND pin33をGNDへ接続。
+- GP2/3/4/5、GP6、GP8、GP26/27/28を実ピン番号で接続。
+- Picoの3V3_EN pin37は基板上でVSYSへ100kΩプルアップされるため、通常動作時は外部接続しない。ADC_VREF pin35もPico上でフィルタされた基準電源のため外部駆動しない。
+- PicoのUSB Micro-USBコネクタを使用する。VBUS pin40とVSYS pin39はキャリア側では接続しない。
+- Picoの機械フットプリントはKiCad標準の `Module:RaspberryPi_Pico_Common_THT` を割当。基板実装方式（Pico H/ヘッダー・ソケット構成）と実物の寸法照合はPCB作成前に確認する。
+- CIでKiCad CLIによる回路図読み込み、ネットリスト接続検証、ERCを実行する。
+
+Picoの電源ピン仕様は公式データシートを参照： https://pip-assets.raspberrypi.com/categories/610-raspberry-pi-pico/documents/RP-008307-DS-2-pico-datasheet.pdf

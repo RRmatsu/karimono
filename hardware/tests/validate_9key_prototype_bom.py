@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""9キー試作BOMと接続表の主要部品・受動部品数を検証する。"""
+"""9キー試作BOMと接続表の主要部品・受動部品数・正式注文型番を検証する。"""
 import csv
 from pathlib import Path
 
@@ -43,5 +43,5 @@ assert ("R1", "2 ~", "MUX_EN", "RP2040", "GPIO6") in connections
 assert parts["C1-C9"]["manufacturer_part_number"] == "GRM188R72A104KA35D"
 assert parts["C10-C12"]["manufacturer_part_number"] == "GRM188R72A104KA35D"
 assert parts["C13"]["manufacturer_part_number"] == "C1608X7R1C105K080AC"
-assert parts["C14"]["manufacturer_part_number"] == "GRM21BR71A475KE51"
+assert parts["C14"]["manufacturer_part_number"] == "GRM21BR71A475KE51L"
 print("9-key prototype BOM validation: PASS")
