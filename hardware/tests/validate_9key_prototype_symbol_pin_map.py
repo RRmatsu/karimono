@@ -27,5 +27,7 @@ assert mux == expected_mux, mux
 
 load = pins("LoadSwitch", "TPS22919DCKR")
 assert load == {"1": "IN", "2": "GND", "3": "ON", "4": "NC", "5": "QOD", "6": "OUT"}, load
+rp2040 = pins("RP2040_Interface", "RP2040_IO")
+assert rp2040 == {"1": "+3V3", "2": "GND", "3": "GPIO2", "4": "GPIO3", "5": "GPIO4", "6": "GPIO5", "7": "GPIO6", "8": "GPIO8", "9": "ADC0", "10": "ADC1", "11": "ADC2"}, rp2040
 assert len([r for r in rows if r["部品種別"] == "MUX"]) == 24
 print("9キー試作シンボル端子対応検証: PASS")
