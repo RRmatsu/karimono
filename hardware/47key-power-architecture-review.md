@@ -50,7 +50,9 @@ TIデータシートの推奨・検証済み組合せを初期値とする。実
 
 USB 2.0 bus-powered機器は構成前100mA以内、構成後も申告・許可された電流上限を超えないこと。47キー版では構成完了後にセンサー電源を有効化するシーケンスを維持する。
 
-USB 5V・500mAを最大入力枠としたとき、変換効率を仮に90%と置くと、3.3V側に使える電力は2.25W、電流は約682mA。Hallセンサー最大470mAを差し引くと、MCU・Flash・MUX・その他に残るのは約212mA。
+TI TPS6216xデータシートRev.EのFigure 12（VOUT=3.3V、VIN=5V）では、出力電流100～300mA付近で効率は概ね92～93%に達し、より大きい負荷では低下する曲線が示されている。今回の47キー負荷点における正確な効率はグラフから断定せず、初期電力予算では90%を保守的な仮定として使用する。実装部品・温度・入力電圧・負荷過渡を含む実測で置き換える。
+
+USB 5V・500mAを最大入力枠としたとき、変換効率90%の仮定では3.3V側に使える電力は2.25W、電流は約682mA。Hallセンサー最大470mAを差し引くと、MCU・Flash・MUX・その他に残るのは約212mA。
 
 設計目標としてUSB入力電流450mA以下を仮置きし、変換効率90%なら3.3V側の総電流は約614mA、Hallセンサー分を差し引いた残りは約144mAとなる。これは効率を仮定した机上値であり、合格判定には使わない。実際の効率・MCU負荷・起動時ピークを測定する。
 
@@ -134,7 +136,8 @@ TPS22918はセンサー側をUSB列挙完了後に投入する用途の候補。
 ## 8. 参照資料
 
 - TI TPS62162製品情報: https://www.ti.com/product/TPS62162
-- TI TPS6216xデータシート: https://www.ti.com/lit/ds/symlink/tps62162.pdf
+- TI TPS6216xデータシート（Rev.E、Figure 12/13の3.3V出力効率曲線）: https://www.ti.com/lit/ds/symlink/tps62162.pdf
+- Raspberry Pi RP2040データシート（電源レール・電流測定例）: https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf
 - onsemi NCP1117データシート: https://www.onsemi.jp/download/data-sheet/pdf/ncp1117-d.pdf
 - TI DRV5055-Q1データシート: https://www.ti.com/lit/ds/symlink/drv5055-q1.pdf
 
