@@ -106,7 +106,7 @@ jobs:
               "release_notes": [],
               "update_notes": [
                   "基板リビジョンと実機適合性を確認してから書き込んでください。",
-                  "初期版ではBOOTSELモードへの手動移行が必要です。"
+                  "BOOTSEL移行コマンド対応ファームウェアではPCツールから自動移行できます。旧版ではBOOTSELボタンを手動操作してください。"
               ]
           }
           Path("manifest.json").write_text(
