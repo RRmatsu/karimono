@@ -37,9 +37,17 @@ jobs:
       - name: Windows実行ファイル作成
         run: python -m PyInstaller --noconfirm --clean --onefile --windowed --name karimono --paths tools --collect-all hid tools/karimono_pc.py
 
-      - name: 実行ファイルを成果物として保存
+      - name: EXEのSHA-256を作成
+        shell: pwsh
+        run: |
+          $hash = (Get-FileHash dist/karimono.exe -Algorithm SHA256).Hash.ToLower()
+          "$hash  karimono.exe" | Out-File -Encoding ascii dist/karimono.exe.sha256
+
+      - name: 実行ファイルとチェックサムを成果物として保存
         uses: actions/upload-artifact@v4
         with:
           name: karimono-windows-pc-tool
-          path: dist/karimono.exe
+          path: |
+            dist/karimono.exe
+            dist/karimono.exe.sha256
           if-no-files-found: error
