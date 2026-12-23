@@ -9,7 +9,7 @@ GitHub Actionsの「Windows版PCツール作成」ワークフローで、Window
 - PyInstaller（単一EXE化）
 - Tkinter（GUI）
 
-ワークフローが成功したら、Actions実行ページのArtifactsから `karimono-windows-pc-tool` を取得する。
+ワークフローが成功したら、Actions実行ページのArtifactsから `karimono-windows-pc-tool` を取得する。EXEと同じ成果物に `karimono.exe.sha256` を含め、取得後にSHA-256を照合する。
 
 ## 起動
 
