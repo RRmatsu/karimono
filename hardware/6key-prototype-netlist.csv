@@ -84,3 +84,5 @@ C13,1 ~,+3V3,POWER,+3V3,1uF TPS22919 input capacitor near pin1
 C13,2 ~,GND,POWER,GND,1uF TPS22919 input capacitor near pin1
 R1,1 ~,+3V3,POWER,+3V3,10k MUX_EN default pull-up
 R1,2 ~,MUX_EN,RP2040,GPIO6,10k MUX_EN default pull-up
+C14,1 ~,+3V3_SENSOR,POWER,+3V3_SENSOR,4.7uF output bulk capacitor near TPS22919 OUT
+C14,2 ~,GND,POWER,GND,4.7uF output bulk capacitor near TPS22919 OUT
