@@ -44,7 +44,7 @@ TIデータシートの推奨・検証済み組合せを初期値とする。実
 | PG | オープンドレイン | 必要に応じてRP2040へ電源安定通知 |
 | EN | 起動制御 | USB VBUSからの初期起動・低電圧時の挙動を設計する |
 
-インダクタは飽和電流に約20%の余裕を設ける。TIの部品例は2.2µH・1.4A以上の電流定格を持つ。コンデンサはDCバイアス後の実効容量で選定する。レイアウトはTIの推奨に従い、入力コンデンサ・IC・インダクタの高di/dtループを最小化する。
+インダクタは飽和電流に約20%の余裕を設ける。旧BOM候補のTDK VLF3012ST-2R2M1R4は生産中止で、最終出荷は2019年9月30日。TDKの推奨代替候補はVLS3012CX-2R2M-1だが、TDKは互換性を保証していない。代替候補は2.2µH ±20%、L変化による定格電流最大1.7A（30%低下）、温度上昇による定格電流最大2.55A（40°C上昇）、直流抵抗最大74mΩ。旧品と外形幅・推奨ランドパターンが異なるため、旧フットプリントをそのまま流用しない。TPS62162の5V→3.3V、最大負荷、インダクタ電流リップル、ピーク電流を計算し、実装温度を確認してから確定する。コンデンサはDCバイアス後の実効容量で選定する。レイアウトはTIの推奨に従い、入力コンデンサ・IC・インダクタの高di/dtループを最小化する。
 
 ## 4. USB入力電流の概算枠
 
@@ -136,7 +136,9 @@ TPS22918はセンサー側をUSB列挙完了後に投入する用途の候補。
 ## 8. 参照資料
 
 - TI TPS62162製品情報: https://www.ti.com/product/TPS62162
-- TI TPS6216xデータシート（Rev.E、Figure 12/13の3.3V出力効率曲線）: https://www.ti.com/lit/ds/symlink/tps62162.pdf
+- TI TPS6216xデータシート（Rev.E、効率曲線・熱特性）: https://www.ti.com/lit/ds/symlink/tps62162.pdf
+- TDK VLS3012CX-2R2M-1製品情報（旧候補の推奨代替品。互換性保証なし）: https://product.tdk.com/ja/search/inductor/inductor/smd/info?part_no=VLS3012CX-2R2M-1
+- TDK VLF3012ST-2R2M1R4製品情報（生産中止情報）: https://product.tdk.com/ja/search/inductor/inductor/smd/info?part_no=VLF3012ST-2R2M1R4
 - Raspberry Pi RP2040データシート（電源レール・電流測定例）: https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf
 - onsemi NCP1117データシート: https://www.onsemi.jp/download/data-sheet/pdf/ncp1117-d.pdf
 - TI DRV5055-Q1データシート: https://www.ti.com/lit/ds/symlink/drv5055-q1.pdf
