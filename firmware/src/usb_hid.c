@@ -2,6 +2,7 @@
 
 #include <string.h>
 #include "sensor_calibration.h"
+#include "sensor_settings.h"
 #include "tusb.h"
 
 #define KARIMONO_FEATURE_REPORT_ID 2u
@@ -64,7 +65,7 @@ static void process_feature_request(const uint8_t *request, uint8_t *response) {
         response[1] = STATUS_OK;
         write_u16(&response[4], 0x0001); /* protocol 0.1 */
         write_u16(&response[6], KARIMONO_KEY_COUNT);
-        write_u16(&response[8], 0x0001); /* raw + calibration supported */
+        write_u16(&response[8], 0x0003); /* raw + calibration + Flash persistence */
         write_u16(&response[10], KARIMONO_FW_VERSION_MAJOR);
         write_u16(&response[12], KARIMONO_FW_VERSION_MINOR);
         write_u16(&response[14], KARIMONO_FW_VERSION_PATCH);
@@ -109,9 +110,10 @@ static void process_feature_request(const uint8_t *request, uint8_t *response) {
         break;
     }
     case CMD_SAVE_SETTINGS:
+        response[1] = sensor_settings_save() ? STATUS_OK : STATUS_FLASH_ERROR;
+        break;
     case CMD_LOAD_SETTINGS:
-        /* Flash領域予約・CRC付き保存は未実装。成功扱いにはしない。 */
-        response[1] = STATUS_FLASH_ERROR;
+        response[1] = sensor_settings_load() ? STATUS_OK : STATUS_FLASH_ERROR;
         break;
     case CMD_GET_STATUS: {
         uint16_t calibrated = 0;
