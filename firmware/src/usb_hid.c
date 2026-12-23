@@ -70,7 +70,7 @@ static void process_feature_request(const uint8_t *request, uint8_t *response) {
         response[1] = STATUS_OK;
         write_u16(&response[4], 0x0001); /* protocol 0.1 */
         write_u16(&response[6], KARIMONO_KEY_COUNT);
-        write_u16(&response[8], 0x0007); /* raw + calibration + Flash + RT settings */
+        write_u16(&response[8], 0x000F); /* raw + calibration + Flash + RT settings + BOOTSEL */
         write_u16(&response[10], KARIMONO_FW_VERSION_MAJOR);
         write_u16(&response[12], KARIMONO_FW_VERSION_MINOR);
         write_u16(&response[14], KARIMONO_FW_VERSION_PATCH);
