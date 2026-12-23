@@ -9,7 +9,7 @@ KS-20U候補スイッチ1個とTI DRV5055A3を使い、磁気センサー単体�
 
 ## 2. センサーと端子
 
-第一評価候補はTI DRV5055A3DBZR（SOT-23、DBZ。BOM候補と同一型番）。発注前にTIの最新注文情報とデータシートを照合する。
+第一評価候補はTI DRV5055A3QDBZR（SOT-23、DBZ。BOM候補と同一型番）。発注前にTIの最新注文情報とデータシートを照合する。
 
 | ピン | 信号 | 接続 |
 |---:|---|---|
@@ -38,7 +38,7 @@ TIはVCC-GND間に少なくとも0.01µFのセラミックコンデンサを推�
 
 | Ref | 品名 | 型番/仕様 | 数量 | 状態 |
 |---|---|---|---:|---|
-| U1 | リニアHallセンサー | TI DRV5055A3DBZR | 1 | 第一評価候補 |
+| U1 | リニアHallセンサー | TI DRV5055A3QDBZR | 1 | 第一評価候補 |
 | C1 | 積層セラミックコンデンサ | 100nF、X7R、定格6.3V以上 | 1 | 評価用選定 |
 | TP1-TP3 | テストポイント | 基板パッドまたはピン | 3 | 評価用 |
 | J1 | 電源入力 | 3.3V/GND 2端子 | 1 | 評価用 |
@@ -88,5 +88,5 @@ A4は同じ回路のU1だけをDRV5055A4の正確な注文型番へ置き換え�
 ## 8. 参照
 
 - TI DRV5055最新データシート：https://www.ti.com/lit/ds/symlink/drv5055.pdf
-- TI DRV5055A3DBZR：https://www.ti.com/product/DRV5055/part-details/DRV5055A3DBZR
+- TI DRV5055A3QDBZR：https://www.ti.com/product/DRV5055/part-details/DRV5055A3QDBZR
 - Gateron KS-20製品ページ：https://www.gateron.com/products/gateron-ks-20-dual-rail-magnetic-orange-switch-sat
