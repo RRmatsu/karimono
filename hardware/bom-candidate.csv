@@ -7,7 +7,7 @@ U3-U5,16:1 analog mux,CD74HC4067M96,3,candidate,3.3V operation
 U6-U52,linear Hall sensor,DRV5055A3QDBZR,47,prototype candidate,KS-20U010B045NW-X14のセンサー開口直下に配置する案。高さ・XY位置・検出軸・磁束実測が終わるまで確定しない。DRV5055-Q1 Rev.E基準で47個合計282mA typ/470mA max
 J1,USB-C receptacle,USB2.0 USB-C 16-pin or 24-pin,1,selection pending,top edge near ESC/numeric row
 U53,3.3V降圧レギュレータ,TPS62162DSGR,1,provisional candidate,TI 3.3V固定1A Buck候補。USB 5Vから+3V3_MAINを生成。電流・効率・熱・USB入力予算・ADCノイズの検証前につき採用未承認。従来NCP1117ST33T3GのLDO案は不採用方向
-L53,Buck converter inductor,TDK VLF3012ST-2R2M1R4,1,provisional candidate,2.2uH 1.9A。TPS62162のTI推奨例。USB入力条件と電流リップルを再計算して確定する
+L53,Buck converter inductor,TDK VLS3012CX-2R2M-1,1,provisional candidate - footprint and electrical validation required,2.2uH ±20%。旧候補VLF3012ST-2R2M1R4は生産中止（最終出荷2019-09-30）。TDK推奨代替候補だが互換性保証なし。VLS品は3.0×3.0mmで旧VLF品の3.0×2.8mmと異なるためフットプリントを流用しない。L変化最大定格1.7A（30%低下）、温度上昇最大定格2.55A（40°C上昇）、DCR最大74mΩ。TPS62162のリップル電流・ピーク電流・温度条件で再計算して確定する
 C58,Buck input capacitor,10uF 25V X7R,1,provisional candidate,TPS62162 VIN-PGND直近。DCバイアス後の実効容量を確認
 C59,Buck output capacitor,22uF 6.3V X7R,1,provisional candidate,TPS62162推奨LC組合せ。DCバイアス後の実効容量を確認
 U54,Hall sensor power load switch,TPS22918DBVR,1,provisional candidate,47キー版のセンサー電源スイッチ候補。9キー試作のTPS22919DCKRとは別部品。GPIO8で制御しVINを+3V3_MAIN、VOUTを+3V3_SENSORへ接続。USB列挙前はOFF。突入電流と電圧降下を実測して確定
