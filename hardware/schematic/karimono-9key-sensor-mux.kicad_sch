@@ -2819,6 +2819,6 @@
 (no_connect (at 197.3 190.24) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000555"))
 (no_connect (at 197.3 192.78) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000556"))
 (no_connect (at 197.3 195.32) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000557"))
-(no_connect (at 337.62 80.08) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000568"))
+(no_connect (at 337.62 69.92) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000568"))
 (sheet_instances (path "/" (page "1")))
 )
