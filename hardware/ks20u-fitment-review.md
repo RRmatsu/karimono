@@ -48,7 +48,8 @@ TI DRV5055A3の3.3V時代表感度は15mV/mT、線形磁界範囲は±88mT。A4�
 78mTがセンサー位置でそのまま得られるという仮定ではA3の±88mT内だが、上限余裕は10mT。磁束測定位置・距離・方向が同じとは限らず、飽和しない保証はない。A3を高感度側の第一試作候補、A4をレンジ余裕側の比較候補とし、実測で決める。
 
 - TI公式データシート：https://www.ti.com/lit/ds/symlink/drv5055.pdf
-- TI DRV5055A3QDBZR：https://www.ti.com/product/DRV5055/part-details/DRV5055A3QDBZR
+- TI DRV5055A3QDBZR（Active、SOT-23/DBZ）：https://www.ti.com/product/DRV5055/part-details/DRV5055A3QDBZR
+- A4比較候補 DRV5055A4QDBZR（Active、SOT-23/DBZ）：https://www.ti.com/product/DRV5055/part-details/DRV5055A4QDBZR
 
 ## 6. ホットスワップの現時点の結論
 
