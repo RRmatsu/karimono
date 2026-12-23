@@ -92,8 +92,8 @@ GET_INFOのcapability flags（offset 8）はビットフラグとする。bit 0�
 - CRCまたはスキーマが不正なスロットは無効として扱い、連番が新しい有効スロットを読み込む。
 - 47キー分のrest raw、bottom raw、校正フラグを保存する。
 - 書込み前にRAM上で全データを検証し、Flash消去・書込みはUSB処理の安全なタイミングで実行する。
-- CMakeでFlash末尾8KiBをアプリケーションのリンカー領域から除外する。PICO_FLASH_SIZE_BYTESは物理容量の値を維持し、Flash APIの範囲検査と合わせる。
-- 現在のCIはPicoボード定義のFlash容量でビルドする。量産基板のQSPI NOR容量・ボード定義・UF2配置が一致することは別途確認する。
+- `firmware/boards/karimono.h` で候補QSPI NORを16MiBとして定義し、CMakeでリンカーのアプリ領域を16MiB-8KiBに制限する。Flash API側の `PICO_FLASH_SIZE_BYTES` は16MiBのまま維持する。
+- CIはkarimono専用ボード定義でビルドする。BOMのW25Q128JVSIQは候補部品のため、採用型番が変わる場合はボード定義・リンカー容量・UF2配置を同時に更新する。
 - 将来の設定項目追加に備えてschema versionを持たせる。
 
 ## 実装上の注意
