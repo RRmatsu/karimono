@@ -121,3 +121,5 @@ jobs:
         run: |
           kicad-cli sch erc --severity-all --output /tmp/karimono-9key-erc.rpt hardware/schematic/karimono-9key-sensor-mux.kicad_sch
           cat /tmp/karimono-9key-erc.rpt
+          grep -Eq '^\\*\\* ERC messages: 0 +Errors 0 +Warnings 0
+ /tmp/karimono-9key-erc.rpt || { echo 'ERCにエラーまたは警告があるため失敗'; exit 1; }
