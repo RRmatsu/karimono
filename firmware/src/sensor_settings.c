@@ -9,13 +9,14 @@
 #include "pico/platform.h"
 #include "sensor_calibration.h"
 #include "rt_engine.h"
+#include "keymap.h"
 
 #ifndef PICO_FLASH_SIZE_BYTES
 #error "PICO_FLASH_SIZE_BYTES must be defined by the selected board"
 #endif
 
 #define SETTINGS_MAGIC 0x4B41524Du
-#define SETTINGS_SCHEMA_VERSION 2u
+#define SETTINGS_SCHEMA_VERSION 3u
 #define SETTINGS_RECORD_SIZE 768u
 #define SETTINGS_SLOT_COUNT 2u
 #define SETTINGS_RESERVED_BYTES (SETTINGS_SLOT_COUNT * FLASH_SECTOR_SIZE)
@@ -36,6 +37,25 @@ typedef struct __attribute__((packed)) {
 } stored_rt_config_t;
 
 typedef struct __attribute__((packed)) {
+    uint8_t usage;
+    uint8_t modifier;
+} stored_keymap_entry_t;
+
+typedef struct __attribute__((packed)) {
+    uint32_t magic;
+    uint16_t schema_version;
+    uint16_t key_count;
+    uint32_t sequence;
+    uint32_t reserved;
+    stored_calibration_t keys[KARIMONO_KEY_COUNT];
+    stored_rt_config_t rt[KARIMONO_KEY_COUNT];
+    stored_keymap_entry_t keymap[KARIMONO_KEY_COUNT];
+    uint32_t crc32;
+    uint8_t padding[SETTINGS_RECORD_SIZE - 16u - (KARIMONO_KEY_COUNT * sizeof(stored_calibration_t)) - (KARIMONO_KEY_COUNT * sizeof(stored_rt_config_t)) - (KARIMONO_KEY_COUNT * sizeof(stored_keymap_entry_t)) - sizeof(uint32_t)];
+} settings_record_t;
+
+/* schema v2互換：校正値とRapid Trigger設定のみを保存していた旧形式。 */
+typedef struct __attribute__((packed)) {
     uint32_t magic;
     uint16_t schema_version;
     uint16_t key_count;
@@ -45,10 +65,12 @@ typedef struct __attribute__((packed)) {
     stored_rt_config_t rt[KARIMONO_KEY_COUNT];
     uint32_t crc32;
     uint8_t padding[SETTINGS_RECORD_SIZE - 16u - (KARIMONO_KEY_COUNT * sizeof(stored_calibration_t)) - (KARIMONO_KEY_COUNT * sizeof(stored_rt_config_t)) - sizeof(uint32_t)];
-} settings_record_t;
+} settings_record_v2_t;
 
 _Static_assert(sizeof(settings_record_t) == SETTINGS_RECORD_SIZE,
                "設定レコードのサイズが不正です");
+_Static_assert(sizeof(settings_record_v2_t) == SETTINGS_RECORD_SIZE,
+               "旧設定レコードのサイズが不正です");
 _Static_assert(PICO_FLASH_SIZE_BYTES >= SETTINGS_RESERVED_BYTES,
                "Flash容量が設定保存領域より小さいです");
 
