@@ -82,13 +82,16 @@ PC側ツールからセンサー診断、47キー校正、Rapid Trigger設定、
 - 未校正キーはキー入力を発生させない。
 - PC側は各位置で複数サンプルを取得し、外れ値を除外した中央値を使用する。中央値処理はPC側責務とする。
 
-## Flash保存データ（案）
+## Flash保存データ（初期実装）
 
-- 専用の最終Flashセクターを使用し、アプリケーションコード領域と重複させない。
-- ヘッダーにmagic、schema version、payload length、CRC32を含める。
+- Flash末尾の2セクター（各4KiB、合計8KiB）を二重スロットとして使用し、アプリケーションコード領域と重複させない。
+- 各スロットの先頭ページ（256 bytes）に1レコードを保存する。新しいスロットの検証が完了するまで、直前の有効スロットを消去しない。
+- ヘッダーにmagic、schema version、key count、sequenceを含め、レコード末尾にCRC32を含める。
+- CRCまたはスキーマが不正なスロットは無効として扱い、連番が新しい有効スロットを読み込む。
 - 47キー分のrest raw、bottom raw、校正フラグを保存する。
 - 書込み前にRAM上で全データを検証し、Flash消去・書込みはUSB処理の安全なタイミングで実行する。
-- Flash容量・Pico SDKのフラッシュサイズ定義・UF2配置を確認し、リンカ／ビルド設定で保存領域を予約するまでは実装を有効化しない。
+- CMakeでFlash末尾8KiBをアプリケーションのリンカー領域から除外する。PICO_FLASH_SIZE_BYTESは物理容量の値を維持し、Flash APIの範囲検査と合わせる。
+- 現在のCIはPicoボード定義のFlash容量でビルドする。量産基板のQSPI NOR容量・ボード定義・UF2配置が一致することは別途確認する。
 - 将来の設定項目追加に備えてschema versionを持たせる。
 
 ## 実装上の注意
@@ -97,6 +100,7 @@ PC側ツールからセンサー診断、47キー校正、Rapid Trigger設定、
 - TinyUSBのtud_hid_get_report_cb / tud_hid_set_report_cbでFeature Reportを処理する。コールバックのbuffer長とReport IDの扱いをTinyUSBの採用バージョンで確認する。
 - GET_RAWはsensor_scan_readの最新フレームから返す。センサー電源OFFまたはUSB未mount時はSENSOR_NOT_READY。
 - SET_CALIBRATIONはRAM上の値を更新する。永続化はSAVE_SETTINGSで明示的に行う。
+- 起動時にLOAD_SETTINGS相当の復元処理を実行する。保存レコードが無効・未作成の場合は未校正状態で起動する。
 - Rapid Trigger設定とキーマップ設定は後続版で同じ64バイト形式に追加する。v0.1では校正・診断コマンドを優先する。
 
 ## 未確定・検証事項
@@ -104,6 +108,7 @@ PC側ツールからセンサー診断、47キー校正、Rapid Trigger設定、
 - HID Feature Reportの実際のOS別アクセス方法（Windows / macOS / Linux）とPC側ライブラリ互換性。
 - TinyUSBがFeature Reportをコールバックへ渡す際のbuffer長・Report IDの具体的挙動。
 - Flash保存領域の確保方法とUF2への影響。
+- Flash保存・読み込み処理の電源断耐性、CRC破損時の旧スロット復旧、量産基板のFlash容量との整合。
 - 47センサー接続時のADC値、ノイズ、温度変化、磁石・センサー位置公差。
 - 実機での全キー校正と再起動後の復元。
 
