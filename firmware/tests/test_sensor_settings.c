@@ -148,6 +148,11 @@ int main(void) {
     legacy.keys[0].bottom_raw = 3000u;
     legacy.keys[0].calibrated = 1u;
     for (unsigned key = 0; key < KARIMONO_KEY_COUNT; ++key) {
+        if (key != 0u) {
+            legacy.keys[key].rest_raw = 0u;
+            legacy.keys[key].bottom_raw = 0u;
+            legacy.keys[key].calibrated = 0u;
+        }
         legacy.rt[key].actuation = 500u;
         legacy.rt[key].release = 400u;
         legacy.rt[key].rapid_trigger = 30u;
