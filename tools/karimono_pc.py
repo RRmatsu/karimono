@@ -170,7 +170,7 @@ class KarimonoApp:
         selector = ttk.Frame(parent)
         selector.pack(fill="x", pady=(0, 12))
         ttk.Label(selector, text="キーID：").pack(side="left")
-        self.key_var = tk.StringVar(value="0")
+        self.key_var = tk.StringVar(value=KEY_SELECTOR_VALUES[0])
         self.key_select = ttk.Combobox(
             selector, textvariable=self.key_var,
             values=KEY_SELECTOR_VALUES, state="readonly", width=28
@@ -381,9 +381,9 @@ class KarimonoApp:
 
     def selected_key(self):
         try:
-            key = int(self.key_var.get())
-        except ValueError as exc:
-            raise RuntimeError("キーIDを選択してください") from exc
+            key = int(self.key_var.get().split(":", 1)[0])
+        except (ValueError, IndexError) as exc:
+            raise RuntimeError("キーを選択してください") from exc
         if not 0 <= key < 47:
             raise RuntimeError("キーIDは0〜46で指定してください")
         return key
@@ -712,7 +712,7 @@ class KarimonoApp:
         self.wizard_key = 0
         self.wizard_rest = None
         self.wizard_state = "rest"
-        self.key_var.set("0")
+        self.key_var.set(KEY_SELECTOR_VALUES[0])
         self.rest_value = None
         self.bottom_value = None
         self.rest_text.set("解放位置：未測定")
@@ -789,7 +789,7 @@ class KarimonoApp:
             self.wizard_key = key + 1
             self.wizard_rest = None
             self.wizard_state = "rest"
-            self.key_var.set(str(self.wizard_key))
+            self.key_var.set(KEY_SELECTOR_VALUES[self.wizard_key])
             self.rest_value = None
             self.bottom_value = None
             self.rest_text.set("解放位置：未測定")
