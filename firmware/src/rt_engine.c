@@ -27,6 +27,12 @@ void rt_engine_set_config(uint8_t key, const rt_config_t *config) {
     if (configs[key].rapid_trigger > 1000) configs[key].rapid_trigger = 1000;
 }
 
+bool rt_engine_get_config(uint8_t key, rt_config_t *config) {
+    if (key >= KARIMONO_KEY_COUNT || !config) return false;
+    *config = configs[key];
+    return true;
+}
+
 bool rt_engine_update(uint8_t key, uint16_t travel) {
     if (key >= KARIMONO_KEY_COUNT) return false;
     if (travel > 1000) travel = 1000;
