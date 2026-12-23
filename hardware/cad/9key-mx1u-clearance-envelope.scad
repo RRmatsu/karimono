@@ -15,6 +15,8 @@ plate_z = 0;
 show_switches = true;
 show_pitch_grid = true;
 show_keycaps = true;
+show_worst_case_pair = false; // trueで隣接2キーを互いに傾けた簡易ケースを表示
+pair_tilt_deg = 1.0; // 感度確認用。KS-20Uの実測許容角ではない
 
 // 中央キーを原点とし、3x3の全キーを配置
 module cap_envelope() {
@@ -54,3 +56,21 @@ if (show_pitch_grid) {
 
 // 寸法確認用の注記用ダミー（形状のみ）
 // キーキャップ包絡 18.50 mm / ピッチ 19.05 mm → 静止時隙間 0.55 mm
+
+
+// 隣接2キーの最悪方向傾斜ケース。
+// 左キーは右向き、右キーは左向きに傾ける。
+// これは傾き角に対する単純包絡の可視化であり、実スイッチの傾斜機構ではない。
+module tilted_cap(x, angle) {
+    translate([x, 0, plate_z + switch_height])
+        rotate([0, angle, 0])
+            translate([-cap_xy/2, -cap_xy/2, 0])
+                color([0.9, 0.15, 0.15, 0.45])
+                    cube([cap_xy, cap_xy, cap_height]);
+}
+
+if (show_worst_case_pair) {
+    // 既定の3x3表示と重なるため、ペア確認時はshow_switches/show_keycapsをfalseにする。
+    tilted_cap(0, pair_tilt_deg);
+    tilted_cap(pitch, -pair_tilt_deg);
+}
