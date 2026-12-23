@@ -1,9 +1,10 @@
 ref,part,candidate_mpn,quantity,status,notes
+SW1-SW47,磁気式スイッチ,Gateron KS-20U010B045NW-X14,47,mechanical candidate,KS-20 Dual-rail Magnetic Orange; 公式図面の基板穴・ランド形状を採用候補とする。ホットスワップ保持方法と3ランドの用途はメーカー確認待ち
 U1,MCU,RP2040,1,candidate,bare MCU; flash crystal power circuit required
 U2,QSPI NOR flash,W25Q128JVSIQ,1,candidate,128Mbit 3.3V SOIC-8 candidate; verify package suffix and supply availability before release
 Y1,12MHz crystal,ABM8-272-T3,1,reference design candidate,12MHz 10pF CL 50ohm max ESR; validate exact order code availability
 U3-U5,16:1 analog mux,CD74HC4067M96,3,candidate,3.3V operation
-U6-U52,linear Hall sensor,DRV5055A3DBZR,47,prototype candidate,confirm KS-20 field and sensor geometry before release
+U6-U52,linear Hall sensor,DRV5055A3DBZR,47,prototype candidate,KS-20U010B045NW-X14のセンサー開口直下に配置する案。高さ・XY位置・検出軸・磁束実測が終わるまで確定しない
 J1,USB-C receptacle,USB2.0 USB-C 16-pin or 24-pin,1,selection pending,top edge near ESC/numeric row
 U53,3.3V LDO,NCP1117ST33T3G,1,reference design candidate,1A SOT-223; thermal check at measured 3V3 load and use 10uF input/output per datasheet
 U54,Hall sensor power load switch,TPS22918DBVR,1,selected candidate,2A load switch; ON from GPIO8; VIN +3V3_MAIN; VOUT +3V3_SENSOR; default OFF
