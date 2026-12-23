@@ -9,7 +9,6 @@ U53,5 FB,GND,POWER,GND,Fixed 3.3V TPS62162 version; connect FB to AGND
 U53,6 VOS,+3V3_MAIN,POWER,+3V3_MAIN,Output voltage sense
 U53,7 SW,BUCK_SW,L53,1,Switch node to inductor
 L53,2,+3V3_MAIN,POWER,+3V3_MAIN,2.2uH buck output inductor
-U53,8 PG,BUCK_PG,TP1,1,Open-drain power-good test point; pull-up or MCU connection to be decided
 U53,EP AGND,GND,POWER,GND,Exposed thermal pad must be soldered and connected to AGND
 C58,1,+5V_PROTECTED,POWER,+5V_PROTECTED,10uF buck input capacitor
 C58,2,GND,POWER,GND,Input capacitor return
