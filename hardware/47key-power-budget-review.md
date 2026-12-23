@@ -5,7 +5,7 @@
 
 ## 1. 目的
 
-47個のHallセンサー、3個のアナログMUX、RP2040、QSPI Flash、USB周辺回路を同じUSB給電で動作させるため、現時点で確定している電流値と未確定値を分離する。USB列挙前の電流制限と、3.3V LDOの発熱を設計ゲートとして明示する。
+47個のHallセンサー、3個のアナログMUX、RP2040、QSPI Flash、USB周辺回路を同じUSB給電で動作させるため、現時点で確定している電流値と未確定値を分離する。USB列挙前の電流制限と、3.3V電源の電流・熱設計を設計ゲートとして明示する。
 
 ## 2. 現時点の負荷見積もり
 
@@ -29,7 +29,7 @@
 
 ## 4. 従来NCP1117案の熱設計レビュー
 
-候補のNCP1117ST33T3Gは5V系から3.3Vを生成するLDO案である。LDO損失は概算で次式となる。
+従来のNCP1117ST33T3Gは5V系から3.3Vを生成するLDO案であった。現在は採用候補から外している。LDO損失は概算で次式となる。
 
 `P_loss = (V_in - V_out) × I_out`
 
@@ -60,15 +60,17 @@ Hallセンサーだけで470mAとなり、LDO損失は0.799W。onsemiデータ�
 - 列挙前100mA以下を実測で確認する。
 - configuration後の最大電流が申告値以内で、かつ設計余裕を持つ。
 - センサー電源ON時にRP2040がリセットせず、3.3Vレールが許容範囲を外れない。
-- LDO等の部品温度がデータシートの許容範囲内である。
+- Buckレギュレータ等の部品温度がデータシートの許容範囲内である。
 - 電流・電圧・温度の測定条件と測定器を記録する。
 
-未測定のMUX/RP2040/Flash負荷を推測で埋めない。測定または最新版データシートで根拠が得られるまで、F1の電流定格、LDOの採用、USB電流申告値を最終確定しない。
+未測定のMUX/RP2040/Flash負荷を推測で埋めない。測定または最新版データシートで根拠が得られるまで、F1の電流定格、Buckの採用、USB電流申告値を最終確定しない。
 
 ## 7. 関連資料
 
 - `mcu-power-usb-design.md`
 - `sensor-power-sequencing.md`
 - `bom-candidate.csv`
-- onsemi NCP1117データシート: https://www.onsemi.jp/download/data-sheet/pdf/ncp1117-d.pdf（旧LDO案の熱評価）\n- TI TPS62162製品情報: https://www.ti.com/product/TPS62162（Buck候補）\n- `47key-power-architecture-review.md`
+- onsemi NCP1117データシート: https://www.onsemi.jp/download/data-sheet/pdf/ncp1117-d.pdf（旧LDO案の熱評価）
+- TI TPS62162製品情報: https://www.ti.com/product/TPS62162（Buck候補）
+- `47key-power-architecture-review.md`
 - TI TPS22918製品情報: https://www.ti.com/product/TPS22918
