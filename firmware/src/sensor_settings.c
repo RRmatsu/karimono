@@ -1,0 +1,187 @@
+#include "sensor_settings.h"
+
+#include <stddef.h>
+#include <stdint.h>
+#include <string.h>
+
+#include "hardware/flash.h"
+#include "pico/flash.h"
+#include "pico/platform.h"
+#include "sensor_calibration.h"
+
+#ifndef PICO_FLASH_SIZE_BYTES
+#error "PICO_FLASH_SIZE_BYTES must be defined by the selected board"
+#endif
+
+#define SETTINGS_MAGIC 0x4B41524Du
+#define SETTINGS_SCHEMA_VERSION 1u
+#define SETTINGS_SLOT_COUNT 2u
+#define SETTINGS_RESERVED_BYTES (SETTINGS_SLOT_COUNT * FLASH_SECTOR_SIZE)
+#define SETTINGS_SLOT0_OFFSET (PICO_FLASH_SIZE_BYTES - SETTINGS_RESERVED_BYTES)
+#define SETTINGS_SLOT1_OFFSET (PICO_FLASH_SIZE_BYTES - FLASH_SECTOR_SIZE)
+
+typedef struct __attribute__((packed)) {
+    uint16_t rest_raw;
+    uint16_t bottom_raw;
+    uint8_t calibrated;
+} stored_calibration_t;
+
+typedef struct __attribute__((packed)) {
+    uint32_t magic;
+    uint16_t schema_version;
+    uint16_t key_count;
+    uint32_t sequence;
+    uint32_t reserved;
+    stored_calibration_t keys[KARIMONO_KEY_COUNT];
+    uint32_t crc32;
+    uint8_t padding;
+} settings_record_t;
+
+_Static_assert(sizeof(settings_record_t) == FLASH_PAGE_SIZE,
+               "設定レコードはFlash 1ページに収める必要があります");
+_Static_assert(PICO_FLASH_SIZE_BYTES >= SETTINGS_RESERVED_BYTES,
+               "Flash容量が設定保存領域より小さいです");
+
+typedef struct {
+    uint32_t offset;
+    const uint8_t *data;
+} flash_program_args_t;
+
+static uint32_t crc32_compute(const uint8_t *data, size_t length) {
+    uint32_t crc = 0xFFFFFFFFu;
+    for (size_t i = 0; i < length; ++i) {
+        crc ^= data[i];
+        for (unsigned bit = 0; bit < 8; ++bit) {
+            const uint32_t mask = (uint32_t)-(int32_t)(crc & 1u);
+            crc = (crc >> 1) ^ (0xEDB88320u & mask);
+        }
+    }
+    return ~crc;
+}
+
+static bool record_is_valid(const settings_record_t *record) {
+    if (record->magic != SETTINGS_MAGIC ||
+        record->schema_version != SETTINGS_SCHEMA_VERSION ||
+        record->key_count != KARIMONO_KEY_COUNT) {
+        return false;
+    }
+    if (record->crc32 != crc32_compute(
+            (const uint8_t *)record, offsetof(settings_record_t, crc32))) {
+        return false;
+    }
+    for (unsigned key = 0; key < KARIMONO_KEY_COUNT; ++key) {
+        const stored_calibration_t *item = &record->keys[key];
+        if (item->calibrated > 1u) return false;
+        if (item->calibrated) {
+            const uint16_t rest = item->rest_raw;
+            const uint16_t bottom = item->bottom_raw;
+            const uint16_t span = rest > bottom ? rest - bottom : bottom - rest;
+            if (rest > 4095u || bottom > 4095u || span < 32u) return false;
+        }
+    }
+    return true;
+}
+
+static bool read_slot(uint32_t offset, settings_record_t *record) {
+    const uint8_t *flash_data = (const uint8_t *)(XIP_BASE + offset);
+    memcpy(record, flash_data, sizeof(*record));
+    return record_is_valid(record);
+}
+
+static bool sequence_is_newer(uint32_t a, uint32_t b) {
+    return (int32_t)(a - b) > 0;
+}
+
+static void erase_sector(void *param) {
+    const uint32_t offset = *(const uint32_t *)param;
+    flash_range_erase(offset, FLASH_SECTOR_SIZE);
+}
+
+static void program_page(void *param) {
+    const flash_program_args_t *args = (const flash_program_args_t *)param;
+    flash_range_program(args->offset, args->data, FLASH_PAGE_SIZE);
+}
+
+static bool find_latest(settings_record_t *record, unsigned *slot) {
+    settings_record_t a;
+    settings_record_t b;
+    const bool valid_a = read_slot(SETTINGS_SLOT0_OFFSET, &a);
+    const bool valid_b = read_slot(SETTINGS_SLOT1_OFFSET, &b);
+    if (!valid_a && !valid_b) return false;
+
+    if (valid_a && (!valid_b || sequence_is_newer(a.sequence, b.sequence))) {
+        *record = a;
+        *slot = 0;
+    } else {
+        *record = b;
+        *slot = 1;
+    }
+    return true;
+}
+
+bool sensor_settings_load(void) {
+    settings_record_t record;
+    unsigned slot;
+    if (!find_latest(&record, &slot)) {
+        sensor_calibration_reset();
+        return false;
+    }
+    (void)slot;
+
+    /* レコード全体の検証後にRAMへ反映する。 */
+    sensor_calibration_reset();
+    for (uint8_t key = 0; key < KARIMONO_KEY_COUNT; ++key) {
+        const stored_calibration_t *item = &record.keys[key];
+        if (item->calibrated &&
+            !sensor_calibration_set(key, item->rest_raw, item->bottom_raw)) {
+            sensor_calibration_reset();
+            return false;
+        }
+    }
+    return true;
+}
+
+bool sensor_settings_save(void) {
+    settings_record_t previous;
+    unsigned previous_slot = 0;
+    const bool has_previous = find_latest(&previous, &previous_slot);
+
+    settings_record_t record;
+    memset(&record, 0xFF, sizeof(record));
+    record.magic = SETTINGS_MAGIC;
+    record.schema_version = SETTINGS_SCHEMA_VERSION;
+    record.key_count = KARIMONO_KEY_COUNT;
+    record.sequence = has_previous ? previous.sequence + 1u : 1u;
+    record.reserved = 0u;
+
+    for (uint8_t key = 0; key < KARIMONO_KEY_COUNT; ++key) {
+        sensor_calibration_t current;
+        if (!sensor_calibration_get(key, &current)) return false;
+        record.keys[key].rest_raw = current.rest_raw;
+        record.keys[key].bottom_raw = current.bottom_raw;
+        record.keys[key].calibrated = current.calibrated ? 1u : 0u;
+    }
+    record.crc32 = crc32_compute(
+        (const uint8_t *)&record, offsetof(settings_record_t, crc32));
+    record.padding = 0xFFu;
+
+    /* 直前の正常スロットを残したまま、もう一方へ書き込む。 */
+    const uint32_t target_offset = has_previous
+        ? (previous_slot == 0 ? SETTINGS_SLOT1_OFFSET : SETTINGS_SLOT0_OFFSET)
+        : SETTINGS_SLOT0_OFFSET;
+
+    int result = flash_safe_execute(erase_sector, (void *)&target_offset, UINT32_MAX);
+    if (result != PICO_OK) return false;
+
+    const flash_program_args_t args = {
+        .offset = target_offset,
+        .data = (const uint8_t *)&record,
+    };
+    result = flash_safe_execute(program_page, (void *)&args, UINT32_MAX);
+    if (result != PICO_OK) return false;
+
+    settings_record_t verify;
+    return read_slot(target_offset, &verify) &&
+           verify.sequence == record.sequence &&
+           verify.crc32 == record.crc32;
+}
