@@ -6,9 +6,9 @@
 
 ## 1. 今回の設計範囲
 
-既存の `diagnostic_9key_main.c` と整合するように、Raspberry Pi Pico（RP2040モジュール）を中核とする9キー測定キャリア基板の配線を整理した。Pico上のUSBコネクタを使用し、キャリア基板側にUSB-CレセプタクルやRP2040のUSB配線を重複実装しない。
+既存の `hardware/schematic/karimono-9key-sensor-mux.kicad_sch` はHallセンサー9個・MUX3個・TPS22919を含むが、J1はRP2040_IOという11信号の論理接続境界であり、Pico実物の40ピンコネクタではない。今回の作業でPico 40ピン物理割当表を追加した。PicoのUSBは基板上のMicro-USBを使用し、キャリア基板にUSB-CレセプタクルやRP2040のUSB配線を重複実装しない。
 
-この段階ではRP2040のQFN実装やUSB PHY周辺回路を独自設計せず、既製Picoモジュールを使用する。これにより、9キーの磁気測定回路を先に完成させ、47キー本体のRP2040独自基板は別途設計できる。
+この段階ではRP2040のQFN実装やUSB PHY周辺回路を独自設計せず、既製Picoモジュールを使用する方針とする。ただし、既存KiCad回路図のJ1をPicoの2×20ヘッダーへ置換する作業は未完了である。
 
 ## 2. GPIO割当（既存ロガーと一致）
 
@@ -26,7 +26,7 @@
 | 3V3(OUT) | 36 | MUX電源・ロードスイッチ入力 | 3.3V |
 | GND | 3ほか | GNDプレーン | 共通GND |
 
-詳細なピン単位の接続は同じディレクトリの `9key-integrated-carrier-netlist.csv` に記載。
+詳細なPico物理ピン対応は `hardware/schematic/9key-pico-physical-pin-map.csv`、Hall/MUX部品番号を含むネットリストは `hardware/9key-integrated-carrier-netlist.csv` に記載。J1は既存回路図の論理コネクタであり、物理Picoコネクタとは区別する。
 
 ## 3. センサーとMUXの割当
 
@@ -59,7 +59,7 @@
 
 ## 6. キャリア基板の配置ルール案
 
-1. Picoを基板端に配置し、USBコネクタを外周へ露出させる。
+1. Picoを基板端に配置し、Pico上のMicro-USBコネクタを外周へ露出させる。
 2. 3個のMUXをADC接続先に近づけ、COMからGP26/27/28までを短くする。
 3. 各Hallセンサーの100nFはセンサー電源/GNDピン直近に配置する。
 4. MUXの100nFはVCC/GNDピン直近に配置する。
@@ -81,3 +81,12 @@
 ## 8. 製造可否
 
 **現時点では発注不可。** 本ファイルとネットリストは既存ロガーのGPIO割当を基にした統合設計ドラフトであり、KiCad ERC/DRC済みの回路図・PCBではない。磁石寸法とセンサー位置、電源レール、フットプリントが確定するまで製造データを生成しない。
+
+
+## 9. 既存KiCad回路図との関係・修正事項
+
+既存の `hardware/schematic/karimono-9key-sensor-mux.kicad_sch` がHall/MUX回路図のベースである。J1は11ピンの論理インターフェースで、Picoの物理40ピンヘッダーではない。今回の物理ピン表はPicoのGPIOとJ1信号の対応を示す補助資料であり、J1シンボルの置換やKiCad ERC完了を意味しない。
+
+センサー参照番号は配置表に従う。U1=key7、U2=key8、U3=key9、U4=key4、U5=key5、U6=key6、U7=key1、U8=key2、U9=key3。MUX入力割当は既存KiCadネットリスト検証スクリプトの期待値と照合する。
+
+PicoのUSB端子はMicro-USBであり、USB-Cと記載しない。USB VBUS、Pico 3V3(OUT)、VSYS、3V3_EN、ADC_VREFを混同しないこと。
