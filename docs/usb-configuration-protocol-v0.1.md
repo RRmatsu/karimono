@@ -37,6 +37,8 @@ PC側ツールからセンサー診断、47キー校正、Rapid Trigger設定、
 | 0x05 | SAVE_SETTINGS | key_id=0xFF | Flash保存結果 |
 | 0x06 | LOAD_SETTINGS | key_id=0xFF | Flash読込結果 |
 | 0x07 | GET_STATUS | なし | value1=校正済みキー数、value2=センサー電源状態、value3=firmware status flags |
+| 0x08 | GET_RT_CONFIG | key_id | value1=作動点、value2=固定リセット点、value3=Rapid Trigger幅、offset 10 bit0=有効 |
+| 0x09 | SET_RT_CONFIG | key_id、value1=作動点、value2=固定リセット点、value3=Rapid Trigger幅、offset 10 bit0=有効 |
 
 ### GET_INFO 機器情報拡張（Little-endian uint16）
 
@@ -52,7 +54,7 @@ PC側ツールからセンサー診断、47キー校正、Rapid Trigger設定、
 
 基板リビジョンは現時点で確定していないため、ファームウェアは0（未確定）を返す。PCツールは0を特定リビジョンとして扱ってはならず、更新互換性の判定には使用しない。
 
-GET_INFOのcapability flags（offset 8）はビットフラグとする。bit 0は生ADC値取得・RAM校正、bit 1はFlash校正値保存・読み込みを示す。現行ファームウェアは0x0003を返す。
+GET_INFOのcapability flags（offset 8）はビットフラグとする。bit 0は生ADC値取得・RAM校正、bit 1はFlash設定保存・読み込み、bit 2はRapid Trigger設定の読み書きを示す。現行実装は0x0007を返す。
 
 ## Statusコード
 
@@ -87,14 +89,14 @@ GET_INFOのcapability flags（offset 8）はビットフラグとする。bit 0�
 ## Flash保存データ（初期実装）
 
 - Flash末尾の2セクター（各4KiB、合計8KiB）を二重スロットとして使用し、アプリケーションコード領域と重複させない。
-- 各スロットの先頭ページ（256 bytes）に1レコードを保存する。新しいスロットの検証が完了するまで、直前の有効スロットを消去しない。
+- 各スロットの先頭3ページ（768 bytes）に1レコードを保存する。新しいスロットの検証が完了するまで、直前の有効スロットを消去しない。
 - ヘッダーにmagic、schema version、key count、sequenceを含め、レコード末尾にCRC32を含める。
 - CRCまたはスキーマが不正なスロットは無効として扱い、連番が新しい有効スロットを読み込む。
-- 47キー分のrest raw、bottom raw、校正フラグを保存する。
+- 47キー分のrest raw、bottom raw、校正フラグ、および各キーの作動点・固定リセット点・Rapid Trigger幅・有効フラグを保存する。
 - 書込み前にRAM上で全データを検証し、Flash消去・書込みはUSB処理の安全なタイミングで実行する。
 - `firmware/boards/karimono.h` で候補QSPI NORを16MiBとして定義し、CMakeでリンカーのアプリ領域を16MiB-8KiBに制限する。Flash API側の `PICO_FLASH_SIZE_BYTES` は16MiBのまま維持する。
 - CIはkarimono専用ボード定義でビルドする。BOMのW25Q128JVSIQは候補部品のため、採用型番が変わる場合はボード定義・リンカー容量・UF2配置を同時に更新する。
-- 将来の設定項目追加に備えてschema versionを持たせる。
+- 設定レコードは768 bytes（256-byteページ3枚）、schema version 2とする。version 1の校正専用レコードは自動移行せず、未対応データとして無効化する。
 
 ## 実装上の注意
 
@@ -103,7 +105,7 @@ GET_INFOのcapability flags（offset 8）はビットフラグとする。bit 0�
 - GET_RAWはsensor_scan_readの最新フレームから返す。センサー電源OFFまたはUSB未mount時はSENSOR_NOT_READY。
 - SET_CALIBRATIONはRAM上の値を更新する。永続化はSAVE_SETTINGSで明示的に行う。
 - 起動時にLOAD_SETTINGS相当の復元処理を実行する。保存レコードが無効・未作成の場合は未校正状態で起動する。
-- Rapid Trigger設定とキーマップ設定は後続版で同じ64バイト形式に追加する。v0.1では校正・診断コマンドを優先する。
+- Rapid Trigger設定はコマンド0x08/0x09でキーごとに読み書きする。設定は校正値と同じFlash二重スロットレコードに保存する。キーマップ設定は別途後続実装とする。
 
 ## 未確定・検証事項
 
