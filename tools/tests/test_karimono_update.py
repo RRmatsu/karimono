@@ -18,6 +18,7 @@ from karimono_update import (
     validate_manifest,
     decode_device_info,
     read_device_info,
+    install_uf2_to_bootsel,
 )
 
 
@@ -103,6 +104,50 @@ class UpdateToolTests(unittest.TestCase):
         self.assertTrue(fake.closed)
         self.assertEqual(info["key_count"], 47)
         self.assertEqual(info["firmware_version"], "1.0.0")
+
+    def test_hardware_revision_code_maps_to_letter(self):
+        data = bytearray(64)
+        data[0] = 1
+        data[1] = 0
+        data[16:18] = bytes((1, 0))
+        data[18:20] = bytes((1, 0))
+        info = decode_device_info(data)
+        self.assertEqual(info["hardware_revision"], "A")
+
+    def test_install_uf2_to_verified_bootsel_volume(self):
+        payload = b"valid uf2"
+        digest = hashlib.sha256(payload).hexdigest()
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "firmware.uf2"
+            source.write_bytes(payload)
+            target_dir = Path(directory) / "RPI-RP2"
+            target_dir.mkdir()
+            with patch("karimono_update.get_volume_label", return_value="RPI-RP2"):
+                target = install_uf2_to_bootsel(source, target_dir, digest)
+            self.assertEqual(target.read_bytes(), payload)
+
+    def test_install_rejects_wrong_bootsel_volume_label(self):
+        payload = b"valid uf2"
+        digest = hashlib.sha256(payload).hexdigest()
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "firmware.uf2"
+            source.write_bytes(payload)
+            target_dir = Path(directory) / "NOT-BOOTSEL"
+            target_dir.mkdir()
+            with patch("karimono_update.get_volume_label", return_value="DATA"):
+                with self.assertRaisesRegex(UpdateError, "RPI-RP2"):
+                    install_uf2_to_bootsel(source, target_dir, digest)
+            self.assertFalse((target_dir / source.name).exists())
+
+    def test_install_rejects_changed_uf2_hash(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "firmware.uf2"
+            source.write_bytes(b"tampered")
+            target_dir = Path(directory) / "RPI-RP2"
+            target_dir.mkdir()
+            with self.assertRaisesRegex(UpdateError, "SHA-256"):
+                install_uf2_to_bootsel(source, target_dir, "0" * 64)
+            self.assertFalse((target_dir / source.name).exists())
 
     def test_version_comparison_values(self):
         self.assertEqual(parse_version("v1.2.3"), (1, 2, 3))
