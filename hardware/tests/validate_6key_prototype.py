@@ -44,7 +44,7 @@ for key, (sensor, mux, channel, pin, _, _, _, _) in expected.items():
     assert (sensor, "3 GND", "GND", "POWER", "GND") in connections
 
 for mux, gpio, adc in (("U10", "26", "ADC0"), ("U11", "27", "ADC1"), ("U12", "28", "ADC2")):
-    assert (mux, "1 COMMON", f"MUX{mux[-1]}_SIG", "RP2040", f"GPIO{gpio} {adc}") in connections
+    assert (mux, "1 COMMON", f"{mux}_SIG", "RP2040", f"GPIO{gpio} {adc}") in connections
     for pin, net, g in (("10 S0", "MUX_S0", "2"), ("11 S1", "MUX_S1", "3"), ("14 S2", "MUX_S2", "4"), ("13 S3", "MUX_S3", "5"), ("15 EN", "MUX_EN", "6")):
         assert (mux, pin, net, "RP2040", f"GPIO{g}") in connections
     assert (mux, "24 VCC", "+3V3", "POWER", "+3V3") in connections
