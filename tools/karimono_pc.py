@@ -16,6 +16,8 @@ from karimono_calibrate import (
     CMD_GET_CALIBRATION,
     CMD_GET_STATUS,
     CMD_SET_CALIBRATION,
+    CMD_SAVE_SETTINGS,
+    CMD_LOAD_SETTINGS,
     get_u16,
 )
 
@@ -58,8 +60,8 @@ class KarimonoApp:
         )
         ttk.Label(
             outer,
-            text="注意：校正値は現在RAMにのみ保存されます。電源を切ると失われます。"
-                 "Flash保存とファームウェア書き込みは未実装です。",
+            text="注意：校正値は「Flashへ保存」を実行するまでRAM上のみです。"
+                 "Flash保存後も実機での電源断・再起動確認が必要です。ファームウェア書き込みは未実装です。",
             wraplength=700,
         ).pack(anchor="w")
 
@@ -117,6 +119,8 @@ class KarimonoApp:
         self.add_button(controls, "解放位置を記録（キーから手を離す）", self.capture_rest)
         self.add_button(controls, "底打ち位置を記録（キーを押し切る）", self.capture_bottom)
         self.add_button(controls, "このキーの校正値を設定", self.apply_calibration)
+        self.add_button(controls, "47キーの校正値をFlashへ保存", self.save_settings)
+        self.add_button(controls, "Flashから校正値を読み込む", self.load_settings)
 
         self.calibration_status = tk.StringVar(value="校正状態：未取得")
         ttk.Label(parent, textvariable=self.calibration_status).pack(anchor="w")
@@ -244,7 +248,7 @@ class KarimonoApp:
         rest, bottom = self.rest_value, self.bottom_value
 
         def task(board):
-            response = board.request(CMD_SET_CALIBRATION, key, rest, bottom)
+            board.request(CMD_SET_CALIBRATION, key, rest, bottom)
             verify = board.request(CMD_GET_CALIBRATION, key)
             status = board.request(CMD_GET_STATUS)
             if get_u16(verify, 4) != rest or get_u16(verify, 6) != bottom:
@@ -258,6 +262,51 @@ class KarimonoApp:
             )
         self.start_task(
             f"キーID {key} の校正値を設定・照合しています…",
+            self.board_task(task),
+            show,
+        )
+
+
+    def save_settings(self):
+        if not messagebox.askyesno(
+            "校正値を保存",
+            "現在の47キー分の校正値を内蔵Flashへ保存します。保存領域を書き換えます。続行しますか？",
+        ):
+            return
+
+        def task(board):
+            board.request(CMD_SAVE_SETTINGS)
+            status = board.request(CMD_GET_STATUS)
+            return get_u16(status, 4)
+
+        def show(count):
+            self.calibration_status.set(f"Flash保存完了：校正済み {count} / 47 キー")
+            self.status.set("Flashへの保存要求が成功しました。電源断後の復元は実機で確認してください。")
+
+        self.start_task(
+            "校正値をFlashへ保存しています…",
+            self.board_task(task),
+            show,
+        )
+
+    def load_settings(self):
+        if not messagebox.askyesno(
+            "校正値を読み込み",
+            "Flashに保存されている校正値で、現在のRAM上の校正値を置き換えます。続行しますか？",
+        ):
+            return
+
+        def task(board):
+            board.request(CMD_LOAD_SETTINGS)
+            status = board.request(CMD_GET_STATUS)
+            return get_u16(status, 4)
+
+        def show(count):
+            self.calibration_status.set(f"Flash読み込み完了：校正済み {count} / 47 キー")
+            self.status.set("Flashから校正値を読み込みました。")
+
+        self.start_task(
+            "Flashから校正値を読み込んでいます…",
             self.board_task(task),
             show,
         )
