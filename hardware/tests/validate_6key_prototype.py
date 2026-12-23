@@ -47,11 +47,17 @@ for mux, gpio, adc in (("U10", "26", "ADC0"), ("U11", "27", "ADC1"), ("U12", "28
     assert (mux, "1 COMMON", f"MUX{mux[-1]}_SIG", "RP2040", f"GPIO{gpio} {adc}") in connections
     for pin, net, g in (("10 S0", "MUX_S0", "2"), ("11 S1", "MUX_S1", "3"), ("14 S2", "MUX_S2", "4"), ("13 S3", "MUX_S3", "5"), ("15 EN", "MUX_EN", "6")):
         assert (mux, pin, net, "RP2040", f"GPIO{g}") in connections
-    assert (mux, "24 VCC", "+3V3_SENSOR", "POWER", "+3V3_SENSOR") in connections
+    assert (mux, "24 VCC", "+3V3", "POWER", "+3V3") in connections
     assert (mux, "12 GND", "GND", "POWER", "GND") in connections
 
-for signal, gpio in (("MUX_S0", "2"), ("MUX_S1", "3"), ("MUX_S2", "4"), ("MUX_S3", "5"), ("MUX_EN", "6")):
+for signal, gpio in (("MUX_S0", "2"), ("MUX_S1", "3"), ("MUX_S2", "4"), ("MUX_S3", "5"), ("MUX_EN", "6"), ("SENSOR_PWR_EN", "8")):
     row = next(r for r in mcu if r["signal"] == signal)
     assert row["rp2040_gpio"] == gpio, signal
 
+assert ("U13", "1 IN", "+3V3", "POWER", "+3V3") in connections
+assert ("U13", "2 GND", "GND", "POWER", "GND") in connections
+assert ("U13", "3 ON", "SENSOR_PWR_EN", "RP2040", "GPIO8") in connections
+assert ("U13", "4 NC", "NC", "NC", "NC") in connections
+assert ("U13", "5 QOD", "+3V3_SENSOR", "U13", "6 OUT") in connections
+assert ("U13", "6 OUT", "+3V3_SENSOR", "POWER", "+3V3_SENSOR") in connections
 print("9-key 3x3 keypad assignment/netlist validation: PASS")
