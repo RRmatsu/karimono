@@ -21,6 +21,7 @@ typedef struct {
 
 void rt_engine_init(void);
 void rt_engine_set_config(uint8_t key, const rt_config_t *config);
+bool rt_engine_get_config(uint8_t key, rt_config_t *config);
 
 /* travel は校正済み押し込み量。0=解放、1000=底打ち。戻り値は押下状態。 */
 bool rt_engine_update(uint8_t key, uint16_t travel);
