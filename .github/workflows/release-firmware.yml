@@ -27,9 +27,11 @@ jobs:
       - name: USB電源シーケンステスト
         run: python3 firmware/tests/test_usb_power_sequence.py
       - name: PCツール構文検査
-        run: python3 -m py_compile tools/karimono_update.py tools/karimono_pc.py tools/karimono_calibrate.py
+        run: python3 -m py_compile tools/karimono_update.py tools/karimono_pc.py tools/karimono_calibrate.py tools/create_release_manifest.py
       - name: PC更新ツール安全性テスト
         run: python3 tools/tests/test_karimono_update.py
+      - name: Releaseマニフェスト生成テスト
+        run: python3 tools/tests/test_release_manifest.py
       - name: C言語単体テスト
         run: |
           cc -std=c11 -Wall -Wextra -Werror -Ifirmware/include firmware/src/rt_engine.c firmware/tests/test_rt_engine.c -o /tmp/test_rt_engine
@@ -113,52 +115,13 @@ jobs:
           cp build/karimono_firmware.uf2 release-assets/karimono_firmware.uf2
           cd release-assets
           sha256sum karimono_firmware.uf2 > karimono_firmware.uf2.sha256
-          python3 - <<'PY'
-          import hashlib
-          import json
-          import os
-          from pathlib import Path
+          python3 ../tools/create_release_manifest.py \\
+            --firmware karimono_firmware.uf2 \\
+            --pc-tool windows-pc-tool/karimono.exe \\
+            --version "$RELEASE_VERSION" \\
+            --repository "$REPOSITORY" \\
+            --output manifest.json
 
-          firmware = Path("karimono_firmware.uf2")
-          pc_tool = Path("windows-pc-tool/karimono.exe")
-          firmware_digest = hashlib.sha256(firmware.read_bytes()).hexdigest()
-          pc_tool_digest = hashlib.sha256(pc_tool.read_bytes()).hexdigest()
-          version = os.environ["RELEASE_VERSION"]
-          repository = os.environ["REPOSITORY"]
-          manifest = {
-              "schema_version": 1,
-              "product": "karimono",
-              "release_version": version,
-              "channel": "stable",
-              "hardware": {
-                  "model": "karimono-rp2040",
-                  "revision_min": None,
-                  "revision_max": None,
-                  "compatibility_status": "要実機確認"
-              },
-              "minimum_pc_tool_version": "0.1.0",
-              "firmware": {
-                  "file": firmware.name,
-                  "asset_name": firmware.name,
-                  "sha256": firmware_digest
-              },
-              "pc_tool": {
-                  "file": pc_tool.name,
-                  "asset_name": pc_tool.name,
-                  "sha256": pc_tool_digest
-              },
-              "release_url": f"https://github.com/{repository}/releases/tag/{version}",
-              "release_notes": [],
-              "update_notes": [
-                  "基板リビジョンと実機適合性を確認してから書き込んでください。",
-                  "BOOTSEL移行コマンド対応ファームウェアではPCツールから自動移行できます。旧版ではBOOTSELボタンを手動操作してください。"
-              ]
-          }
-          Path("manifest.json").write_text(
-              json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
-              encoding="utf-8"
-          )
-          PY
 
       - name: GitHub Releaseを作成
         uses: softprops/action-gh-release@v2
