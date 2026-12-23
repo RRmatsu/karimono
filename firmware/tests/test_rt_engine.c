@@ -65,6 +65,11 @@ static void test_config_values_are_clamped(void) {
     assert(!rt_engine_update(0, 999));
     assert(rt_engine_update(0, 1000));
     assert(!rt_engine_update(0, 999));
+    rt_config_t readback;
+    assert(rt_engine_get_config(0, &readback));
+    assert(readback.actuation == 1000);
+    assert(readback.release == 999);
+    assert(readback.rapid_trigger == 1);
 }
 
 int main(void) {
