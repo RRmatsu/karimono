@@ -57,6 +57,10 @@ class KarimonoApp:
         tabs.add(calibration_tab, text="センサー校正")
         self.build_calibration_tab(calibration_tab)
 
+        rt_tab = ttk.Frame(tabs, padding=14)
+        tabs.add(rt_tab, text="Rapid Trigger")
+        self.build_rt_tab(rt_tab)
+
         self.status = tk.StringVar(value="USBケーブルでkarimonoを接続してください。")
         ttk.Label(outer, textvariable=self.status, wraplength=700).pack(
             anchor="w", pady=(10, 4)
@@ -147,6 +151,65 @@ class KarimonoApp:
         self.calibration_status = tk.StringVar(value="校正状態：未取得")
         self.update_wizard_controls()
         ttk.Label(parent, textvariable=self.calibration_status).pack(anchor="w")
+
+    def build_rt_tab(self, parent):
+        ttk.Label(parent, text="キーごとに作動点・固定リセット点・Rapid Trigger幅を設定します。").pack(anchor="w")
+        self.rt_key_var = tk.StringVar(value="0")
+        self.rt_enabled_var = tk.BooleanVar(value=False)
+        self.rt_actuation_var = tk.IntVar(value=500)
+        self.rt_release_var = tk.IntVar(value=400)
+        self.rt_distance_var = tk.IntVar(value=30)
+        row = ttk.Frame(parent)
+        row.pack(fill="x", pady=8)
+        ttk.Label(row, text="キーID").pack(side="left")
+        ttk.Combobox(row, textvariable=self.rt_key_var, values=[str(i) for i in range(47)], state="readonly", width=6).pack(side="left")
+        ttk.Checkbutton(parent, text="Rapid Trigger有効", variable=self.rt_enabled_var).pack(anchor="w")
+        for label, variable in (("作動点", self.rt_actuation_var), ("固定リセット点", self.rt_release_var), ("Rapid Trigger幅", self.rt_distance_var)):
+            line = ttk.Frame(parent)
+            line.pack(anchor="w", pady=3)
+            ttk.Label(line, text=label, width=20).pack(side="left")
+            ttk.Spinbox(line, from_=1, to=1000, textvariable=variable, width=8).pack(side="left")
+        self.rt_status = tk.StringVar(value="設定未取得")
+        ttk.Label(parent, textvariable=self.rt_status, wraplength=650).pack(anchor="w", pady=8)
+        self.add_button(parent, "選択キーの設定を読み込む", self.read_rt_config)
+        self.add_button(parent, "選択キーへ設定して読み戻す", self.apply_rt_config)
+        self.add_button(parent, "全キー設定をFlashへ保存", self.save_rt_settings)
+
+    def selected_rt_key(self):
+        key = int(self.rt_key_var.get())
+        if not 0 <= key < 47:
+            raise RuntimeError("キーIDは0〜46で指定してください")
+        return key
+
+    def read_rt_config(self):
+        key = self.selected_rt_key()
+        def show(config):
+            self.rt_actuation_var.set(config["actuation"])
+            self.rt_release_var.set(config["release"])
+            self.rt_distance_var.set(config["rapid_trigger"])
+            self.rt_enabled_var.set(config["enabled"])
+            self.rt_status.set("キーID " + str(key) + " の設定を読み込みました")
+        self.start_task("Rapid Trigger設定を読み込み中…", self.board_task(lambda board: board.get_rt_config(key)), show)
+
+    def apply_rt_config(self):
+        key = self.selected_rt_key()
+        actuation = int(self.rt_actuation_var.get())
+        release = int(self.rt_release_var.get())
+        distance = int(self.rt_distance_var.get())
+        enabled = self.rt_enabled_var.get()
+        def show(config):
+            self.rt_status.set("キーID " + str(key) + " の設定を読み戻し確認しました。Flash保存前のRAM設定です。")
+        self.start_task("Rapid Trigger設定を送信・照合中…", self.board_task(lambda board: board.set_rt_config(key, actuation, release, distance, enabled)), show)
+
+    def save_rt_settings(self):
+        if not messagebox.askyesno("Rapid Trigger設定を保存", "全キーの現在の校正値とRapid Trigger設定をFlashへ保存しますか？"):
+            return
+        def task(board):
+            board.request(CMD_SAVE_SETTINGS)
+            return board.request(CMD_GET_STATUS)
+        def show(_status):
+            self.rt_status.set("全キー設定をFlashへ保存しました。電源断・再起動後の復元は実機確認が必要です。")
+        self.start_task("Rapid Trigger設定をFlashへ保存中…", self.board_task(task), show)
 
     def selected_key(self):
         try:
