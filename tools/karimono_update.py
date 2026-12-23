@@ -224,6 +224,7 @@ def main():
     sub = parser.add_subparsers(dest="command", required=True)
     check = sub.add_parser("check", help="最新の安定版Releaseを確認")
     check.add_argument("--current-version", help="現在のファームウェア版（例: 0.1.0）")
+    check.add_argument("--device", action="store_true", help="USB接続中の機器から現在版を読み取る")
     sub.add_parser("device-info", help="USB接続中のkarimonoから機器情報を取得")
     download = sub.add_parser("download", help="対象リビジョン用UF2を取得してSHA-256を検証")
     download.add_argument("--hardware-revision", required=True, help="基板リビジョン（例: A）")
@@ -244,7 +245,18 @@ def main():
             print(f"通信プロトコル: {info['protocol']}")
             return 0
         if args.command == "check":
-            result = check_release(args.current_version)
+            current_version = args.current_version
+            device_info = None
+            if args.device:
+                if current_version:
+                    parser.error("--deviceと--current-versionは同時に指定できません")
+                device_info = read_device_info()
+                current_version = device_info["firmware_version"]
+                print(f"接続機器: {device_info['hardware_model']}")
+                print(f"現在のファームウェア: {current_version}")
+                if device_info["hardware_revision"] is None:
+                    print("基板リビジョン: 未確定（更新互換性は自動判定できません）")
+            result = check_release(current_version)
             print(f"状態: {result['state']}")
             print(f"最新ファームウェア: {result['version']}")
             print(f"対象基板: {result['hardware']['model']}")
