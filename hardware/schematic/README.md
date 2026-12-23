@@ -21,7 +21,7 @@ BOM: [9キー試作 暫定部品表](../9key-prototype-bom.csv)
 - U13: TPS22919DCKR（SC-70 6ピン）（Hallセンサー電源スイッチ）
 - GPIO2〜GPIO5: MUXアドレスS0〜S3
 - GPIO6: MUX_EN（LOW有効）
-- GPIO7: SENSOR_POWER_EN（HIGH給電）
+- GPIO8: SENSOR_PWR_EN（HIGH給電）
 - GPIO26/27/28: 各列MUX出力、ADC0/1/2
 - MUXアドレスとADC読み出しは順次処理。RP2040のADCを同時変換として扱わない。
 
