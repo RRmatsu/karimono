@@ -318,6 +318,101 @@ class KarimonoApp:
             self.status.set("Release情報を確認しました。")
         self.start_task("USB機器とGitHub Releaseを確認しています…", task, show)
 
+    def download_update(self):
+        info = self.last_device_info
+        result = self.last_release_result
+        if info is None or result is None:
+            messagebox.showwarning("先に確認してください", "接続機器の現在版と最新版を比較してください。")
+            return
+        if not result["compatible"] or not info["hardware_revision"]:
+            messagebox.showwarning(
+                "更新を停止しました",
+                "実機適合性または基板リビジョンが未確認です。安全のためUF2の取得・書き込みを停止します。"
+            )
+            return
+        if result["state"] != "更新あり":
+            messagebox.showinfo("更新不要", "接続機器はすでに最新バージョンです。")
+            return
+        destination = Path(tempfile.gettempdir()) / ("karimono_firmware_" + result["version"] + ".uf2")
+
+        def task():
+            return karimono_update.download_verified(destination, info["hardware_revision"])
+
+        def show(data):
+            version, path, digest = data
+            self.downloaded_update = {"version": version, "path": path, "sha256": digest}
+            self.update_text.set(
+                "取得・SHA-256検証完了：" + version + "\n"
+                + str(path) + "\nSHA-256：" + digest
+            )
+            self.status.set("UF2を取得し、SHA-256を照合しました。")
+
+        self.start_task("ReleaseからUF2を取得し、SHA-256を検証しています…", task, show)
+
+    def write_update(self):
+        update = self.downloaded_update
+        if update is None:
+            messagebox.showwarning("UF2未取得", "先に適合確認済みUF2をダウンロードしてください。")
+            return
+        drives = karimono_update.find_bootsel_drives()
+        if not drives:
+            messagebox.showwarning(
+                "BOOTSELドライブが見つかりません",
+                "BOOTSELボタンを押したままUSBを接続し、ボリューム名「RPI-RP2」のドライブが表示されてから再実行してください。"
+            )
+            return
+        if len(drives) != 1:
+            messagebox.showerror("書き込み先を特定できません", "RPI-RP2ドライブが複数見つかりました。1台だけ接続してください。")
+            return
+        drive = drives[0]
+        if not messagebox.askyesno(
+            "ファームウェアを書き込みます",
+            "書き込み先：" + drive + "\n"
+            + "ボリューム名：RPI-RP2\n"
+            + "ファームウェア：" + update["version"] + "\n\n"
+            + "SHA-256検証済みUF2を書き込みます。続行しますか？"
+        ):
+            return
+
+        def task():
+            return karimono_update.install_uf2_to_bootsel(
+                update["path"], drive, update["sha256"]
+            )
+
+        def show(destination):
+            self.update_text.set(
+                "BOOTSELドライブへの書き込み完了：" + str(destination)
+                + "\n機器が再起動したら通常USB接続に戻し、「更新後のバージョンを確認」を実行してください。"
+            )
+            self.status.set("UF2を書き込みました。再接続後のバージョン確認が必要です。")
+
+        self.start_task("RPI-RP2ドライブへUF2を書き込んでいます…", task, show)
+
+    def verify_update(self):
+        update = self.downloaded_update
+        if update is None:
+            messagebox.showwarning("更新情報がありません", "更新ファイルを取得してから実行してください。")
+            return
+
+        def task():
+            return karimono_update.read_device_info()
+
+        def show(info):
+            self.last_device_info = info
+            self.show_device(info)
+            expected = update["version"].lstrip("v")
+            if info["firmware_version"] != expected:
+                self.update_text.set(
+                    "更新後の版が一致しません。期待：" + expected
+                    + " / 実機：" + info["firmware_version"]
+                )
+                self.status.set("ファームウェアのバージョン確認に失敗しました。")
+                return
+            self.update_text.set("更新確認完了：" + info["firmware_version"])
+            self.status.set("更新後のファームウェアバージョンを確認しました。")
+
+        self.start_task("USB再接続後のファームウェア情報を確認しています…", task, show)
+
     def read_raw(self):
         key = self.selected_key()
         def show(value):
