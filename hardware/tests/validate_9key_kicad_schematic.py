@@ -16,7 +16,7 @@ for line_no, line in enumerate(text.splitlines(), 1):
         if quoted:
             if escaped:
                 escaped = False
-            elif ch == "\\\\":
+            elif ch == "\\":
                 escaped = True
             elif ch == '"':
                 quoted = False
