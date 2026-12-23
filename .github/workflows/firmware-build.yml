@@ -34,6 +34,8 @@ jobs:
         uses: actions/checkout@v4
       - name: MUX割当整合性テスト
         run: python3 firmware/tests/test_mux_mapping.py
+      - name: 9キー生ADCロガーの割当検証
+        run: python3 firmware/tests/test_9key_adc_mapping.py
       - name: センサーネットリスト検証
         run: python3 hardware/tests/validate_sensor_netlist.py
       - name: 9キー試作の割当・接続整合性検証
@@ -102,7 +104,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: karimono-rp2040-firmware
-          path: build/karimono_firmware.uf2
+          path: |
+            build/karimono_firmware.uf2
+            build/karimono_9key_adc_logger.uf2
           if-no-files-found: error
 
   kicad-validation:

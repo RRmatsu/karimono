@@ -53,3 +53,16 @@ pico_enable_stdio_usb(karimono_firmware 0)
 pico_enable_stdio_uart(karimono_firmware 0)
 pico_add_extra_outputs(karimono_firmware)
 
+
+# 9キー磁気干渉試験用。通常の47キーHIDファームウェアとは別UF2で出力する。
+add_executable(karimono_9key_adc_logger
+    src/diagnostic_9key_main.c
+)
+target_link_libraries(karimono_9key_adc_logger
+    pico_stdlib
+    hardware_adc
+    hardware_gpio
+)
+pico_enable_stdio_usb(karimono_9key_adc_logger 1)
+pico_enable_stdio_uart(karimono_9key_adc_logger 0)
+pico_add_extra_outputs(karimono_9key_adc_logger)

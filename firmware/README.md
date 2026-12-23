@@ -26,6 +26,10 @@ python tools/karimono_calibrate.py calibrate
 
 校正時は画面の指示に従い、各キーの解放位置と底打ち位置を採取します。各位置は9回読み取りの中央値を使用します。現行ファームウェアでは校正値はRAM上のみで、電源断で失われます。WindowsでHIDデバイスを開けない場合は、HIDアクセス権限・ドライバー・VID/PIDを確認してください。
 
+## 9キー磁気干渉試験用ロガー
+
+karimono_9key_adc_logger.uf2 は9キー試作ネットリスト専用のUSB CDCロガーです。USB CDC接続後にセンサー電源を投入し、key1〜key9の校正前ADC生値をCSVで出力します。通常の47キーHIDファームウェアとは別のUF2です。割当・使用方法・制約は firmware/9key-adc-logger.md を参照してください。
+
 ## 未実装・未検証
 - 校正値の保存・読み出しとユーザー向け校正手順
 - raw ADC値から校正値への初回登録インターフェース
