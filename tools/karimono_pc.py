@@ -173,7 +173,7 @@ class KarimonoApp:
         self.key_var = tk.StringVar(value="0")
         self.key_select = ttk.Combobox(
             selector, textvariable=self.key_var,
-            values=[str(i) for i in range(47)], state="readonly", width=8
+            values=KEY_SELECTOR_VALUES, state="readonly", width=28
         )
         self.key_select.pack(side="left")
         self.key_select.bind("<<ComboboxSelected>>", self.reset_capture)
@@ -320,8 +320,8 @@ class KarimonoApp:
     def selected_keymap_key(self):
         try:
             key = int(self.keymap_key_var.get().split(":", 1)[0])
-        except ValueError as exc:
-            raise RuntimeError("キーマップのキーIDを選択してください") from exc
+        except (ValueError, IndexError) as exc:
+            raise RuntimeError("キーマップのキーを選択してください") from exc
         if not 0 <= key < 47:
             raise RuntimeError("キーIDは0〜46で指定してください")
         return key
@@ -340,7 +340,7 @@ class KarimonoApp:
             self.keymap_usage_var.set(usage_name)
             self.keymap_modifier_var.set(modifier_name)
             self.keymap_status.set(
-                "キーID " + str(key) + "：HID usage 0x"
+                KEY_LABELS[key] + "（キーID " + str(key) + "）：HID usage 0x"
                 + format(entry["usage"], "02X") + "、修飾キー " + modifier_name
             )
         self.start_task(
@@ -355,7 +355,7 @@ class KarimonoApp:
         modifier = HID_MODIFIERS[self.keymap_modifier_var.get()]
         def show(_entry):
             self.keymap_status.set(
-                "キーID " + str(key) + " の割当を設定・読み戻し確認しました。Flash保存前のRAM設定です。"
+                KEY_LABELS[key] + "（キーID " + str(key) + "）の割当を設定・読み戻し確認しました。Flash保存前のRAM設定です。"
             )
         self.start_task(
             "キーマップを設定・照合しています…",
