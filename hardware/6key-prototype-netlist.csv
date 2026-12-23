@@ -56,3 +56,31 @@ U13,3 ON,SENSOR_PWR_EN,RP2040,GPIO8,TPS22919DCKR pin 3 active high
 U13,4 NC,NC,NC,NC,TPS22919DCKR pin 4 leave open
 U13,5 QOD,+3V3_SENSOR,U13,6 OUT,TPS22919DCKR pin 5 tied to pin 6 to enable internal output discharge
 U13,6 OUT,+3V3_SENSOR,POWER,+3V3_SENSOR,TPS22919DCKR switched sensor rail
+C1,1 ~,+3V3_SENSOR,POWER,+3V3_SENSOR,100nF Hall sensor local decoupling
+C1,2 ~,GND,POWER,GND,100nF Hall sensor local decoupling
+C2,1 ~,+3V3_SENSOR,POWER,+3V3_SENSOR,100nF Hall sensor local decoupling
+C2,2 ~,GND,POWER,GND,100nF Hall sensor local decoupling
+C3,1 ~,+3V3_SENSOR,POWER,+3V3_SENSOR,100nF Hall sensor local decoupling
+C3,2 ~,GND,POWER,GND,100nF Hall sensor local decoupling
+C4,1 ~,+3V3_SENSOR,POWER,+3V3_SENSOR,100nF Hall sensor local decoupling
+C4,2 ~,GND,POWER,GND,100nF Hall sensor local decoupling
+C5,1 ~,+3V3_SENSOR,POWER,+3V3_SENSOR,100nF Hall sensor local decoupling
+C5,2 ~,GND,POWER,GND,100nF Hall sensor local decoupling
+C6,1 ~,+3V3_SENSOR,POWER,+3V3_SENSOR,100nF Hall sensor local decoupling
+C6,2 ~,GND,POWER,GND,100nF Hall sensor local decoupling
+C7,1 ~,+3V3_SENSOR,POWER,+3V3_SENSOR,100nF Hall sensor local decoupling
+C7,2 ~,GND,POWER,GND,100nF Hall sensor local decoupling
+C8,1 ~,+3V3_SENSOR,POWER,+3V3_SENSOR,100nF Hall sensor local decoupling
+C8,2 ~,GND,POWER,GND,100nF Hall sensor local decoupling
+C9,1 ~,+3V3_SENSOR,POWER,+3V3_SENSOR,100nF Hall sensor local decoupling
+C9,2 ~,GND,POWER,GND,100nF Hall sensor local decoupling
+C10,1 ~,+3V3,POWER,+3V3,100nF MUX local decoupling
+C10,2 ~,GND,POWER,GND,100nF MUX local decoupling
+C11,1 ~,+3V3,POWER,+3V3,100nF MUX local decoupling
+C11,2 ~,GND,POWER,GND,100nF MUX local decoupling
+C12,1 ~,+3V3,POWER,+3V3,100nF MUX local decoupling
+C12,2 ~,GND,POWER,GND,100nF MUX local decoupling
+C13,1 ~,+3V3,POWER,+3V3,1uF TPS22919 input capacitor near pin1
+C13,2 ~,GND,POWER,GND,1uF TPS22919 input capacitor near pin1
+R1,1 ~,+3V3,POWER,+3V3,10k MUX_EN default pull-up
+R1,2 ~,MUX_EN,RP2040,GPIO6,10k MUX_EN default pull-up
