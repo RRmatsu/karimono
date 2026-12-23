@@ -46,6 +46,8 @@ jobs:
         run: python3 hardware/tests/validate_9key_prototype_symbol_pin_map.py
       - name: KiCadシンボルライブラリ検証
         run: python3 hardware/tests/validate_9key_kicad_symbol_library.py
+      - name: 9キー統合KiCad回路図構造検証
+        run: python3 hardware/tests/validate_9key_kicad_schematic.py
       - name: BOMと接続表の部品番号検証
         run: python3 hardware/tests/validate_bom_connection_refs.py
       - name: HallセンサーのTI注文型番検証
