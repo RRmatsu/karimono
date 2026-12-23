@@ -195,11 +195,13 @@ C58についても、10µF・25V・0805という定格だけでは5V印加時の
 - TDK公式特性資料にDCバイアス曲線が掲載されている。5V時の容量変化は曲線からの読み取りが必要であり、今回の文書では正確な実効容量値を断定しない。
 - 0805の10µF/25V候補より大きい1210サイズを許容できる場合の比較候補とする。
 
-### C59 出力側候補
-- TDK C3225X7R1C226M250AC
-- 22µF、16V、X7R、±20%、1210（3225）、3.2×2.5×2.5mm、製品ステータス量産。
-- TDK公式特性資料のDCバイアス曲線では3V付近で容量低下がほぼ見られず、代表曲線読み取りでは約+2%付近。ただし曲線は代表特性であり保証最小値ではない。
-- 公称容量許容差が±20%であるため、温度・個体差・DCバイアスを合わせた最悪条件の実効容量確認が必要。TIのLC安定性表の許容変動を満たすと確定したわけではない。
+### C59 出力側候補（候補を更新）
+- 第一候補: Murata GCM32ER71C226KE19L
+- 22µF、16V、X7R、±10%、1210（3225）。Murata公式SimSurfingの部品一覧でIn Productionとして掲載。
+- Murata公式の部品一覧は22µF/16V/X7R/±10%/1210を確認できるが、3.3V印加時の実効容量を示す曲線値は今回まだ取得・確定できていない。DCバイアス後容量と正式承認仕様書を確認するまで未確定。
+- TDK C3225X7R1C226K250ACも22µF/16V/X7R/±10%だが、TDK公式製品ページはProduction (NRND)とし、新規設計非推奨・推奨代替は±20%品と明記しているため、新規設計の第一候補から除外。
+- 既存のTDK C3225X7R1C226M250AC（±20%）は比較記録として残すが、BOMの優先候補からは外す。
+- いずれも公称許容差だけでTI LC安定性への適合は証明できない。温度・個体差・DCバイアス後容量を確認する。
 
 ### 選定上の注意
 - TDK公式の製品情報では両候補とも量産ステータス。旧C3225X7R1C106K200AB（10µF/16V）は新規設計非推奨（NRND）で代替品案内があるため、C58候補に採用しない。
@@ -209,6 +211,9 @@ C58についても、10µF・25V・0805という定格だけでは5V印加時の
 参照資料:
 - TDK C3225X7R1E106K250AC製品情報（量産、10µF/25V/X7R/±10%）: https://product.tdk.com/ja/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
 - TDK C3225X7R1E106K250AC特性資料（DCバイアス曲線）: https://product.tdk.com/en/system/files/dam/doc/product/capacitor/ceramic/mlcc/charasheet/c3225x7r1e106k250ac.pdf
+- Murata GCM32ER71C226KE19シリーズ公式部品一覧（22µF/16V/X7R/±10%、生産中）: https://www.murata.com/-/media/webrenewal/tool/library/common-pdf/dynamic-model/component-list-d-mlcc-2608.ashx
+- Murata GCM32ER71C226KE19L製品仕様資料（正式承認仕様は発注前に取得）: https://www.murata.com/en-sg/api/pdfdownloadapi?cate=luCeramicCapacitorsSMD&partno=GCM32ER71C226KE19%23
+- TDK C3225X7R1C226K250AC製品情報（22µF/16V/X7R/±10%、Production NRND）: https://product.tdk.com/ja/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1C226K250AC
 - TDK C3225X7R1C226M250AC製品情報（量産、22µF/16V/X7R/±20%）: https://product.tdk.com/ja/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1C226M250AC
 - TDK C3225X7R1C226M250AC特性資料（DCバイアス曲線）: https://product.tdk.com/info/en/documents/chara_sheet/c3225x7r1c226m250ac.pdf
 - TDK C3225X7R1C106K200AB製品情報（NRNDと代替品案内）: https://product.tdk.com/ja/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1C106K200AB
