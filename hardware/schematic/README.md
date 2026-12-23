@@ -2,9 +2,13 @@
 
 ## 6キー統合検証基板（次に作成する設計対象）
 
-設計仕様: [6キー統合検証基板 設計仕様 v0.1](../6key-integrated-prototype-spec.md)
+設計仕様: [6キー統合検証基板 設計仕様 v0.1](../6key-integrated-prototype-spec.md)  
+キー/MUX割当: [6キー試作キー・MUX割当](../6key-prototype-key-mux-assignment.csv)  
+接続表: [6キー試作ネットリスト](../6key-prototype-netlist.csv)
 
-次に作成するKiCad成果物は、1キー単体回路ではなく、6個のHallセンサー・3個のCD74HC4067・3系統ADC・センサー電源制御を含む統合回路図とPCBです。設計仕様に記載した6キー割当と検証項目を回路図・ネットリスト・BOMへ反映します。現時点ではKiCad回路図/PCBの完成やERC/DRC合格を意味しません。
+6キーは47キー配置のQ/W/E/R/T/Yを横一列に採用し、現行47キー割当のMUX1/2/3のCH4・CH5をそのまま使います。S0-S3とENは3個のMUXで共通、各MUX出力はRP2040 GPIO26/27/28へ接続します。RP2040のADC変換器は共用のため、3系統は順次変換します。
+
+次に作成するKiCad成果物は、6個のHallセンサー・3個のCD74HC4067・3系統ADC・センサー電源制御を含む統合回路図とPCBです。現時点ではKiCad回路図/PCBの完成やERC/DRC合格を意味しません。
 
 ## RP2040コア参考回路
 
