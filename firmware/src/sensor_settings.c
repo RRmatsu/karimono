@@ -194,7 +194,6 @@ bool sensor_settings_save(void) {
     }
     record.crc32 = crc32_compute(
         (const uint8_t *)&record, offsetof(settings_record_t, crc32));
-    record.padding = 0xFFu;
 
     /* 直前の正常スロットを残したまま、もう一方へ書き込む。 */
     const uint32_t target_offset = has_previous
