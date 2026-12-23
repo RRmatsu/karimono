@@ -116,6 +116,7 @@ jobs:
           kicad-cli version
           kicad-cli sch export netlist --format kicadxml -o /tmp/karimono-9key.net hardware/schematic/karimono-9key-sensor-mux.kicad_sch
           test -s /tmp/karimono-9key.net
+          python3 hardware/tests/validate_9key_kicad_netlist.py /tmp/karimono-9key.net
       - name: KiCad ERCレポート取得（初回確認）
         run: |
           kicad-cli sch erc --severity-all --output /tmp/karimono-9key-erc.rpt hardware/schematic/karimono-9key-sensor-mux.kicad_sch
