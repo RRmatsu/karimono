@@ -46,6 +46,10 @@ jobs:
           /tmp/test_sensor_calibration
           cc -std=c11 -Wall -Wextra -Werror -Ifirmware/include firmware/src/keymap.c firmware/tests/test_keymap.c -o /tmp/test_keymap
           /tmp/test_keymap
+      - name: Flash校正保存・復元テスト
+        run: |
+          cc -std=c11 -Wall -Wextra -Werror -Ifirmware/tests/fakes -Ifirmware/include firmware/src/sensor_calibration.c firmware/src/sensor_settings.c firmware/tests/test_sensor_settings.c -o /tmp/test_sensor_settings
+          /tmp/test_sensor_settings
 
   rp2040:
     runs-on: ubuntu-latest
