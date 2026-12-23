@@ -12,8 +12,8 @@ int main(void) {
     sensor_power_init();  /* GPIO8 pulldownでもハードウェアOFFを保証 */
     sensor_scan_init();   /* MUX_ENは無効状態で待機 */
     sensor_calibration_reset();
-    (void)sensor_settings_load(); /* 保存済み校正値があれば起動時に復元 */
     rt_engine_init();
+    (void)sensor_settings_load(); /* 保存済み校正値とRT設定があれば起動時に復元 */
     usb_hid_init();
 
     sensor_frame_t frame = {0};
