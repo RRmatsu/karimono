@@ -83,3 +83,17 @@ BOM: [9キー試作 暫定部品表](../9key-prototype-bom.csv)
 6. 試作基板で磁気干渉・電源・MUX整定時間・ADC取得条件を測定する。
 
 参考回路をそのままkarimonoの製造用回路図として使用しないこと。
+
+
+### Picoモジュールとの物理接続（2026-12-23追記）
+
+既存の `karimono-9key-sensor-mux.kicad_sch` のJ1は、Pico実物の40ピンコネクタではなく、11信号の論理インターフェースです。Picoへ実装する場合の物理ピン対応表を [9key-pico-physical-pin-map.csv](./9key-pico-physical-pin-map.csv) に追加しました。接続レビューは [9key-pico-integration-review.md](./9key-pico-integration-review.md) を参照してください。
+
+- GP2/3/4/5 = Pico物理4/5/6/7
+- GP6 = Pico物理9（MUX_EN）
+- GP8 = Pico物理11（SENSOR_PWR_EN）
+- GP26/27/28 = Pico物理31/32/34（ADC0/1/2）
+- 3V3(OUT) = Pico物理36
+- USBデータ接続はPico基板上のMicro-USBコネクタを使用する。キャリア基板にUSB-Cを追加する設計ではありません。
+
+Pico物理ピン表はCIで自動検証します。ただし、今回のピン対応表追加は既存KiCad回路図のJ1を物理40ピンコネクタに置換したことを意味しません。KiCad上の実コネクタ置換、回路図ネット接続、ERC再実行、PCB配置・配線・DRCは未完了です。
