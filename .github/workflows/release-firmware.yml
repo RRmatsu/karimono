@@ -26,6 +26,10 @@ jobs:
         run: python3 firmware/tests/test_keymap_layout.py
       - name: USB電源シーケンステスト
         run: python3 firmware/tests/test_usb_power_sequence.py
+      - name: PCツール構文検査
+        run: python3 -m py_compile tools/karimono_update.py tools/karimono_pc.py tools/karimono_calibrate.py
+      - name: PC更新ツール安全性テスト
+        run: python3 tools/tests/test_karimono_update.py
       - name: C言語単体テスト
         run: |
           cc -std=c11 -Wall -Wextra -Werror -Ifirmware/include firmware/src/rt_engine.c firmware/tests/test_rt_engine.c -o /tmp/test_rt_engine
@@ -34,6 +38,8 @@ jobs:
           /tmp/test_sensor_calibration
           cc -std=c11 -Wall -Wextra -Werror -Ifirmware/include firmware/src/keymap.c firmware/tests/test_keymap.c -o /tmp/test_keymap
           /tmp/test_keymap
+          cc -std=c11 -Wall -Wextra -Werror -Ifirmware/tests/fakes -Ifirmware/include firmware/src/sensor_calibration.c firmware/src/sensor_settings.c firmware/tests/test_sensor_settings.c -o /tmp/test_sensor_settings
+          /tmp/test_sensor_settings
 
   build-and-release:
     name: UF2ビルドとRelease公開
@@ -57,7 +63,7 @@ jobs:
       - name: RP2040 UF2ビルド
         run: |
           export PICO_SDK_PATH="$RUNNER_TEMP/pico-sdk"
-          cmake -S firmware -B build -DPICO_SDK_PATH="$PICO_SDK_PATH" -DPICO_BOARD=pico
+          cmake -S firmware -B build -DPICO_SDK_PATH="$PICO_SDK_PATH" -DPICO_BOARD=karimono
           cmake --build build --parallel
 
       - name: UF2とチェックサム・マニフェストを作成
