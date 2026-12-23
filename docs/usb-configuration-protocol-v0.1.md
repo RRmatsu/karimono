@@ -39,7 +39,9 @@ PC側ツールからセンサー診断、47キー校正、Rapid Trigger設定、
 | 0x07 | GET_STATUS | なし | value1=校正済みキー数、value2=センサー電源状態、value3=firmware status flags |
 | 0x08 | GET_RT_CONFIG | key_id | value1=作動点、value2=固定リセット点、value3=Rapid Trigger幅、offset 10 bit0=有効 |
 | 0x09 | SET_RT_CONFIG | key_id、value1=作動点、value2=固定リセット点、value3=Rapid Trigger幅、offset 10 bit0=有効 |
-| 0x0A | ENTER_BOOTSEL | なし | RP2040 ROM BOOTSELへの移行要求。PCは要求送信後、RPI-RP2ドライブの出現を待つ。\n| 0x0B | GET_KEYMAP | key_id | offset 4のusage、offset 6のmodifierを返す（各1 byte、上位byteは0）\n| 0x0C | SET_KEYMAP | key_id、offset 4のusage、offset 6のmodifier | 設定を反映し、PCはGET_KEYMAPで読み戻し照合する
+| 0x0A | ENTER_BOOTSEL | なし | RP2040 ROM BOOTSELへの移行要求。PCは要求送信後、RPI-RP2ドライブの出現を待つ。
+| 0x0B | GET_KEYMAP | key_id | offset 4のusage、offset 6のmodifierを返す（各1 byte、上位byteは0）
+| 0x0C | SET_KEYMAP | key_id、offset 4のusage、offset 6のmodifier | 設定を反映し、PCはGET_KEYMAPで読み戻し照合する
 
 ### GET_INFO 機器情報拡張（Little-endian uint16）
 
