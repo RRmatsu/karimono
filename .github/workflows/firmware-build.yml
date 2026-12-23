@@ -121,6 +121,8 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y kicad
+      - name: Pico標準フットプリント存在確認
+        run: test -f /usr/share/kicad/footprints/Module.pretty/RaspberryPi_Pico_Common_THT.kicad_mod
       - name: 回路図のKiCad読込・ネットリスト出力
         run: |
           kicad-cli version
