@@ -41,5 +41,6 @@ assert pin_numbers("DRV5055A3QDBZR") == {"1", "2", "3"}
 assert pin_numbers("CD74HC4067M96") == {str(i) for i in range(1, 25)}
 assert pin_numbers("TPS22919DCKR") == {str(i) for i in range(1, 7)}
 assert pin_numbers("C") == {"1", "2"}
+assert pin_numbers("RP2040_IO") == {str(i) for i in range(1, 12)}
 assert "Package_SO:SOIC-24" not in symbol_block("CD74HC4067M96")  # 未照合フットプリントを仮割当しない
 print("9キー試作KiCadシンボルライブラリ検証: PASS")
