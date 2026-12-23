@@ -7,9 +7,11 @@ BOOTSELへの移行やUF2書き込みはまだ自動化しません。
 """
 
 import argparse
+import ctypes
 import hashlib
 import json
 import re
+import shutil
 import sys
 import urllib.error
 import urllib.request
@@ -75,7 +77,7 @@ def decode_device_info(data):
         ),
         "hardware_model": "karimono-rp2040" if model_code == 1 else f"不明（0x{model_code:04X}）",
         "hardware_model_code": model_code,
-        "hardware_revision": None if revision_code == 0 else str(revision_code),
+        "hardware_revision": (chr(64 + revision_code) if 1 <= revision_code <= 26 else None),
         "hardware_revision_code": revision_code,
         "vid": _read_u16(data, 20),
         "pid": _read_u16(data, 22),
@@ -217,6 +219,73 @@ def download_verified(output_path, hardware_revision):
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_bytes(data)
     return version, destination, actual
+
+
+
+def find_bootsel_drives():
+    """WindowsでボリュームラベルがRPI-RP2のドライブだけを返す。"""
+    if sys.platform != "win32":
+        return []
+    kernel32 = ctypes.windll.kernel32
+    mask = kernel32.GetLogicalDrives()
+    drives = []
+    for index in range(26):
+        if not (mask & (1 << index)):
+            continue
+        root = chr(65 + index) + ":\\"
+        label = ctypes.create_unicode_buffer(261)
+        filesystem = ctypes.create_unicode_buffer(261)
+        serial = ctypes.c_ulong()
+        maximum_component = ctypes.c_ulong()
+        flags = ctypes.c_ulong()
+        ok = kernel32.GetVolumeInformationW(
+            root, label, len(label), ctypes.byref(serial),
+            ctypes.byref(maximum_component), ctypes.byref(flags),
+            filesystem, len(filesystem)
+        )
+        if ok and label.value.upper() == "RPI-RP2":
+            drives.append(root)
+    return drives
+
+
+def get_volume_label(drive_root):
+    """指定ドライブの現在のボリュームラベルを取得する。"""
+    if sys.platform != "win32":
+        raise UpdateError("BOOTSEL書き込みはWindows版PCツールでのみ利用できます")
+    label = ctypes.create_unicode_buffer(261)
+    filesystem = ctypes.create_unicode_buffer(261)
+    serial = ctypes.c_ulong()
+    maximum_component = ctypes.c_ulong()
+    flags = ctypes.c_ulong()
+    ok = ctypes.windll.kernel32.GetVolumeInformationW(
+        str(drive_root), label, len(label), ctypes.byref(serial),
+        ctypes.byref(maximum_component), ctypes.byref(flags),
+        filesystem, len(filesystem)
+    )
+    if not ok:
+        raise UpdateError("BOOTSELドライブの情報を取得できません")
+    return label.value
+
+
+def install_uf2_to_bootsel(uf2_path, drive_root, expected_sha256):
+    """RPI-RP2と確認できたドライブへ、検証済みUF2だけを書き込む。"""
+    source = Path(uf2_path)
+    if source.suffix.lower() != ".uf2" or not source.is_file():
+        raise UpdateError("書き込み対象のUF2ファイルがありません")
+    actual = hashlib.sha256(source.read_bytes()).hexdigest()
+    if actual.lower() != expected_sha256.lower():
+        raise UpdateError("書き込み前のSHA-256が一致しません")
+    if get_volume_label(drive_root).upper() != "RPI-RP2":
+        raise UpdateError("書き込み先のボリューム名がRPI-RP2ではありません")
+    destination = Path(drive_root) / source.name
+    try:
+        shutil.copyfile(source, destination)
+    except OSError as exc:
+        raise UpdateError("BOOTSELドライブへの書き込みに失敗しました: " + str(exc)) from exc
+    written_hash = hashlib.sha256(destination.read_bytes()).hexdigest()
+    if written_hash.lower() != expected_sha256.lower():
+        raise UpdateError("書き込み後のSHA-256が一致しません")
+    return destination
 
 
 def main():
