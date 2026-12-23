@@ -7,11 +7,12 @@ endif()
 if(NOT PICO_SDK_PATH)
     message(FATAL_ERROR "PICO_SDK_PATHを指定してください")
 endif()
+set(PICO_BOARD_HEADER_DIRS ${CMAKE_CURRENT_LIST_DIR}/boards)
 include(${PICO_SDK_PATH}/external/pico_sdk_import.cmake)
 
 # Pico SDK 2.1.1のリンカー領域をFlash末尾8KiB分だけ縮小する。
 # ボードヘッダー由来のPICO_FLASH_SIZE_BYTES（Flash APIの物理容量）は変更しない。
-set(PICO_FLASH_SIZE_BYTES "2 * 1024 * 1024 - 2 * 4096")
+set(PICO_FLASH_SIZE_BYTES "16 * 1024 * 1024 - 2 * 4096")
 
 project(karimono_firmware VERSION 0.1.0 LANGUAGES C CXX ASM)
 set(CMAKE_C_STANDARD 11)
