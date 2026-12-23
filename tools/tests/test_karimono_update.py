@@ -2,6 +2,7 @@
 """Release更新ツールの安全条件テスト。"""
 
 import hashlib
+import json
 import sys
 import tempfile
 import unittest
@@ -21,6 +22,7 @@ from karimono_update import (
     install_uf2_to_bootsel,
     request_bootsel,
     wait_for_bootsel_drive,
+    load_latest_release,
 )
 
 
@@ -184,6 +186,27 @@ class UpdateToolTests(unittest.TestCase):
         with patch("karimono_update.find_bootsel_drives", return_value=["D:" + "\\", "E:" + "\\"]):
             with self.assertRaisesRegex(UpdateError, "複数"):
                 wait_for_bootsel_drive(timeout=0.1)
+
+    def test_rejects_manifest_release_tag_mismatch(self):
+        manifest, _, _ = self.manifest()
+        release = {
+            "draft": False,
+            "prerelease": False,
+            "tag_name": "v9.9.9",
+            "assets": [{
+                "name": "manifest.json",
+                "browser_download_url": "https://example.invalid/manifest.json",
+            }],
+        }
+        responses = [json.dumps(release).encode(), json.dumps(manifest).encode()]
+        with patch("karimono_update.http_get", side_effect=responses):
+            with self.assertRaisesRegex(UpdateError, "タグとマニフェスト"):
+                load_latest_release()
+
+    def test_rejects_invalid_hardware_revision_range(self):
+        manifest, assets, _ = self.manifest(revision_min="AA")
+        with self.assertRaisesRegex(UpdateError, "リビジョン形式"):
+            validate_manifest(manifest, assets)
 
     def test_version_comparison_values(self):
         self.assertEqual(parse_version("v1.2.3"), (1, 2, 3))
