@@ -26,9 +26,16 @@ BOM: [9キー試作 暫定部品表](../9key-prototype-bom.csv)
 - GPIO26/27/28: 各列MUX出力、ADC0/1/2
 - MUXアドレスとADC読み出しは順次処理。RP2040のADCを同時変換として扱わない。
 
+### 9キー統合回路図
+
+- 回路図: [`karimono-9key-sensor-mux.kicad_sch`](./karimono-9key-sensor-mux.kicad_sch)
+- ローカルシンボル: [`karimono_9key.kicad_sym`](./karimono_9key.kicad_sym)
+- 9個のHallセンサー、3個のMUX、センサー電源スイッチ、デカップリング、MUX_ENプルアップを配置。
+- KiCadのシンボル端子番号に対応するラベルを配置し、未使用MUX入力は未接続指定。
+
 ### 現在の完成状態
 
-GPIO割当、電源制御方針、MUX接続、ADCスキャン順序を文書・CSVに落とし込みました。ただし、KiCadの9キー統合回路図およびPCBはまだ作成中です。ERC/DRC、フットプリント照合、Gerber出力は未実施であり、製造用データとして使用しないでください。
+GPIO割当、電源制御方針、MUX接続、ADCスキャン順序を文書・CSVに落とし込み、9キー統合回路図ファイルを作成しました。S式構造検証を追加しましたが、KiCad本体での読込確認・ERC、PCB DRC、フットプリント照合、Gerber出力は未実施であり、製造用データとして使用しないでください。
 
 センサー中心座標は磁石・KS-20U最新版図面との照合まで未確定です。センサーをキー中心直下と仮定した製造配置は行いません。
 
