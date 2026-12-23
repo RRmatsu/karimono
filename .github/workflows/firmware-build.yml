@@ -100,3 +100,19 @@ jobs:
           name: karimono-rp2040-firmware
           path: build/karimono_firmware.uf2
           if-no-files-found: error
+
+  kicad-validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: ソース取得
+        uses: actions/checkout@v4
+      - name: KiCad CLI導入
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y kicad
+      - name: 回路図のKiCad読込・ネットリスト出力
+        run: |
+          kicad-cli version
+          kicad-cli sch export netlist --format kicadxml -o /tmp/karimono-9key.net hardware/schematic/karimono-9key-sensor-mux.kicad_sch
+          test -s /tmp/karimono-9key.net
