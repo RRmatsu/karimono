@@ -813,7 +813,7 @@
   (on_board yes)
   (property "Reference" "R" (at 0 3.81 0) (effects (font (size 1.27 1.27))))
   (property "Value" "R" (at 0 -3.81 0) (effects (font (size 1.27 1.27))))
-  (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Footprint" "Module:RaspberryPi_Pico_Common_THT" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (symbol "R_0_1"
     (rectangle (start -2.54 2.54) (end 2.54 -2.54) (stroke (width 0.254) (type default)) (fill (type background))))
   (symbol "R_1_1"
