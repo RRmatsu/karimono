@@ -39,11 +39,11 @@ CD74HC4067のENはアクティブLOW。GPIO6=HIGHで全MUXを無効、GPIO6=LOW�
 
 ## 4. センサー電源制御
 
-U13 TPS22919DCKRを3.3V入力とSENSOR_3V3出力の間に置き、pin1 INへ3V3、pin2 GND、pin3 ONへGPIO7、pin6 OUTをSENSOR_3V3へ接続する。pin4 NCは開放、pin5 QODはpin6 OUTへ接続して内蔵放電抵抗を有効にする。ON=HIGHでセンサー給電、LOWで停止。IC内蔵Smart Pull Downを持つが、起動時のGPIO状態を含めてOFF既定を確認する。
+U13 TPS22919DCKRを3.3V入力とSENSOR_3V3出力の間に置き、pin1 INへ3V3、pin2 GND、pin3 ONへGPIO8、pin6 OUTをSENSOR_3V3へ接続する。pin4 NCは開放、pin5 QODはpin6 OUTへ接続して内蔵放電抵抗を有効にする。ON=HIGHでセンサー給電、LOWで停止。IC内蔵Smart Pull Downを持つが、起動時のGPIO状態を含めてOFF既定を確認する。
 
 電源投入シーケンス:
 1. GPIO6をHIGHにしてMUXを無効化。
-2. GPIO7をHIGHにしてSENSOR_3V3を投入。
+2. GPIO8をHIGHにしてSENSOR_3V3を投入。
 3. センサー出力と電源レールの整定を待つ。
 4. GPIO2〜GPIO5でCHアドレスを設定。
 5. GPIO6をLOWにしてMUXを有効化。
@@ -51,7 +51,7 @@ U13 TPS22919DCKRを3.3V入力とSENSOR_3V3出力の間に置き、pin1 INへ3V3�
 
 電源停止シーケンス:
 1. GPIO6をHIGHにしてMUXを無効化。
-2. GPIO7をLOWにしてセンサー電源を停止。
+2. GPIO8をLOWにしてセンサー電源を停止。
 
 TPS22919DCKRはSC-70 6ピン品であり、DBV/SOT-23品として扱わない。TIデータシートの端子は1=IN、2=GND、3=ON、4=NC、5=QOD、6=OUT。QODをOUTへ接続すると内蔵放電抵抗が有効になる。入力/出力コンデンサ、立上り時間、突入電流、出力放電特性は最新版データシートと実装条件で確認する。センサー出力から無給電MUX入力への逆給電が発生しないことも実測確認する。
 
