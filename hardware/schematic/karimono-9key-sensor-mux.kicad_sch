@@ -921,7 +921,7 @@
 		(instances (project "karimono-9key-sensor-mux" (path "/8b23d3f1-5f8e-4a18-9c22-000000000101/8b23d3f1-5f8e-4a18-9c22-000000000102" (reference "U1") (unit 1))))
 	)
 (symbol
-		(lib_id "DRV5055A3QDBZR")
+		(lib_id "karimono_9key:DRV5055A3QDBZR")
 		(at 88.9 55.88 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -987,7 +987,7 @@
 		(instances (project "karimono-9key-sensor-mux" (path "/8b23d3f1-5f8e-4a18-9c22-000000000101/8b23d3f1-5f8e-4a18-9c22-000000000102" (reference "U2") (unit 1))))
 	)
 (symbol
-		(lib_id "DRV5055A3QDBZR")
+		(lib_id "karimono_9key:DRV5055A3QDBZR")
 		(at 127 55.88 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -1053,7 +1053,7 @@
 		(instances (project "karimono-9key-sensor-mux" (path "/8b23d3f1-5f8e-4a18-9c22-000000000101/8b23d3f1-5f8e-4a18-9c22-000000000102" (reference "U3") (unit 1))))
 	)
 (symbol
-		(lib_id "DRV5055A3QDBZR")
+		(lib_id "karimono_9key:DRV5055A3QDBZR")
 		(at 50.8 100.33 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -1119,7 +1119,7 @@
 		(instances (project "karimono-9key-sensor-mux" (path "/8b23d3f1-5f8e-4a18-9c22-000000000101/8b23d3f1-5f8e-4a18-9c22-000000000102" (reference "U4") (unit 1))))
 	)
 (symbol
-		(lib_id "DRV5055A3QDBZR")
+		(lib_id "karimono_9key:DRV5055A3QDBZR")
 		(at 88.9 100.33 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -1185,7 +1185,7 @@
 		(instances (project "karimono-9key-sensor-mux" (path "/8b23d3f1-5f8e-4a18-9c22-000000000101/8b23d3f1-5f8e-4a18-9c22-000000000102" (reference "U5") (unit 1))))
 	)
 (symbol
-		(lib_id "DRV5055A3QDBZR")
+		(lib_id "karimono_9key:DRV5055A3QDBZR")
 		(at 127 100.33 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -1251,7 +1251,7 @@
 		(instances (project "karimono-9key-sensor-mux" (path "/8b23d3f1-5f8e-4a18-9c22-000000000101/8b23d3f1-5f8e-4a18-9c22-000000000102" (reference "U6") (unit 1))))
 	)
 (symbol
-		(lib_id "DRV5055A3QDBZR")
+		(lib_id "karimono_9key:DRV5055A3QDBZR")
 		(at 50.8 144.78 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -1317,7 +1317,7 @@
 		(instances (project "karimono-9key-sensor-mux" (path "/8b23d3f1-5f8e-4a18-9c22-000000000101/8b23d3f1-5f8e-4a18-9c22-000000000102" (reference "U7") (unit 1))))
 	)
 (symbol
-		(lib_id "DRV5055A3QDBZR")
+		(lib_id "karimono_9key:DRV5055A3QDBZR")
 		(at 88.9 144.78 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -1383,7 +1383,7 @@
 		(instances (project "karimono-9key-sensor-mux" (path "/8b23d3f1-5f8e-4a18-9c22-000000000101/8b23d3f1-5f8e-4a18-9c22-000000000102" (reference "U8") (unit 1))))
 	)
 (symbol
-		(lib_id "DRV5055A3QDBZR")
+		(lib_id "karimono_9key:DRV5055A3QDBZR")
 		(at 127 144.78 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -1579,7 +1579,7 @@
 		(instances (project "karimono-9key-sensor-mux" (path "/8b23d3f1-5f8e-4a18-9c22-000000000101/8b23d3f1-5f8e-4a18-9c22-000000000102" (reference "U10") (unit 1))))
 	)
 (symbol
-		(lib_id "CD74HC4067M96")
+		(lib_id "karimono_9key:CD74HC4067M96")
 		(at 210.82 120.65 180)
 		(unit 1)
 		(exclude_from_sim no)
@@ -1709,7 +1709,7 @@
 		(instances (project "karimono-9key-sensor-mux" (path "/8b23d3f1-5f8e-4a18-9c22-000000000101/8b23d3f1-5f8e-4a18-9c22-000000000102" (reference "U11") (unit 1))))
 	)
 (symbol
-		(lib_id "CD74HC4067M96")
+		(lib_id "karimono_9key:CD74HC4067M96")
 		(at 210.82 175.26 180)
 		(unit 1)
 		(exclude_from_sim no)
@@ -1918,7 +1918,7 @@
 		(instances (project "karimono-9key-sensor-mux" (path "/8b23d3f1-5f8e-4a18-9c22-000000000101/8b23d3f1-5f8e-4a18-9c22-000000000102" (reference "C1") (unit 1))))
 	)
 (symbol
-		(lib_id "C")
+		(lib_id "karimono_9key:C")
 		(at 69.85 234.95 0)
 		(mirror x)
 		(unit 1)
@@ -1979,7 +1979,7 @@
 		(instances (project "karimono-9key-sensor-mux" (path "/8b23d3f1-5f8e-4a18-9c22-000000000101/8b23d3f1-5f8e-4a18-9c22-000000000102" (reference "C2") (unit 1))))
 	)
 (symbol
-		(lib_id "C")
+		(lib_id "karimono_9key:C")
 		(at 93.97999999999999 234.95 0)
 		(mirror x)
 		(unit 1)
@@ -2040,7 +2040,7 @@
 		(instances (project "karimono-9key-sensor-mux" (path "/8b23d3f1-5f8e-4a18-9c22-000000000101/8b23d3f1-5f8e-4a18-9c22-000000000102" (reference "C3") (unit 1))))
 	)
 (symbol
-		(lib_id "C")
+		(lib_id "karimono_9key:C")
 		(at 118.11 234.95 0)
 		(mirror x)
 		(unit 1)
@@ -2101,7 +2101,7 @@
 		(instances (project "karimono-9key-sensor-mux" (path "/8b23d3f1-5f8e-4a18-9c22-000000000101/8b23d3f1-5f8e-4a18-9c22-000000000102" (reference "C4") (unit 1))))
 	)
 (symbol
-		(lib_id "C")
+		(lib_id "karimono_9key:C")
 		(at 142.24 234.95 0)
 		(mirror x)
 		(unit 1)
@@ -2162,7 +2162,7 @@
 		(instances (project "karimono-9key-sensor-mux" (path "/8b23d3f1-5f8e-4a18-9c22-000000000101/8b23d3f1-5f8e-4a18-9c22-000000000102" (reference "C5") (unit 1))))
 	)
 (symbol
-		(lib_id "C")
+		(lib_id "karimono_9key:C")
 		(at 166.37 234.95 0)
 		(mirror x)
 		(unit 1)
@@ -2223,7 +2223,7 @@
 		(instances (project "karimono-9key-sensor-mux" (path "/8b23d3f1-5f8e-4a18-9c22-000000000101/8b23d3f1-5f8e-4a18-9c22-000000000102" (reference "C6") (unit 1))))
 	)
 (symbol
-		(lib_id "C")
+		(lib_id "karimono_9key:C")
 		(at 190.5 234.95 0)
 		(mirror x)
 		(unit 1)
@@ -2284,7 +2284,7 @@
 		(instances (project "karimono-9key-sensor-mux" (path "/8b23d3f1-5f8e-4a18-9c22-000000000101/8b23d3f1-5f8e-4a18-9c22-000000000102" (reference "C7") (unit 1))))
 	)
 (symbol
-		(lib_id "C")
+		(lib_id "karimono_9key:C")
 		(at 45.72 254 0)
 		(mirror x)
 		(unit 1)
@@ -2345,7 +2345,7 @@
 		(instances (project "karimono-9key-sensor-mux" (path "/8b23d3f1-5f8e-4a18-9c22-000000000101/8b23d3f1-5f8e-4a18-9c22-000000000102" (reference "C8") (unit 1))))
 	)
 (symbol
-		(lib_id "C")
+		(lib_id "karimono_9key:C")
 		(at 69.85 254 0)
 		(mirror x)
 		(unit 1)
@@ -2406,7 +2406,7 @@
 		(instances (project "karimono-9key-sensor-mux" (path "/8b23d3f1-5f8e-4a18-9c22-000000000101/8b23d3f1-5f8e-4a18-9c22-000000000102" (reference "C9") (unit 1))))
 	)
 (symbol
-		(lib_id "C")
+		(lib_id "karimono_9key:C")
 		(at 93.97999999999999 254 0)
 		(mirror x)
 		(unit 1)
@@ -2467,7 +2467,7 @@
 		(instances (project "karimono-9key-sensor-mux" (path "/8b23d3f1-5f8e-4a18-9c22-000000000101/8b23d3f1-5f8e-4a18-9c22-000000000102" (reference "C10") (unit 1))))
 	)
 (symbol
-		(lib_id "C")
+		(lib_id "karimono_9key:C")
 		(at 118.11 254 0)
 		(mirror x)
 		(unit 1)
@@ -2528,7 +2528,7 @@
 		(instances (project "karimono-9key-sensor-mux" (path "/8b23d3f1-5f8e-4a18-9c22-000000000101/8b23d3f1-5f8e-4a18-9c22-000000000102" (reference "C11") (unit 1))))
 	)
 (symbol
-		(lib_id "C")
+		(lib_id "karimono_9key:C")
 		(at 142.24 254 0)
 		(mirror x)
 		(unit 1)
@@ -2589,7 +2589,7 @@
 		(instances (project "karimono-9key-sensor-mux" (path "/8b23d3f1-5f8e-4a18-9c22-000000000101/8b23d3f1-5f8e-4a18-9c22-000000000102" (reference "C12") (unit 1))))
 	)
 (symbol
-		(lib_id "C")
+		(lib_id "karimono_9key:C")
 		(at 166.37 254 0)
 		(mirror x)
 		(unit 1)
@@ -2650,7 +2650,7 @@
 		(instances (project "karimono-9key-sensor-mux" (path "/8b23d3f1-5f8e-4a18-9c22-000000000101/8b23d3f1-5f8e-4a18-9c22-000000000102" (reference "C13") (unit 1))))
 	)
 (symbol
-		(lib_id "C")
+		(lib_id "karimono_9key:C")
 		(at 190.5 254 0)
 		(mirror x)
 		(unit 1)
