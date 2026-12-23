@@ -65,7 +65,7 @@ TPS22919DCKRはSC-70 6ピン品であり、DBV/SOT-23品として扱わない。
 
 ## 6. テストポイント
 
-最低限、TP1=3V3、TP2=SENSOR_3V3、TP3=GND、TP4=U10 COMMON、TP5=U11 COMMON、TP6=U12 COMMON、TP7=MUX_EN、TP8=SENSOR_POWER_ENを設ける。センサー電源電流測定用にジャンパまたは直列測定パッドを設ける。
+最低限、TP1=3V3、TP2=SENSOR_3V3、TP3=GND、TP4=U10 COMMON、TP5=U11 COMMON、TP6=U12 COMMON、TP7=MUX_EN、TP8=SENSOR_PWR_ENを設ける。センサー電源電流測定用にジャンパまたは直列測定パッドを設ける。
 
 ## 7. 電流見積りと未確定事項
 
