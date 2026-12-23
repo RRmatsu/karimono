@@ -123,6 +123,7 @@ jobs:
         with:
           name: karimono ${{ github.ref_name }}
           generate_release_notes: true
+          draft: true
           files: |
             release-assets/karimono_firmware.uf2
             release-assets/karimono_firmware.uf2.sha256
