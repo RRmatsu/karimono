@@ -4,11 +4,12 @@
 
 設計仕様: [9キー統合検証基板 設計仕様 v0.2](../6key-integrated-prototype-spec.md)  
 キー/MUX割当: [9キー試作キー・MUX割当](../6key-prototype-key-mux-assignment.csv)  
-接続表: [9キー試作ネットリスト](../6key-prototype-netlist.csv)
+接続表: [9キー試作ネットリスト](../6key-prototype-netlist.csv)  
+実寸配置: [9キー試作配置表](../9key-prototype-placement.csv)
 
 磁気干渉の主試作を6キー横一列から9キー3×3テンキー配置へ変更しました。中央の5を周囲8キーで囲み、周囲キーの単独・複数押下による中央センサー出力への影響を測定します。左列はMUX1、中央列はMUX2、右列はMUX3へ接続し、各MUXのCH0/1/2を共通アドレスで選択します。各MUX出力はRP2040 GPIO26/27/28へ接続し、ADCは順次変換します。
 
-次に作成するKiCad成果物は、9個のHallセンサー・3個のCD74HC4067・3系統ADC・センサー電源制御を含む統合回路図とPCBです。現時点ではKiCad回路図/PCBの完成やERC/DRC合格を意味しません。
+スイッチ中心は19.05 mmピッチの3×3格子で仮置きし、センサー中心座標は磁石・スイッチ図面照合まで未確定とします。KiCad成果物は、9個のHallセンサー・3個のCD74HC4067・3系統ADC・センサー電源制御を含む統合回路図とPCBです。現時点ではKiCad回路図/PCBの完成やERC/DRC合格を意味しません。
 
 ## RP2040コア参考回路
 
