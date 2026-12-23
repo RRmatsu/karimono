@@ -183,3 +183,34 @@ C58についても、10µF・25V・0805という定格だけでは5V印加時の
 - Murata GRM21BR61A226ME51L製品情報（22µF、10V、X5R、0805）: https://www.murata.com/en-us/products/productdetail?partno=GRM21BR61A226ME51%23
 
 この確認は候補の比較であり、C58/C59の選定完了を意味しない。
+
+
+## 10. C58/C59の型番候補比較（2026-12-23時点・未確定）
+
+メーカー公式のTDK特性資料と製品ステータスを確認し、次の候補を追加する。いずれも最終採用ではなく、実装面積・入手性・温度条件・TPS62162実機波形の確認が残る。
+
+### C58 入力側候補
+- TDK C3225X7R1E106K250AC
+- 10µF、25V、X7R、±10%、1210（3225）、3.2×2.5×2.5mm、製品ステータス量産。
+- TDK公式特性資料にDCバイアス曲線が掲載されている。5V時の容量変化は曲線からの読み取りが必要であり、今回の文書では正確な実効容量値を断定しない。
+- 0805の10µF/25V候補より大きい1210サイズを許容できる場合の比較候補とする。
+
+### C59 出力側候補
+- TDK C3225X7R1C226M250AC
+- 22µF、16V、X7R、±20%、1210（3225）、3.2×2.5×2.5mm、製品ステータス量産。
+- TDK公式特性資料のDCバイアス曲線では3V付近で容量低下がほぼ見られず、代表曲線読み取りでは約+2%付近。ただし曲線は代表特性であり保証最小値ではない。
+- 公称容量許容差が±20%であるため、温度・個体差・DCバイアスを合わせた最悪条件の実効容量確認が必要。TIのLC安定性表の許容変動を満たすと確定したわけではない。
+
+### 選定上の注意
+- TDK公式の製品情報では両候補とも量産ステータス。旧C3225X7R1C106K200AB（10µF/16V）は新規設計非推奨（NRND）で代替品案内があるため、C58候補に採用しない。
+- C58/C59とも、特性資料のグラフは代表値であり、保証値・ロット保証を意味しない。量産前にメーカーの納入仕様書を取得し、DCバイアス・温度・許容差を含む実効容量を確認する。
+- TPS62162の推奨値とLC安定性条件に照らし、候補型番の採用は回路シミュレーションおよび実機の起動・負荷過渡・リップル測定後に判断する。
+
+参照資料:
+- TDK C3225X7R1E106K250AC製品情報（量産、10µF/25V/X7R/±10%）: https://product.tdk.com/ja/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+- TDK C3225X7R1E106K250AC特性資料（DCバイアス曲線）: https://product.tdk.com/en/system/files/dam/doc/product/capacitor/ceramic/mlcc/charasheet/c3225x7r1e106k250ac.pdf
+- TDK C3225X7R1C226M250AC製品情報（量産、22µF/16V/X7R/±20%）: https://product.tdk.com/ja/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1C226M250AC
+- TDK C3225X7R1C226M250AC特性資料（DCバイアス曲線）: https://product.tdk.com/info/en/documents/chara_sheet/c3225x7r1c226m250ac.pdf
+- TDK C3225X7R1C106K200AB製品情報（NRNDと代替品案内）: https://product.tdk.com/ja/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1C106K200AB
+
+この候補比較はC58/C59の選定完了を意味しない。
