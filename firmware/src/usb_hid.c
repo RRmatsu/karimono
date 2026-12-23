@@ -30,7 +30,8 @@ enum {
     CMD_LOAD_SETTINGS = 0x06,
     CMD_GET_STATUS = 0x07,
     CMD_GET_RT_CONFIG = 0x08,
-    CMD_SET_RT_CONFIG = 0x09
+    CMD_SET_RT_CONFIG = 0x09,
+    CMD_ENTER_BOOTSEL = 0x0A
 };
 enum {
     STATUS_OK = 0x00,
@@ -47,6 +48,7 @@ static bool have_last_report;
 static uint8_t host_led_report;
 static uint16_t latest_raw[KARIMONO_KEY_COUNT];
 static bool sensors_ready;
+static bool bootsel_request_pending;
 static uint8_t feature_response[KARIMONO_FEATURE_REPORT_SIZE];
 
 static uint16_t read_u16(const uint8_t *p) {
@@ -159,6 +161,10 @@ static void process_feature_request(const uint8_t *request, uint8_t *response) {
         }
         break;
     }
+    case CMD_ENTER_BOOTSEL:
+        response[1] = STATUS_OK;
+        bootsel_request_pending = true;
+        break;
     case CMD_GET_STATUS: {
         uint16_t calibrated = 0;
         for (uint8_t i = 0; i < KARIMONO_KEY_COUNT; ++i) {
@@ -183,11 +189,17 @@ void usb_hid_init(void) {
     memset(feature_response, 0, sizeof(feature_response));
     have_last_report = false;
     sensors_ready = false;
+    bootsel_request_pending = false;
     host_led_report = 0;
     (void)tud_init(0);
 }
 void usb_hid_task(void) { tud_task(); }
 bool usb_hid_is_mounted(void) { return tud_mounted(); }
+bool usb_hid_take_bootsel_request(void) {
+    const bool requested = bootsel_request_pending;
+    bootsel_request_pending = false;
+    return requested;
+}
 
 void usb_hid_set_sensor_frame(const sensor_frame_t *frame, bool ready) {
     sensors_ready = ready && frame != NULL;
