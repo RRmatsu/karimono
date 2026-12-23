@@ -1425,7 +1425,7 @@
 	)
 (symbol
 		(lib_id "CD74HC4067M96")
-		(at 252.36 80.47 180)
+		(at 210 65 180)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -1553,9 +1553,9 @@
 		)
 		(instances (project "karimono_9key" (path "/8b23d3f1-5f8e-4a18-9c22-000000000001/8b23d3f1-5f8e-4a18-9c22-000000000002" (reference "U10") (unit 1))))
 	)
-(symbol
+(symbo(symbol
 		(lib_id "CD74HC4067M96")
-		(at 252.36 190.47 180)
+		(at 210 120 180)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -1682,10 +1682,10 @@
 			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000186")
 		)
 		(instances (project "karimono_9key" (path "/8b23d3f1-5f8e-4a18-9c22-000000000001/8b23d3f1-5f8e-4a18-9c22-000000000002" (reference "U11") (unit 1))))
-	)
-(symbol
+	)ol
+		(l(symbol
 		(lib_id "CD74HC4067M96")
-		(at 252.36 300.47 180)
+		(at 210 175 180)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -1812,8 +1812,7 @@
 			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000239")
 		)
 		(instances (project "karimono_9key" (path "/8b23d3f1-5f8e-4a18-9c22-000000000001/8b23d3f1-5f8e-4a18-9c22-000000000002" (reference "U12") (unit 1))))
-	)
-(symbol (lib_id "TPS22919DCKR") (at 330 75 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000268")
+	)b_id "TPS22919DCKR") (at 330 75 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000268")
 (property "Reference" "U13" (at 320 67 0) (effects (font (size 1.27 1.27))))
 (property "Value" "TPS22919DCKR" (at 330 65 0) (effects (font (size 1.27 1.27))))
 (property "Footprint" "" (at 330 75 0) (effects (font (size 1.27 1.27)) (hide yes)))
@@ -1827,8 +1826,9 @@
 (pin "1" (uuid "8b23d3f1-5f8e-4a18-9c22-000000000282")) (pin "2" (uuid "8b23d3f1-5f8e-4a18-9c22-000000000283"))
 (instances (project "karimono_9key" (path "/8b23d3f1-5f8e-4a18-9c22-000000000001/8b23d3f1-5f8e-4a18-9c22-000000000002" (reference "R1") (unit 1)))))
 (symbol
+		(lib_id (symbol
 		(lib_id "C")
-		(at -73.83 395.07 0)
+		(at 45 235 0)
 		(mirror x)
 		(unit 1)
 		(exclude_from_sim no)
@@ -1886,10 +1886,10 @@
 			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000288")
 		)
 		(instances (project "karimono_9key" (path "/8b23d3f1-5f8e-4a18-9c22-000000000001/8b23d3f1-5f8e-4a18-9c22-000000000002" (reference "C1") (unit 1))))
-	)
-(symbol
+	) "C")
+		(symbol
 		(lib_id "C")
-		(at -25.83 395.07 0)
+		(at 69 235 0)
 		(mirror x)
 		(unit 1)
 		(exclude_from_sim no)
@@ -1947,10 +1947,9 @@
 			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000297")
 		)
 		(instances (project "karimono_9key" (path "/8b23d3f1-5f8e-4a18-9c22-000000000001/8b23d3f1-5f8e-4a18-9c22-000000000002" (reference "C2") (unit 1))))
-	)
-(symbol
+	)	(at 22.(symbol
 		(lib_id "C")
-		(at 22.17 395.07 0)
+		(at 93 235 0)
 		(mirror x)
 		(unit 1)
 		(exclude_from_sim no)
@@ -2008,10 +2007,9 @@
 			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000306")
 		)
 		(instances (project "karimono_9key" (path "/8b23d3f1-5f8e-4a18-9c22-000000000001/8b23d3f1-5f8e-4a18-9c22-000000000002" (reference "C3") (unit 1))))
-	)
-(symbol
+	).17 395(symbol
 		(lib_id "C")
-		(at 70.17 395.07 0)
+		(at 117 235 0)
 		(mirror x)
 		(unit 1)
 		(exclude_from_sim no)
@@ -2069,10 +2067,9 @@
 			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000315")
 		)
 		(instances (project "karimono_9key" (path "/8b23d3f1-5f8e-4a18-9c22-000000000001/8b23d3f1-5f8e-4a18-9c22-000000000002" (reference "C4") (unit 1))))
-	)
-(symbol
+	)95.07 (symbol
 		(lib_id "C")
-		(at 118.17 395.07 0)
+		(at 141 235 0)
 		(mirror x)
 		(unit 1)
 		(exclude_from_sim no)
@@ -2130,10 +2127,10 @@
 			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000324")
 		)
 		(instances (project "karimono_9key" (path "/8b23d3f1-5f8e-4a18-9c22-000000000001/8b23d3f1-5f8e-4a18-9c22-000000000002" (reference "C5") (unit 1))))
-	)
-(symbol
+	) 0)
+		((symbol
 		(lib_id "C")
-		(at 166.17 395.07 0)
+		(at 165 235 0)
 		(mirror x)
 		(unit 1)
 		(exclude_from_sim no)
@@ -2191,10 +2188,9 @@
 			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000333")
 		)
 		(instances (project "karimono_9key" (path "/8b23d3f1-5f8e-4a18-9c22-000000000001/8b23d3f1-5f8e-4a18-9c22-000000000002" (reference "C6") (unit 1))))
-	)
-(symbol
+	)(mirror(symbol
 		(lib_id "C")
-		(at 214.17 395.07 0)
+		(at 189 235 0)
 		(mirror x)
 		(unit 1)
 		(exclude_from_sim no)
@@ -2252,10 +2248,10 @@
 			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000342")
 		)
 		(instances (project "karimono_9key" (path "/8b23d3f1-5f8e-4a18-9c22-000000000001/8b23d3f1-5f8e-4a18-9c22-000000000002" (reference "C7") (unit 1))))
-	)
-(symbol
+	)r x)
+		(symbol
 		(lib_id "C")
-		(at -73.83 431.07 0)
+		(at 45 253 0)
 		(mirror x)
 		(unit 1)
 		(exclude_from_sim no)
@@ -2313,10 +2309,9 @@
 			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000351")
 		)
 		(instances (project "karimono_9key" (path "/8b23d3f1-5f8e-4a18-9c22-000000000001/8b23d3f1-5f8e-4a18-9c22-000000000002" (reference "C8") (unit 1))))
-	)
-(symbol
+	)	(unit 1(symbol
 		(lib_id "C")
-		(at -25.83 431.07 0)
+		(at 69 253 0)
 		(mirror x)
 		(unit 1)
 		(exclude_from_sim no)
@@ -2374,10 +2369,10 @@
 			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000360")
 		)
 		(instances (project "karimono_9key" (path "/8b23d3f1-5f8e-4a18-9c22-000000000001/8b23d3f1-5f8e-4a18-9c22-000000000002" (reference "C9") (unit 1))))
-	)
-(symbol
+	))
+		(exc(symbol
 		(lib_id "C")
-		(at 22.17 431.07 0)
+		(at 93 253 0)
 		(mirror x)
 		(unit 1)
 		(exclude_from_sim no)
@@ -2435,10 +2430,9 @@
 			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000369")
 		)
 		(instances (project "karimono_9key" (path "/8b23d3f1-5f8e-4a18-9c22-000000000001/8b23d3f1-5f8e-4a18-9c22-000000000002" (reference "C10") (unit 1))))
-	)
-(symbol
+	)clude_f(symbol
 		(lib_id "C")
-		(at 70.17 431.07 0)
+		(at 117 253 0)
 		(mirror x)
 		(unit 1)
 		(exclude_from_sim no)
@@ -2496,10 +2490,9 @@
 			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000378")
 		)
 		(instances (project "karimono_9key" (path "/8b23d3f1-5f8e-4a18-9c22-000000000001/8b23d3f1-5f8e-4a18-9c22-000000000002" (reference "C11") (unit 1))))
-	)
-(symbol
+	)_from_(symbol
 		(lib_id "C")
-		(at 118.17 431.07 0)
+		(at 141 253 0)
 		(mirror x)
 		(unit 1)
 		(exclude_from_sim no)
@@ -2557,10 +2550,9 @@
 			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000387")
 		)
 		(instances (project "karimono_9key" (path "/8b23d3f1-5f8e-4a18-9c22-000000000001/8b23d3f1-5f8e-4a18-9c22-000000000002" (reference "C12") (unit 1))))
-	)
-(symbol
+	)_sim no(symbol
 		(lib_id "C")
-		(at 166.17 431.07 0)
+		(at 165 253 0)
 		(mirror x)
 		(unit 1)
 		(exclude_from_sim no)
@@ -2618,10 +2610,10 @@
 			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000396")
 		)
 		(instances (project "karimono_9key" (path "/8b23d3f1-5f8e-4a18-9c22-000000000001/8b23d3f1-5f8e-4a18-9c22-000000000002" (reference "C13") (unit 1))))
-	)
-(symbol
+	)o)
+		(i(symbol
 		(lib_id "C")
-		(at 214.17 431.07 0)
+		(at 189 253 0)
 		(mirror x)
 		(unit 1)
 		(exclude_from_sim no)
@@ -2679,8 +2671,7 @@
 			(uuid "8b23d3f1-5f8e-4a18-9c22-000000000405")
 		)
 		(instances (project "karimono_9key" (path "/8b23d3f1-5f8e-4a18-9c22-000000000001/8b23d3f1-5f8e-4a18-9c22-000000000002" (reference "C14") (unit 1))))
-	)
-(global_label "+3V3_SENSOR" (shape input) (at 47.46 62.62 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000018") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 52.54 62.62 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
+	)nt (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000018") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 52.54 62.62 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
 (global_label "KEY7_SENSE" (shape input) (at 52.54 53.73 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000019") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 57.62 53.73 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
 (global_label "GND" (shape input) (at 47.46 44.84 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000020") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 52.54 44.84 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
 (global_label "+3V3_SENSOR" (shape input) (at 87.46 62.62 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000029") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 92.54 62.62 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))))
