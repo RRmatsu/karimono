@@ -52,7 +52,7 @@ TIデータシートRev.EのWSON-8（DSG）熱特性は、JEDEC基板条件でθ
 
 θJAは規定試験基板での値であり、実際のPCB銅箔面積・層構成・サーマルビア・周囲部品・筐体内温度で変化する。したがって「61.8°C/W」を実基板へそのまま適用して合否を断定しない。さらに、Buck全体の変換損失をすべてIC単体の損失と見なして接合温度を計算することもできない。IC内部損失とインダクタ損失を分け、実基板の熱測定または妥当な熱解析で確認する。
 
-TIのシステム例Figure 35はTPS62162で3.3V/1A、2.2µH、10µF入力、22µF出力を示す。一方、同データシートは入力電圧が低い条件で最大出力電流を確保するには3.3µHを推奨している。USB 5V入力は17V上限に対して低い側なので、2.2µHを無条件に確定せず、3.3µH候補も含めて電流リップル・ピーク電流・過渡応答・効率を比較する。LC安定性表は公称値とインダクタンス/容量の±20%変動を前提としているため、DCバイアス後の実効容量とインダクタの直流重畳特性で確認する。
+TIのシステム例Figure 35はTPS62162で3.3V/1A、2.2µH、10µF入力、22µF出力を示す。一方、同データシートは入力電圧が低い条件で最大出力電流を確保するには3.3µHを推奨している。USB 5V入力は17V上限に対して低い側なので、2.2µHを無条件に確定せず、3.3µH候補を優先して電流リップル・ピーク電流・過渡応答・効率を比較する。TIの推奨インダクタ一覧にもCoilcraft XFL3012-332MEC（3.3µH）が掲載されている。メーカー公表値はIsat 1.4A（30%インダクタンス低下）、Irms 1.6A（40°C温度上昇）、DCR最大0.13Ω。TIの計算式による最大負荷・最小インダクタンスでのピーク電流と20%余裕を確認し、熱条件も評価してから採否を決める。TDK VLS3012CX-3R3M-1も比較候補だが、L変化定格最大1.39AでCoilcraft候補より飽和電流余裕が小さい。LC安定性表は公称値とインダクタンス/容量の±20%変動を前提としているため、DCバイアス後の実効容量とインダクタの直流重畳特性で確認する。
 
 ## 4. USB入力電流の概算枠
 
@@ -147,6 +147,7 @@ TPS22918はセンサー側をUSB列挙完了後に投入する用途の候補。
 - TI TPS6216xデータシート（Rev.E、効率曲線・熱特性）: https://www.ti.com/lit/ds/symlink/tps62162.pdf
 - TDK VLS3012CX-2R2M-1製品情報（旧候補の推奨代替品。互換性保証なし）: https://product.tdk.com/ja/search/inductor/inductor/smd/info?part_no=VLS3012CX-2R2M-1
 - TDK VLS3012CX-3R3M-1製品情報（3.3µH比較候補）: https://product.tdk.com/ja/search/inductor/inductor/smd/info?part_no=VLS3012CX-3R3M-1
+- Coilcraft XFL3012-332MEC製品情報（TI推奨一覧掲載の3.3µH候補）: https://www.coilcraft.com/ja-jp/products/power/shielded-inductors/molded-inductor/xfl/xfl3012/xfl3012-332/
 - TDK VLF3012ST-2R2M1R4製品情報（生産中止情報）: https://product.tdk.com/ja/search/inductor/inductor/smd/info?part_no=VLF3012ST-2R2M1R4
 - Raspberry Pi RP2040データシート（電源レール・電流測定例）: https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf
 - onsemi NCP1117データシート: https://www.onsemi.jp/download/data-sheet/pdf/ncp1117-d.pdf
