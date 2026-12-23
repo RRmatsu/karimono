@@ -34,6 +34,7 @@ assert depth == 0, f"括弧が閉じていません: depth={depth}"
 refs = re.findall(r'\(property "Reference" "([^"]+)"', text)
 expected = (
     [f"U{i}" for i in range(1, 14)]
+    + ["J1"]
     + ["R1"]
     + [f"C{i}" for i in range(1, 15)]
 )
@@ -41,7 +42,7 @@ expected = (
 placed_start = text.rfind('(symbol', 0, text.index('(lib_id "DRV5055A3QDBZR")'))
 placed = text[placed_start:]
 placed_refs = re.findall(r'\(property "Reference" "([^"]+)"', placed)
-assert len(placed_refs) == 28, f"配置部品数不一致: {len(placed_refs)}"
+assert len(placed_refs) == 29, f"配置部品数不一致: {len(placed_refs)}"
 assert set(placed_refs) == set(expected), f"参照番号不一致: {placed_refs}"
 assert len(set(placed_refs)) == len(placed_refs), "参照番号が重複しています"
 
@@ -51,6 +52,7 @@ for lib_id, count in {
     "TPS22919DCKR": 1,
     '"R"': 1,
     '"C"': 14,
+    "RP2040_IO": 1,
 }.items():
     actual = text.count(f'(lib_id "{lib_id.strip(chr(34))}")') if lib_id.startswith('"') else text.count(f'(lib_id "{lib_id}")')
     assert actual == count, f"{lib_id}配置数不一致: {actual}"
