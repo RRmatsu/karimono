@@ -177,11 +177,11 @@ class UpdateToolTests(unittest.TestCase):
         self.assertTrue(fake.closed)
 
     def test_wait_for_single_bootsel_drive(self):
-        with patch("karimono_update.find_bootsel_drives", return_value=["D:\\\\"]):
-            self.assertEqual(wait_for_bootsel_drive(timeout=0.1), "D:\\\\")
+        with patch("karimono_update.find_bootsel_drives", return_value=["D:" + "\\"]):
+            self.assertEqual(wait_for_bootsel_drive(timeout=0.1), "D:" + "\\")
 
     def test_wait_rejects_multiple_bootsel_drives(self):
-        with patch("karimono_update.find_bootsel_drives", return_value=["D:\\\\", "E:\\\\"]):
+        with patch("karimono_update.find_bootsel_drives", return_value=["D:" + "\\", "E:" + "\\"]):
             with self.assertRaisesRegex(UpdateError, "複数"):
                 wait_for_bootsel_drive(timeout=0.1)
 
