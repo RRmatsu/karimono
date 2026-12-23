@@ -7,7 +7,9 @@ $fn = 48;
 
 // 設計パラメータ（mm）
 pitch = 19.05;
-cap_xy = 18.50;       // 暫定の最大平面包絡。実物の寸法ではない
+cap_xy = 18.20;       // 公開DSA 1U STEPのREADME記載底面寸法。特定市販品の保証値ではない
+conservative_xy = 18.50; // 追加の保守包絡。実物の寸法ではない
+show_conservative_envelope = true; // 18.50 mmの保守包絡を重ねて表示
 cap_height = 10.0;    // 表示用仮値。採用品の高さではない
 switch_xy = [15.40, 15.10]; // KS-20U外形図の平面寸法
 switch_height = 11.10; // メーカー図面の側面寸法を参考表示。基準面の解釈要確認
@@ -26,6 +28,12 @@ module cap_envelope() {
             cube([cap_xy, cap_xy, cap_height]);
 }
 
+module conservative_cap_envelope() {
+    color([0.95, 0.75, 0.10, 0.18])
+        translate([-conservative_xy/2, -conservative_xy/2, plate_z + switch_height])
+            cube([conservative_xy, conservative_xy, cap_height]);
+}
+
 module switch_envelope() {
     color([0.95, 0.55, 0.12, 1.0])
         translate([-switch_xy[0]/2, -switch_xy[1]/2, plate_z])
@@ -36,6 +44,7 @@ module key_position(ix, iy) {
     translate([ix*pitch, iy*pitch, 0]) {
         if (show_switches) switch_envelope();
         if (show_keycaps) cap_envelope();
+        if (show_keycaps && show_conservative_envelope) conservative_cap_envelope();
     }
 }
 
@@ -55,7 +64,9 @@ if (show_pitch_grid) {
 }
 
 // 寸法確認用の注記用ダミー（形状のみ）
-// キーキャップ包絡 18.50 mm / ピッチ 19.05 mm → 静止時隙間 0.55 mm
+// 公開DSA 1U底面 18.20 mm / ピッチ 19.05 mm → 静止時隙間 0.85 mm
+// 保守包絡 18.50 mm / ピッチ 19.05 mm → 静止時隙間 0.55 mm
+// どちらも矩形包絡。STEP実形状の傾斜掃引や嵌合判定は未実施。
 
 
 // 隣接2キーの最悪方向傾斜ケース。
