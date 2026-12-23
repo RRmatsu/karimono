@@ -243,6 +243,11 @@ bool sensor_settings_load(void) {
             .rapid_trigger_enabled = saved->rapid_trigger_enabled != 0u,
         };
         rt_engine_set_config(key, &config);
+        const keymap_entry_t map = {
+            .usage = record.keymap[key].usage,
+            .modifier = record.keymap[key].modifier,
+        };
+        if (!keymap_set(key, &map)) return false;
     }
     return true;
 }
@@ -272,6 +277,10 @@ bool sensor_settings_save(void) {
         record.rt[key].release = config.release;
         record.rt[key].rapid_trigger = config.rapid_trigger;
         record.rt[key].rapid_trigger_enabled = config.rapid_trigger_enabled ? 1u : 0u;
+        keymap_entry_t map;
+        if (!keymap_get(key, &map)) return false;
+        record.keymap[key].usage = map.usage;
+        record.keymap[key].modifier = map.modifier;
     }
     record.crc32 = crc32_compute(
         (const uint8_t *)&record, offsetof(settings_record_t, crc32));
