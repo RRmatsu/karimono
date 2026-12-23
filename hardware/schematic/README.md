@@ -28,6 +28,9 @@ BOM: [9キー試作 暫定部品表](../9key-prototype-bom.csv)
 
 ### 9キー統合回路図
 
+- 外部RP2040接続境界: J1（GPIO2〜GPIO8、ADC0〜ADC2、3.3V、GND）。RP2040本体そのものではなく、外部基板の電気的インターフェースを表すシンボルです。
+- ローカルシンボルライブラリは `sym-lib-table` に登録し、プロジェクト設定ファイルも追加しました。
+
 - 回路図: [`karimono-9key-sensor-mux.kicad_sch`](./karimono-9key-sensor-mux.kicad_sch)
 - ローカルシンボル: [`karimono_9key.kicad_sym`](./karimono_9key.kicad_sym)
 - 9個のHallセンサー、3個のMUX、センサー電源スイッチ、デカップリング、MUX_ENプルアップを配置。
