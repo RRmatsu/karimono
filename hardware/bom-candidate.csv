@@ -10,7 +10,7 @@ U53,3.3V降圧レギュレータ,TPS62162DSGR,1,provisional candidate,TI 3.3V固
 L53,Buck converter inductor,TDK VLF3012ST-2R2M1R4,1,provisional candidate,2.2uH 1.9A。TPS62162のTI推奨例。USB入力条件と電流リップルを再計算して確定する
 C58,Buck input capacitor,10uF 25V X7R,1,provisional candidate,TPS62162 VIN-PGND直近。DCバイアス後の実効容量を確認
 C59,Buck output capacitor,22uF 6.3V X7R,1,provisional candidate,TPS62162推奨LC組合せ。DCバイアス後の実効容量を確認
-U54,Hall sensor power load switch,TPS22918DBVR,1,selected candidate,2A load switch候補。47キー版専用の旧案。9キー試作TPS22919DCKRとは別部品。ON from GPIO8; VIN +3V3_MAIN; VOUT +3V3_SENSOR; default OFF47キー版専用の旧案。9キー試作TPS22919DCKRとは別部品。ON from GPIO8; VIN +3V3_MAIN; VOUT +3V3_SENSOR; default OFF
+U54,Hall sensor power load switch,TPS22918DBVR,1,provisional candidate,47キー版のセンサー電源スイッチ候補。9キー試作のTPS22919DCKRとは別部品。GPIO8で制御しVINを+3V3_MAIN、VOUTを+3V3_SENSORへ接続。USB列挙前はOFF。突入電流と電圧降下を実測して確定
 R54,Sensor power enable pulldown,100k 1%,1,prototype candidate,GPIO8 to GND; ensures sensor rail remains off during USB enumeration
 C54/C57,Load switch input capacitor,47uF X7R 10V,2,prototype candidate,place near TPS22918 VIN; verify effective capacitance under 3.3V bias
 C55,Sensor rail bulk capacitor,1uF X7R,1,prototype candidate,near TPS22918 VOUT; sensor local decouplers add 4.7uF nominal
@@ -29,7 +29,6 @@ Crp2040,RP2040 supply decoupling,100nF X7R,10,defined by RP2040 reference design
 Cvreg,RP2040 regulator decoupling,1uF X7R,2,defined by RP2040 datasheet,one each at VREG_VIN and VREG_VOUT
 Cbulk,3.3V rail bulk capacitor,10uF X5R,1,prototype candidate,near 3.3V regulator output; confirm regulator stability requirements
 Cusb_in,USB VBUS input capacitor,10uF X5R,1,reference design candidate,confirm regulator input requirements
-Cldo_out,3.3V regulator output capacitor,10uF X5R,1,reference design candidate,confirm NCP1117 stability requirements
 Cxtal1/2,crystal load capacitor,15pF C0G,2,reference design candidate,with ABM8-272-T3; verify PCB parasitics and oscillator startup
 Rxtal,crystal series damping resistor,1k 1%,1,reference design candidate,RP2040 hardware guide reference circuit; verify startup and drive level
 SW2,Reset switch,momentary tactile switch NO 3x6mm,1,prototype candidate,RESET_N to GND; verify footprint before layout
