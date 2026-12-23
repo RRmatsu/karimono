@@ -7,7 +7,9 @@ Flash保存は実装済み。ファームウェア書き込みは未実装。
 
 import queue
 import threading
+import tempfile
 import tkinter as tk
+from pathlib import Path
 from tkinter import messagebox, ttk
 
 import karimono_update
@@ -36,6 +38,9 @@ class KarimonoApp:
         self.wizard_rest = None
         self.wizard_state = "idle"
         self.action_buttons = []
+        self.last_device_info = None
+        self.last_release_result = None
+        self.downloaded_update = None
 
         outer = ttk.Frame(root, padding=16)
         outer.pack(fill="both", expand=True)
@@ -73,6 +78,7 @@ class KarimonoApp:
         ).pack(anchor="w")
 
         self.root.after(100, self.poll_results)
+        self.root.after(1200, self.check_latest_release)
 
     def add_button(self, parent, text, command):
         button = ttk.Button(parent, text=text, command=command)
@@ -92,6 +98,16 @@ class KarimonoApp:
         self.release_text = tk.StringVar(value="未確認")
         ttk.Label(release, textvariable=self.release_text, justify="left").pack(anchor="w")
         self.add_button(release, "接続機器の現在版と最新版を比較", self.check_release)
+        self.update_text = tk.StringVar(value="更新ファイル未取得")
+        ttk.Label(release, textvariable=self.update_text, wraplength=650).pack(anchor="w", pady=(8, 0))
+        self.add_button(release, "適合確認済みUF2をダウンロード・検証", self.download_update)
+        self.add_button(release, "BOOTSELドライブへ書き込む", self.write_update)
+        self.add_button(release, "更新後のバージョンを確認", self.verify_update)
+        ttk.Label(
+            release,
+            text="書き込み手順：機器のUSBを抜き、BOOTSELボタンを押したままUSBを接続します。PCに「RPI-RP2」ドライブが表示されたら書き込みを実行してください。",
+            wraplength=650,
+        ).pack(anchor="w", pady=(8, 0))
 
     def build_calibration_tab(self, parent):
         ttk.Label(
