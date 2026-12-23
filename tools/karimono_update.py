@@ -142,6 +142,8 @@ def load_latest_release():
         manifest = json.loads(http_get(assets["manifest.json"]))
     except (json.JSONDecodeError, UnicodeDecodeError) as exc:
         raise UpdateError("ReleaseマニフェストをJSONとして読み取れません") from exc
+    if manifest.get("release_version") != release.get("tag_name"):
+        raise UpdateError("Releaseタグとマニフェストのバージョンが一致しません")
     return release, manifest, assets
 
 
@@ -157,6 +159,13 @@ def validate_manifest(manifest, assets):
     hardware = manifest.get("hardware") or {}
     if hardware.get("model") != HARDWARE_MODEL:
         raise UpdateError("対象ハードウェアが一致しません")
+    minimum = hardware.get("revision_min")
+    maximum = hardware.get("revision_max")
+    for revision in (minimum, maximum):
+        if revision is not None and not re.fullmatch(r"[A-Z]", str(revision)):
+            raise UpdateError("マニフェストの基板リビジョン形式が不正です")
+    if minimum and maximum and minimum > maximum:
+        raise UpdateError("基板リビジョンの対象範囲が逆転しています")
     firmware = manifest.get("firmware") or {}
     filename = firmware.get("file")
     digest = firmware.get("sha256", "")
@@ -193,6 +202,12 @@ def check_release(current_version=None):
             hardware.get("compatibility_status") == "確認済み"
             and bool(hardware.get("revision_min"))
             and bool(hardware.get("revision_max"))
+            and revision_in_range(
+                hardware.get("revision_min"), hardware.get("revision_min"), hardware.get("revision_max")
+            )
+            and revision_in_range(
+                hardware.get("revision_max"), hardware.get("revision_min"), hardware.get("revision_max")
+            )
         ),
         "release_url": release.get("html_url", ""),
         "notes": manifest.get("update_notes", []),
