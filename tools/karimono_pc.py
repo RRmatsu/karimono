@@ -292,17 +292,15 @@ class KarimonoApp:
 
     def update_wizard_controls(self):
         if self.busy:
-            for button in (
-                self.wizard_start_button,
-                self.wizard_rest_button,
-                self.wizard_bottom_button,
-                self.wizard_cancel_button,
-            ):
+            for button in self.action_buttons:
                 button.configure(state="disabled")
             self.key_select.configure(state="disabled")
             return
 
         active = self.wizard_key is not None
+        # ウィザード中は手動校正・Flash読込などの操作を止め、手順の混在を防ぐ。
+        for button in self.action_buttons:
+            button.configure(state="disabled" if active else "normal")
         self.wizard_start_button.configure(state="disabled" if active else "normal")
         self.wizard_rest_button.configure(
             state="normal" if active and self.wizard_state == "rest" else "disabled"
