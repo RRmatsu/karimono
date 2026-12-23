@@ -2,8 +2,8 @@
 """karimono GitHub Release確認・安全なUF2取得ツール（初期版）。
 
 このツールはRelease情報の確認、UF2の取得・SHA-256検証、
-USB HID経由の機器情報取得を行います。
-BOOTSELへの移行やUF2書き込みはまだ自動化しません。
+USB HID経由の機器情報取得、WindowsのRPI-RP2ドライブ検出、UF2書き込みを行います。
+BOOTSELボタン操作は手動で、更新後の版数確認が必要です。
 """
 
 import argparse
