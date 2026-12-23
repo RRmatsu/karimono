@@ -55,7 +55,7 @@ PC側ツールからセンサー診断、47キー校正、Rapid Trigger設定、
 
 基板リビジョンは現時点で確定していないため、ファームウェアは0（未確定）を返す。PCツールは0を特定リビジョンとして扱ってはならず、更新互換性の判定には使用しない。将来のコード割当は1=A、2=B、…、26=Zとし、未割当値は不明として扱う。
 
-GET_INFOのcapability flags（offset 8）はビットフラグとする。bit 0は生ADC値取得・RAM校正、bit 1はFlash設定保存・読み込み、bit 2はRapid Trigger設定の読み書きを示す。現行実装は0x0007を返す。
+GET_INFOのcapability flags（offset 8）はビットフラグとする。bit 0は生ADC値取得・RAM校正、bit 1はFlash設定保存・読み込み、bit 2はRapid Trigger設定の読み書き、bit 3はRP2040 ROM BOOTSELへのソフトウェア移行を示す。現行実装は0x000Fを返す。
 
 ## Statusコード
 
