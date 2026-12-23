@@ -54,7 +54,7 @@ for lib_id, count in {
     '"C"': 14,
     "RP2040_IO": 1,
 }.items():
-    actual = text.count(f'(lib_id "{lib_id.strip(chr(34))}")') if lib_id.startswith('"') else text.count(f'(lib_id "{lib_id}")')
+    actual = text.count(f'(lib_id "karimono_9key:{lib_id.strip(chr(34))}")')
     assert actual == count, f"{lib_id}配置数不一致: {actual}"
 
 for net in [
