@@ -5,6 +5,7 @@
 設計仕様: [9キー統合検証基板 設計仕様 v0.2](../6key-integrated-prototype-spec.md)  
 電気設計: [9キー試作 電気設計 v0.1](../9key-prototype-electrical-design.md)  
 GPIO割当: [9キー試作 GPIO割当表](../9key-prototype-gpio-assignment.csv)  
+BOM: [9キー試作 暫定部品表](../9key-prototype-bom.csv)  
 スキャン仕様: [9キー試作 ADCスキャン仕様](../9key-prototype-scan-sequence.md)  
 キー/MUX割当: [9キー試作キー・MUX割当](../6key-prototype-key-mux-assignment.csv)  
 接続表: [9キー試作ネットリスト](../6key-prototype-netlist.csv)  
