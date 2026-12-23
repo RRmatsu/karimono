@@ -13,6 +13,7 @@ import json
 import re
 import shutil
 import sys
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -27,6 +28,7 @@ USB_PID = 0x4010
 FEATURE_REPORT_ID = 2
 FEATURE_REPORT_SIZE = 64
 CMD_GET_INFO = 0x01
+CMD_ENTER_BOOTSEL = 0x0A
 
 
 class UpdateError(RuntimeError):
@@ -265,6 +267,51 @@ def get_volume_label(drive_root):
     if not ok:
         raise UpdateError("BOOTSELドライブの情報を取得できません")
     return label.value
+
+
+def request_bootsel(device_factory=None):
+    """通常接続中のRP2040へROM BOOTSEL移行要求を送信する。"""
+    if device_factory is None:
+        try:
+            import hid
+        except ImportError as exc:
+            raise UpdateError("HIDライブラリがありません。requirementsをインストールしてください") from exc
+        device_factory = hid.device
+    device = device_factory()
+    try:
+        device.open(USB_VID, USB_PID)
+        payload = bytearray(FEATURE_REPORT_SIZE)
+        payload[0] = CMD_ENTER_BOOTSEL
+        payload[2] = 1
+        payload[3] = 0xFF
+        written = device.send_feature_report(bytes([FEATURE_REPORT_ID]) + payload)
+        if written != FEATURE_REPORT_SIZE + 1:
+            raise UpdateError("BOOTSEL移行要求の送信長が不正です: " + str(written))
+    except OSError as exc:
+        raise UpdateError("BOOTSEL移行要求をUSB送信できません: " + str(exc)) from exc
+    finally:
+        device.close()
+
+
+def wait_for_bootsel_drive(timeout=15.0, interval=0.25):
+    """RPI-RP2ドライブが1つだけ現れるまで待機する。"""
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        drives = find_bootsel_drives()
+        if len(drives) == 1:
+            return drives[0]
+        if len(drives) > 1:
+            raise UpdateError("RPI-RP2ドライブが複数あります。1台だけ接続してください")
+        time.sleep(interval)
+    raise UpdateError(
+        "BOOTSELドライブが時間内に現れませんでした。手動でBOOTSELボタンを押して再接続してください"
+    )
+
+
+def enter_bootsel_and_wait(timeout=15.0, device_factory=None):
+    """USBコマンドでBOOTSELへ移行し、RPI-RP2ドライブを待つ。"""
+    request_bootsel(device_factory)
+    return wait_for_bootsel_drive(timeout=timeout)
 
 
 def install_uf2_to_bootsel(uf2_path, drive_root, expected_sha256):
