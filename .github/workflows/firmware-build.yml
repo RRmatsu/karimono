@@ -36,7 +36,7 @@ jobs:
         run: python3 firmware/tests/test_mux_mapping.py
       - name: センサーネットリスト検証
         run: python3 hardware/tests/validate_sensor_netlist.py
-      - name: 6キー試作の割当・接続整合性検証
+      - name: 9キー試作の割当・接続整合性検証
         run: python3 hardware/tests/validate_6key_prototype.py
       - name: BOMと接続表の部品番号検証
         run: python3 hardware/tests/validate_bom_connection_refs.py
