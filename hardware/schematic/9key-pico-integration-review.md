@@ -57,3 +57,21 @@ MUXチャンネルとキーの対応は既存配置表・ファームウェア�
 ## 5. 製造可否
 
 このCSVと文書はピン割当を明確化した設計資料であり、KiCad回路図の置換・ERC・PCB DRCを完了したものではない。製造発注はまだ不可。
+
+
+## 6. Picoモジュールを回路図へ統合（更新）
+
+`MOD1` として40ピンのRaspberry Pi Picoシンボルを追加し、抽象コネクタJ1を削除した。Pico物理ピンのうち、使用するGPIO/ADCと電源/GNDを実ネットへ接続し、未使用ピンはno-connectで明示した。ネットリスト検証スクリプトはMOD1の実ピン番号を直接検証する。
+
+| Pico物理ピン | 信号 | 接続先 |
+|---:|---|---|
+| 4, 5, 6, 7 | GP2, GP3, GP4, GP5 | MUX_S0〜S3 |
+| 9 | GP6 | MUX_EN |
+| 11 | GP8 | SENSOR_PWR_EN |
+| 31, 32, 34 | GP26/ADC0, GP27/ADC1, GP28/ADC2 | U10/U11/U12 COM |
+| 36 | 3V3(OUT) | +3V3 |
+| 3, 8, 13, 18, 23, 28, 33, 38 | GND/AGND | GND |
+
+Picoの3V3_EN pin37はVSYSへ100kΩで内部プルアップされているため、通常動作では外部配線しない。ADC_VREF pin35はPico基板上で3V3からフィルタされる。USBはPico上のMicro-USBコネクタを使用し、VBUS pin40とVSYS pin39はキャリア側で未接続とする。<Cite refs={["turn953180search24","turn953180search25"]}/>
+
+フットプリントはKiCad標準 `Module:RaspberryPi_Pico_Common_THT` を割り当てた。Pico H等の実装方式、ヘッダー/ソケットの実物寸法、USBコネクタ外周クリアランスをPCB配置前に照合する。基板配置・配線・DRCは未完了。
