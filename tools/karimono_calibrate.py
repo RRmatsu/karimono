@@ -17,6 +17,8 @@ CMD_GET_INFO = 0x01
 CMD_GET_RAW = 0x02
 CMD_SET_CALIBRATION = 0x03
 CMD_GET_CALIBRATION = 0x04
+CMD_SAVE_SETTINGS = 0x05
+CMD_LOAD_SETTINGS = 0x06
 CMD_GET_STATUS = 0x07
 
 STATUS_NAMES = {
@@ -105,12 +107,12 @@ class Karimono:
 
         status = self.request(CMD_GET_STATUS)
         print(f"校正済み: {get_u16(status, 4)} / {key_count}")
-        print("注意: 現在のファームウェアではFlash保存は未実装です。電源を切ると校正値は失われます。")
+        print("校正値はRAM上に設定されています。保存する場合は別途 save コマンドを実行してください。")
 
 
 def main():
     parser = argparse.ArgumentParser(description="karimono センサー校正")
-    parser.add_argument("command", choices=["info", "status", "raw", "calibrate"])
+    parser.add_argument("command", choices=["info", "status", "raw", "calibrate", "save", "load"])
     parser.add_argument("--key", type=int, help="キーID（0〜46）")
     args = parser.parse_args()
 
@@ -135,8 +137,15 @@ def main():
             if args.key is None or not 0 <= args.key < 47:
                 parser.error("rawコマンドには --key 0〜46 が必要です")
             print(f"キーID {args.key}: ADC中央値={board.raw(args.key)}")
-        else:
+        elif args.command == "calibrate":
             board.calibrate_all()
+        elif args.command == "save":
+            board.request(CMD_SAVE_SETTINGS)
+            print("校正値をFlashへ保存しました。")
+        else:
+            board.request(CMD_LOAD_SETTINGS)
+            status = board.request(CMD_GET_STATUS)
+            print(f"Flashから校正値を読み込みました。校正済みキー数: {get_u16(status, 4)}")
     finally:
         board.close()
     return 0
