@@ -113,8 +113,10 @@ class UpdateToolTests(unittest.TestCase):
         data[1] = 0
         data[16:18] = bytes((1, 0))
         data[18:20] = bytes((1, 0))
+        data[8:10] = bytes((0x0F, 0))
         info = decode_device_info(data)
         self.assertEqual(info["hardware_revision"], "A")
+        self.assertEqual(info["capabilities"], 0x000F)
 
     def test_install_uf2_to_verified_bootsel_volume(self):
         payload = b"valid uf2"
