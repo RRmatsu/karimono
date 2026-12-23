@@ -12,7 +12,7 @@ with (ROOT / "hardware" / "sensor-mux-assignment.csv").open(encoding="utf-8", ne
 
 source = (ROOT / "firmware" / "src" / "keymap.c").read_text(encoding="utf-8")
 match = re.search(
-    r"static const uint8_t usages\[KARIMONO_KEY_COUNT\] = \{([\s\S]*?)\};",
+    r"static const uint8_t default_usages\[KARIMONO_KEY_COUNT\] = \{([\s\S]*?)\};",
     source,
 )
 assert match, "keymap usage table not found"
