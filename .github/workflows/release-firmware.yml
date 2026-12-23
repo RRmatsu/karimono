@@ -115,12 +115,7 @@ jobs:
           cp build/karimono_firmware.uf2 release-assets/karimono_firmware.uf2
           cd release-assets
           sha256sum karimono_firmware.uf2 > karimono_firmware.uf2.sha256
-          python3 ../tools/create_release_manifest.py \\
-            --firmware karimono_firmware.uf2 \\
-            --pc-tool windows-pc-tool/karimono.exe \\
-            --version "$RELEASE_VERSION" \\
-            --repository "$REPOSITORY" \\
-            --output manifest.json
+          python3 ../tools/create_release_manifest.py --firmware karimono_firmware.uf2 --pc-tool windows-pc-tool/karimono.exe --version "$RELEASE_VERSION" --repository "$REPOSITORY" --output manifest.json
 
 
       - name: GitHub Releaseを作成
