@@ -42,5 +42,7 @@ assert pin_numbers("CD74HC4067M96") == {str(i) for i in range(1, 25)}
 assert pin_numbers("TPS22919DCKR") == {str(i) for i in range(1, 7)}
 assert pin_numbers("C") == {"1", "2"}
 assert pin_numbers("RP2040_IO") == {str(i) for i in range(1, 12)}
-assert "Package_SO:SOIC-24" not in symbol_block("CD74HC4067M96")  # 未照合フットプリントを仮割当しない
+assert 'Package_TO_SOT_SMD:SOT-23' in symbol_block("DRV5055A3QDBZR")
+assert 'Package_SO:SOIC-24W_7.5x15.4mm_P1.27mm' in symbol_block("CD74HC4067M96")
+assert 'Package_TO_SOT_SMD:SOT-363_SC-70-6' in symbol_block("TPS22919DCKR")
 print("9キー試作KiCadシンボルライブラリ検証: PASS")
