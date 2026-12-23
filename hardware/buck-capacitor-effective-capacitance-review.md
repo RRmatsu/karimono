@@ -53,7 +53,7 @@ TI TPS6216x Rev.EのTable 2は、LC組合せの公称値に対し、部品公差
 | 部品 | 一次評価 | 採用判定 |
 |---|---|---|
 | C58 TDK C3225X7R1E106K250AC | 5V時の代表曲線は約-3%。実効容量の保証値未確認 | 保留。単独で10µF条件を満たすと断定しない |
-| C59 TDK C3225X7R1C226M250AC | 3V付近の代表曲線は容量低下ほぼなし。ただし±20%公差と温度条件が残る | 保留。TI LC安定性条件への適合未証明 |
+| C59 TDK C3225X7R1C226M250AC | 3V付近の代表曲線は容量低下ほぼなし。ただし±20%公差と温度条件が残る | 比較対象。BOM優先候補から除外 |
 
 次に必要な作業:
 1. 両候補の最新納入仕様書・温度特性・DCバイアス特性の保証範囲を取得する。
@@ -63,3 +63,17 @@ TI TPS6216x Rev.EのTable 2は、LC組合せの公称値に対し、部品公差
 5. 実機で起動、負荷過渡、出力リップル、温度を測定する。
 
 本書の計算は一次スクリーニングであり、シミュレーション・実測・メーカー保証値による設計検証の代替ではない。
+
+
+## 6. C59の±10%品を再調査した結果（2026-12-23）
+
+TDK C3225X7R1C226K250ACは22µF、16V、X7R、±10%、1210であるが、TDK公式製品ページのステータスは「Production (NRND)」で、新規設計非推奨。推奨代替品は±20%のC3225X7R1C226M250ACであり、互換性保証もない。このため、±10%であることだけを理由にNRND品を新規設計の候補へ採用しない。
+
+代わりに、Murata GCM32ER71C226KE19LをC59の暫定優先候補としてBOMへ記載した。Murata公式部品一覧およびSimSurfingの掲載情報で、22µF、16V、X7R、±10%、1210、In Productionを確認した。自動車のPowertrain/Safety用途向けAEC-Q200品であり、一般用途での正式な採用判断には、用途適合性・正式承認仕様書・供給条件を別途確認する。
+
+現時点で確認できたのは定格と生産ステータスまでであり、3.3V DCバイアス後の実効容量の保証値は未確認。したがって、Murata候補も採用確定ではない。SimSurfingの型番別DCバイアス特性、承認仕様書の最小容量、温度範囲を確認し、TI TPS62162の3.3µH/22µF LC安定性前提と照合する必要がある。
+
+参照:
+- TDK C3225X7R1C226K250AC（22µF/16V/X7R/±10%、Production NRND）: https://product.tdk.com/ja/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1C226K250AC
+- Murata公式部品一覧・SimSurfing掲載（GCM32ER71C226KE19、In Production）: https://www.murata.com/-/media/webrenewal/tool/library/common-pdf/dynamic-model/component-list-d-mlcc-2608.ashx
+- Murata GCM32ER71C226KE19L仕様資料（正式承認仕様は発注前に取得）: https://www.murata.com/en-sg/api/pdfdownloadapi?cate=luCeramicCapacitorsSMD&partno=GCM32ER71C226KE19%23
