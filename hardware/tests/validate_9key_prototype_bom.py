@@ -40,4 +40,8 @@ assert ("C14", "1 ~", "+3V3_SENSOR", "POWER", "+3V3_SENSOR") in connections
 assert ("C14", "2 ~", "GND", "POWER", "GND") in connections
 assert ("R1", "1 ~", "+3V3", "POWER", "+3V3") in connections
 assert ("R1", "2 ~", "MUX_EN", "RP2040", "GPIO6") in connections
+assert parts["C1-C9"]["manufacturer_part_number"] == "GRM188R72A104KA35D"
+assert parts["C10-C12"]["manufacturer_part_number"] == "GRM188R72A104KA35D"
+assert parts["C13"]["manufacturer_part_number"] == "C1608X7R1C105K080AC"
+assert parts["C14"]["manufacturer_part_number"] == "GRM21BR71A475KE51"
 print("9-key prototype BOM validation: PASS")
