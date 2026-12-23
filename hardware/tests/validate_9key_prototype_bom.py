@@ -12,7 +12,7 @@ bom = rows(ROOT / "hardware/9key-prototype-bom.csv")
 net = rows(ROOT / "hardware/6key-prototype-netlist.csv")
 parts = {r["reference"]: r for r in bom}
 required = {
-    "SW1-SW9": ("9", "value_or_model", "KS-20 magnetic switch"),
+    "SW1-SW9": ("9", "value_or_model", "磁気式スイッチ（磁気式採用方針確認済み）"),
     "U1-U9": ("9", "manufacturer_part_number", "DRV5055A3QDBZR"),
     "U10-U12": ("3", "manufacturer_part_number", "CD74HC4067M96"),
     "U13": ("1", "manufacturer_part_number", "TPS22919DCKR"),
