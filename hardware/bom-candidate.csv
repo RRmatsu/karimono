@@ -8,8 +8,8 @@ U6-U52,linear Hall sensor,DRV5055A3QDBZR,47,prototype candidate,KS-20U010B045NW-
 J1,USB-C receptacle,USB2.0 USB-C 16-pin or 24-pin,1,selection pending,top edge near ESC/numeric row
 U53,3.3V降圧レギュレータ,TPS62162DSGR,1,provisional candidate,TI 3.3V固定1A Buck候補。USB 5Vから+3V3_MAINを生成。電流・効率・熱・USB入力予算・ADCノイズの検証前につき採用未承認。従来NCP1117ST33T3GのLDO案は不採用方向
 L53,Buck converter inductor,Coilcraft XFL3012-332MEC,1,provisional candidate - electrical and footprint validation required,3.3uH ±20%。TI TPS6216xデータシートの推奨インダクタ一覧に掲載され、低入力電圧で最大出力電流を確保するための3.3uH推奨にも合致する候補。Coilcraft公称値はIsat 1.4A（30%低下）、Irms 1.6A（40°C上昇）、DCR最大0.13Ω、外形3.0×3.0×1.2mm。TIの電流リップル式で5V→3.3V・最小L・実際のスイッチング周波数・最大負荷を評価し、20%の飽和電流余裕と温度条件を確認して確定する。旧TI例のTDK VLF3012ST-2R2M1R4は生産中止。TDK推奨代替VLS3012CX-2R2M-1は互換性保証なし。2.2uHの代替品は比較用として別途評価し、旧フットプリントを流用しない
-C58,Buck input capacitor,10uF 25V X7R,1,provisional candidate,TI推奨は10uF。5V印加時の型番別DCバイアス後実効容量が未確認のため確定不可
-C59,Buck output capacitor,22uF 6.3V X7R,1,provisional candidate,TI推奨LC組合せは22uF。現行6.3V X7R型番のDCバイアス特性未確認。村田22uF 10V X5R 0805比較品は3Vで約-40%の代表特性があり単独採用不可。型番別実効容量確認まで確定不可
+C58,Buck input capacitor,TDK C3225X7R1E106K250AC 10uF 25V X7R ±10% 1210,1,provisional candidate,TDK公式製品情報は量産。公式DCバイアス曲線あり。5V印加時の実効容量を正確に読み取り納入仕様書で確認するまで未確定
+C59,Buck output capacitor,TDK C3225X7R1C226M250AC 22uF 16V X7R ±20% 1210,1,provisional candidate,TDK公式製品情報は量産。代表DCバイアス曲線では3V付近の容量低下はほぼ無し。ただし±20%許容差・温度・実効容量とTI LC条件の照合および実機検証が残るため未確定
 U54,Hall sensor power load switch,TPS22918DBVR,1,provisional candidate,47キー版のセンサー電源スイッチ候補。9キー試作のTPS22919DCKRとは別部品。GPIO8で制御しVINを+3V3_MAIN、VOUTを+3V3_SENSORへ接続。USB列挙前はOFF。突入電流と電圧降下を実測して確定
 R54,Sensor power enable pulldown,100k 1%,1,prototype candidate,GPIO8 to GND; ensures sensor rail remains off during USB enumeration
 C54/C57,Load switch input capacitor,47uF X7R 10V,2,prototype candidate,place near TPS22918 VIN; verify effective capacitance under 3.3V bias
