@@ -244,3 +244,28 @@ Murata GRM32ER71C226KEA8Lは、Murata SimSurfingの部品一覧ではIn Producti
 参照:
 - Murata SimSurfing（In Production表示）: https://ds.murata.com/simsurfing/mlcc.html?oripartnumbers=%5B%22GRM32ER71C226KEA8L%22%5D&partnumbers=%5B%22GRM32ER71C226KEA8%22%5D
 - Mouser製品ページ（2025-09-12付EOL通知を掲載）: https://www.mouser.jp/ja/ProductDetail/Murata-Electronics/GRM32ER71C226KEA8L
+
+
+## 13. コンデンサ候補の再整理（2026-12-23）
+
+BOMの型番候補を次のように更新した。ここでの「候補」は購入・実装前の設計候補であり、メーカー保証の実効容量や基板上の安定動作を確認した最終承認部品ではない。
+
+| 用途 | 暫定型番 | 定格 | 判定 |
+|---|---|---|---|
+| C58 / VIN入力 | TDK C3225X7R1E106K250AC | 10µF、25V、X7R、±10%、1210 | 候補。5V時の代表DCバイアス曲線は約-3%。公差・温度を含む机上スクリーニングは約7.42µFであり、単独でTI推奨10µFを満たすとは判定しない |
+| C59 / VOUT | TDK C3225X7R1E226M250AB | 22µF、25V、X7R、±20%、1210 | 比較候補。3.3V時の実効容量下限・温度特性・正式承認仕様を未確認。TIの3.3µH/22µF安定性条件への適合は未判定 |
+| Hall/MUX/RP2040各ローカルバイパス | Murata GRM188R72A104KA35D | 100nF、100V、X7R、±10%、0603 | 候補型番をBOMへ記載。電源ピン直近配置と実機ノイズ確認が必要 |
+| RP2040 VREG_VIN/VREG_VOUT | TDK C1608X7R1C105K080AC | 1µF、16V、X7R、±10%、0603 | 候補型番をBOMへ記載。RP2040公式配置条件に従う |
+
+### TPS22918の入力容量案を保留
+
+従来BOMのTPS22918 VIN側47µF×2案は採用しない。TIのTPS22918資料は通常1µFのCINで十分とし、負荷容量CLがCINより大きい場合の電源断時の挙動や、重負荷時の入力電圧降下に注意を求めている。したがってCIN/CLの比、突入電流、電源断時の逆流・VIN droopを回路全体で再設計する。新しい容量値は実測前に確定しない。
+
+### 採用ゲート
+
+1. C58/C59の最新メーカー納入仕様書と、使用電圧・温度での実効容量保証範囲を取得する。
+2. TPS62162の入力/出力容量とLC安定性条件を、最悪容量・インダクタンスで照合する。
+3. 47キー全センサー同時ON、USB列挙前後、起動/停止、負荷過渡を含む電源波形・リップル・温度を測定する。
+4. 測定結果が揃うまで、Buck・コンデンサ・TPS22918周辺回路は製造承認しない。
+
+参照: TI TPS62162 https://www.ti.com/lit/ds/symlink/tps62162.pdf / TI TPS22918 https://www.ti.com/lit/ds/symlink/tps22918.pdf / RP2040 hardware design guide https://datasheets.raspberrypi.com/rp2040/hardware-design-with-rp2040.pdf
