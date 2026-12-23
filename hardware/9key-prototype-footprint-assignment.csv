@@ -1,7 +1,7 @@
 reference,quantity,manufacturer,manufacturer_part_number,ti_package_code,ti_package_type,kicad_footprint_candidate,assignment_status,required_verification
-U1-U9,9,Texas Instruments,DRV5055A3QDBZR,DBZ,SOT-23 (3-pin),Package_TO_SOT_SMD:SOT-23,候補割当,TI外形図とKiCadランド寸法・ピン1方向を照合して確定
-U10-U12,3,Texas Instruments,CD74HC4067M96,DW,SOIC (24-pin),Package_SO:SOIC-24W_7.5x15.4mm_P1.27mm,候補割当,TI DW外形図とKiCadランド寸法・ピン1方向を照合して確定
-U13,1,Texas Instruments,TPS22919DCKR,DCK,SOT-SC70 (6-pin),Package_TO_SOT_SMD:SOT-363_SC-70-6,候補割当,TI DCK外形図とKiCadランド寸法・ピン1方向を照合して確定
+U1-U9,9,Texas Instruments,DRV5055A3QDBZR,DBZ,SOT-23 (3-pin),Package_TO_SOT_SMD:SOT-23,外形・端子配置の対応確認済み（ランド最終検証前）,TI DRV5055-Q1 Rev.EのDBZ上面図（1=VCC/2=OUT/3=GND）とKiCad SOT-23パッド番号・向きが一致。PCB DRCと製造元ランド推奨値の最終確認は未実施
+U10-U12,3,Texas Instruments,CD74HC4067M96,DW,SOIC (24-pin),Package_SO:SOIC-24W_7.5x15.4mm_P1.27mm,外形・端子配置の対応確認済み（ランド最終検証前）,TI CD74HCx4067 Rev.DのDW/SOIC-24上面図・1.27mmピッチ・1番ピン方向とKiCad SOIC-24Wが一致。PCB DRCと製造元ランド推奨値の最終確認は未実施
+U13,1,Texas Instruments,TPS22919DCKR,DCK,SOT-SC70 (6-pin),Package_TO_SOT_SMD:SOT-363_SC-70-6,外形・端子配置の対応確認済み（ランド最終検証前）,TI TPS22919 Rev.BのDCK/SC-70-6上面図（1=IN/2=GND/3=ON/4=NC/5=QOD/6=OUT）とKiCad SOT-363パッド番号・向きが一致。PCB DRCと製造元ランド推奨値の最終確認は未実施
 C1-C9,9,未確定,未確定,未確定,未確定,未確定,保留,容量・定格電圧・誘電体・DCバイアス特性を確定してから選定
 C10-C12,3,未確定,未確定,未確定,未確定,未確定,保留,容量・定格電圧・誘電体・DCバイアス特性を確定してから選定
 C13,1,未確定,未確定,未確定,未確定,未確定,保留,1uFの定格電圧・誘電体・TPS22919入力条件を照合して選定

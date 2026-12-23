@@ -163,7 +163,7 @@
 					(justify left)
 				)
 			)
-			(property "Footprint" ""
+			(property "Footprint" "Package_SO:SOIC-24W_7.5x15.4mm_P1.27mm"
 				(at 26.67 -25.4 0)
 				(effects
 					(font
@@ -182,7 +182,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "High-Speed CMOS Logic 16-Channel Analog Multiplexer/Demultiplexer, SSOP-24"
+			(property "Description" "High-Speed CMOS Logic 16-Channel Analog Multiplexer/Demultiplexer, SOIC-24W"
 				(at 0 0 0)
 				(effects
 					(font
@@ -200,7 +200,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_fp_filters" "SSOP*5.3x8.2mm*P0.65mm*"
+			(property "ki_fp_filters" "SOIC*7.5x15.4mm*P1.27mm*"
 				(at 0 0 0)
 				(effects
 					(font
@@ -800,7 +800,7 @@
   (on_board yes)
   (property "Reference" "U" (at 0 8.89 0) (effects (font (size 1.27 1.27))))
   (property "Value" "TPS22919DCKR" (at 0 -8.89 0) (effects (font (size 1.27 1.27))))
-  (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Footprint" "Package_TO_SOT_SMD:SOT-363_SC-70-6" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps22919.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (symbol "TPS22919DCKR_0_1"
     (rectangle (start -5.08 6.35) (end 5.08 -6.35) (stroke (width 0.254) (type default)) (fill (type background))))
@@ -1476,7 +1476,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Package_SO:SOIC-24W_7.5x15.4mm_P1.27mm"
 			(at 184.15 39.37 0)
 			(effects
 				(font
@@ -1495,7 +1495,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "High-Speed CMOS Logic 16-Channel Analog Multiplexer/Demultiplexer, SSOP-24"
+		(property "Description" "High-Speed CMOS Logic 16-Channel Analog Multiplexer/Demultiplexer, SOIC-24W"
 			(at 210.82 64.77 0)
 			(effects
 				(font
@@ -1606,7 +1606,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Package_SO:SOIC-24W_7.5x15.4mm_P1.27mm"
 			(at 184.15 95.25 0)
 			(effects
 				(font
@@ -1625,7 +1625,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "High-Speed CMOS Logic 16-Channel Analog Multiplexer/Demultiplexer, SSOP-24"
+		(property "Description" "High-Speed CMOS Logic 16-Channel Analog Multiplexer/Demultiplexer, SOIC-24W"
 			(at 210.82 120.65 0)
 			(effects
 				(font
@@ -1736,7 +1736,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Package_SO:SOIC-24W_7.5x15.4mm_P1.27mm"
 			(at 184.15 149.86 0)
 			(effects
 				(font
@@ -1755,7 +1755,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "High-Speed CMOS Logic 16-Channel Analog Multiplexer/Demultiplexer, SSOP-24"
+		(property "Description" "High-Speed CMOS Logic 16-Channel Analog Multiplexer/Demultiplexer, SOIC-24W"
 			(at 210.82 175.26 0)
 			(effects
 				(font
@@ -1841,7 +1841,7 @@
 (symbol (lib_id "karimono_9key:TPS22919DCKR") (at 330.2 76.2 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "8b23d3f1-5f8e-4a18-9c22-000000000558")
 (property "Reference" "U13" (at 320.2 68.2 0) (effects (font (size 1.27 1.27))))
 (property "Value" "TPS22919DCKR" (at 330.2 66.2 0) (effects (font (size 1.27 1.27))))
-(property "Footprint" "" (at 330.2 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Footprint" "Package_TO_SOT_SMD:SOT-363_SC-70-6" (at 330.2 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps22919.pdf" (at 330.2 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (pin "1" (uuid "8b23d3f1-5f8e-4a18-9c22-000000000559"))
 (pin "2" (uuid "8b23d3f1-5f8e-4a18-9c22-000000000560"))
