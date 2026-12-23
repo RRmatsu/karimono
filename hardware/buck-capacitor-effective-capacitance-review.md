@@ -93,3 +93,14 @@ MurataはSimSurfingでDCバイアス・温度特性の表示とCSV等のデー�
 - Murata公式部品一覧（GRM32ER71C226KEA8、General Purpose）: https://www.murata.com/-/media/webrenewal/tool/library/common-pdf/static-model/component-list-s-mlcc-2506.ashx
 - Murata GRM32ER71C226KEA8 Reference Sheet: https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM32ER71C226KEA8-01A.pdf
 - Murata SimSurfing DCバイアス特性の取得方法: https://www.murata.com/ja-jp/support/faqs/capacitor/ceramiccapacitor/char/0050
+
+
+## 8. C59候補の供給ライフサイクル確認
+
+Murata GRM32ER71C226KEA8Lについて、Murata SimSurfing部品一覧はIn Productionと表示するが、Mouserの製品ページには2025-09-12付のProduct Discontinuation Notificationが掲載されている。両者の情報が一致しないため、供給継続を確認できたとは扱わない。MouserのEOL通知が当該品番・包装コードLに適用されるか、Murataの正式な後継品があるかを確認するまで量産採用候補から保留する。
+
+また、旧KEA8型番のDCバイアス特性資料は流通サイトに掲載されているが、古い代表特性資料であり、現行ロットの保証値ではない。3.3V時の容量を曲線から読み取った値を保証値として使用しない。SimSurfingの現行モデルと正式承認仕様書の取得が必要。
+
+参照:
+- Murata SimSurfing（GRM32ER71C226KEA8、In Production表示）: https://ds.murata.com/simsurfing/mlcc.html?oripartnumbers=%5B%22GRM32ER71C226KEA8L%22%5D&partnumbers=%5B%22GRM32ER71C226KEA8%22%5D
+- Mouser（GRM32ER71C226KEA8L、EOL通知掲載）: https://www.mouser.jp/ja/ProductDetail/Murata-Electronics/GRM32ER71C226KEA8L
