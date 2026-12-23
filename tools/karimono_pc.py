@@ -307,7 +307,19 @@ class KarimonoApp:
             self.last_device_info = info
             self.last_release_result = result
             self.show_device(info)
-            compatible = "更新適合性確認済み" if result["compatible"] else "更新停止（実機適合性／基板リビジョン未確認）"
+            revision_ok = (
+                info["hardware_revision"] is not None
+                and karimono_update.revision_in_range(
+                    info["hardware_revision"],
+                    result["hardware"].get("revision_min") or "",
+                    result["hardware"].get("revision_max") or "",
+                )
+            )
+            compatible = (
+                "更新適合性確認済み"
+                if result["compatible"] and revision_ok
+                else "更新停止（実機適合性または基板リビジョンが未確認・対象外）"
+            )
             self.release_text.set(
                 f"状態：{result['state']}\n"
                 f"最新版：{result['version']}\n"
@@ -324,7 +336,15 @@ class KarimonoApp:
         if info is None or result is None:
             messagebox.showwarning("先に確認してください", "接続機器の現在版と最新版を比較してください。")
             return
-        if not result["compatible"] or not info["hardware_revision"]:
+        revision_ok = (
+            info["hardware_revision"] is not None
+            and karimono_update.revision_in_range(
+                info["hardware_revision"],
+                result["hardware"].get("revision_min") or "",
+                result["hardware"].get("revision_max") or "",
+            )
+        )
+        if not result["compatible"] or not revision_ok:
             messagebox.showwarning(
                 "更新を停止しました",
                 "実機適合性または基板リビジョンが未確認です。安全のためUF2の取得・書き込みを停止します。"
