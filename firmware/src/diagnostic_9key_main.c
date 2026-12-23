@@ -4,6 +4,7 @@
 #include "hardware/adc.h"
 #include "hardware/gpio.h"
 #include "pico/stdlib.h"
+#include "pico/stdio_usb.h"
 #include "pico/time.h"
 
 enum {
