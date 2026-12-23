@@ -387,10 +387,14 @@ class KarimonoApp:
             return
         drives = karimono_update.find_bootsel_drives()
         if not drives:
-            if self.last_device_info is None:
+            if (
+                self.last_device_info is None
+                or not (self.last_device_info["capabilities"] & 0x0008)
+            ):
                 messagebox.showwarning(
                     "BOOTSELドライブが見つかりません",
-                    "通常USB接続中の機器情報がありません。BOOTSELボタンを押したままUSBを接続してください。"
+                    "接続機器がソフトウェアBOOTSEL移行に対応していません。"
+                    "BOOTSELボタンを押したままUSBを接続してください。"
                 )
                 return
             if messagebox.askyesno(
