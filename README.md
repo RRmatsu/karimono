@@ -47,7 +47,7 @@ Gateron磁気式スイッチを採用した47キーのカスタムキーボー�
 - コマンドラインでは `python tools/karimono_update.py device-info` でUSB機器情報を取得し、`python tools/karimono_update.py check --device` で接続機器の現在版と最新版を比較できます。
 - ファームウェア更新はPCツールを主体とし、GitHub Releasesを正式な配布元にする方針です。`v*`タグの公開時にUF2・SHA-256・配布マニフェストを生成してGitHub Releaseへ添付するワークフローを追加しました（実際のRelease公開は未検証）。
 - UF2の取得には `python tools/karimono_update.py download --hardware-revision A` を使用します。ただし現行Releaseは基板適合性が未確認のため、ツールはダウンロードを拒否します。
-- GUI・CLIともにUSB実機通信は未検証です。校正値はFeature ReportのSAVE_SETTINGSでFlashへ保存し、起動時に復元するコードを追加しました。2スロット・CRC32方式で、アプリ領域末尾から8KiBをリンカーで予約します。Flash書込み・電源断復元は実機未検証です。BOOTSELへの移行とUF2書き込みはまだ手動です。
+- GUI・CLIともにUSB実機通信は未検証です。校正値はFeature ReportのSAVE_SETTINGSでFlashへ保存し、起動時に復元するコードを追加しました。2スロット・CRC32方式で、候補BOMのW25Q128JV（16MiB）を基準にFlash末尾8KiBをリンカーで予約します。専用ボード定義 `firmware/boards/karimono.h` に容量を記載しています。Flash書込み・電源断復元は実機未検証です。BOOTSELへの移行とUF2書き込みはまだ手動です。
 - 詳細仕様：`docs/pc-tool-firmware-update-spec-v0.1.md`
 - 実装管理：GitHub Issue [#2](https://github.com/RRmatsu/karimono/issues/2)
 
