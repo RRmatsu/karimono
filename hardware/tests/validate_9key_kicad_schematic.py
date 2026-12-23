@@ -34,7 +34,7 @@ assert depth == 0, f"括弧が閉じていません: depth={depth}"
 refs = re.findall(r'\(property "Reference" "([^"]+)"', text)
 expected = (
     [f"U{i}" for i in range(1, 14)]
-    + ["J1"]
+    + ["MOD1"]
     + ["R1"]
     + [f"C{i}" for i in range(1, 15)]
 )
@@ -52,7 +52,8 @@ for lib_id, count in {
     "TPS22919DCKR": 1,
     '"R"': 1,
     '"C"': 14,
-    "RP2040_IO": 1,
+    "RP2040_IO": 0,
+    "RaspberryPi_Pico_40Pin": 1,
 }.items():
     actual = text.count(f'(lib_id "karimono_9key:{lib_id.strip(chr(34))}")')
     assert actual == count, f"{lib_id}配置数不一致: {actual}"
@@ -65,5 +66,6 @@ for net in [
 ]:
     assert f'"{net}"' in text, f"ネットラベル不足: {net}"
 
-assert text.count("(no_connect ") == 40, "未使用MUX入力・U13 NCの未接続指定数が不一致"
-print("9キー統合KiCad回路図 構造検証: PASS（KiCad ERCは未実施）")
+assert text.count("(no_connect ") == 62, "未使用MUX入力・Pico未使用ピン・U13 NCの未接続指定数が不一致"
+assert '(property "Footprint" "Module:RaspberryPi_Pico_Common_THT"' in text, "Pico標準フットプリント未割当"
+print("9キー統合KiCad回路図 構造検証: PASS（Pico 40ピン実装を含む）")
