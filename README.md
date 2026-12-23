@@ -42,12 +42,12 @@ Gateron磁気式スイッチを採用した47キーのカスタムキーボー�
 
 ## PCツールとファームウェア更新
 
-- PC側の開発用校正CLIは `tools/karimono_calibrate.py`、Release確認・UF2取得ツールは `tools/karimono_update.py` です。後者はRelease情報の確認、USB HID経由の機器情報取得、UF2取得、SHA-256検証まで実装しています（USB実機通信は未検証）。
-- ファームウェア更新はPCツールを主体とし、GitHub Releasesを正式な配布元にする方針です。
-- `v*`タグの公開時に、UF2・SHA-256・配布マニフェストを生成してGitHub Releaseへ添付するワークフローを追加しました（実際のRelease公開は未検証）。
-- `python -m pip install -r tools/requirements.txt` でHIDライブラリを導入し、`python tools/karimono_update.py device-info` でUSB接続中の機器情報を読み取れます。`python tools/karimono_update.py check --device` なら、USBから現在のファームウェア版を読み取り、その版とGitHub Releaseの最新版を比較します。`python tools/karimono_update.py check --current-version 0.1.0` で最新版を確認し、`python tools/karimono_update.py download --hardware-revision A` で対象リビジョンのUF2を取得・検証できます。現行Releaseは基板適合性が未確認のため、ツールはダウンロードを拒否します。
-- 初期段階ではRP2040のBOOTSELモードへの手動移行を案内します。通常動作中からの自動移行は実機検証後に対応します。
-- BOOTSELへの移行とUF2書き込みはまだ手動です。PC更新ツールは `tools/tests/test_karimono_update.py` で安全条件をテストします。
+- GUI初期版は `tools/karimono_pc.py`、機器情報・Release処理は `tools/karimono_update.py`、開発用校正CLIは `tools/karimono_calibrate.py` です。
+- WindowsではPythonを用意し、リポジトリのルートで `python -m pip install -r tools/requirements.txt` を実行してから、`python tools/karimono_pc.py` でGUIを起動します。GUIはUSB機器情報の取得とGitHub安定版Releaseの確認を行います。
+- コマンドラインでは `python tools/karimono_update.py device-info` でUSB機器情報を取得し、`python tools/karimono_update.py check --device` で接続機器の現在版と最新版を比較できます。
+- ファームウェア更新はPCツールを主体とし、GitHub Releasesを正式な配布元にする方針です。`v*`タグの公開時にUF2・SHA-256・配布マニフェストを生成してGitHub Releaseへ添付するワークフローを追加しました（実際のRelease公開は未検証）。
+- UF2の取得には `python tools/karimono_update.py download --hardware-revision A` を使用します。ただし現行Releaseは基板適合性が未確認のため、ツールはダウンロードを拒否します。
+- GUI・CLIともにUSB実機通信は未検証です。BOOTSELへの移行とUF2書き込みはまだ手動であり、GUI初期版は情報表示のみです。
 - 詳細仕様：`docs/pc-tool-firmware-update-spec-v0.1.md`
 - 実装管理：GitHub Issue [#2](https://github.com/RRmatsu/karimono/issues/2)
 
