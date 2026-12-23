@@ -117,14 +117,73 @@ static bool record_is_valid(const settings_record_t *record) {
             cfg->release >= cfg->actuation ||
             cfg->rapid_trigger < 1u || cfg->rapid_trigger > 1000u ||
             cfg->rapid_trigger_enabled > 1u) return false;
+        const keymap_entry_t entry = {
+            .usage = record->keymap[key].usage,
+            .modifier = record->keymap[key].modifier,
+        };
+        if (!keymap_entry_is_valid(&entry)) return false;
+    }
+    return true;
+}
+
+static bool record_v2_is_valid(const settings_record_v2_t *record) {
+    if (record->magic != SETTINGS_MAGIC ||
+        record->schema_version != 2u ||
+        record->key_count != KARIMONO_KEY_COUNT) return false;
+    if (record->crc32 != crc32_compute(
+            (const uint8_t *)record, offsetof(settings_record_v2_t, crc32))) {
+        return false;
+    }
+    for (unsigned key = 0; key < KARIMONO_KEY_COUNT; ++key) {
+        const stored_calibration_t *item = &record->keys[key];
+        if (item->calibrated > 1u) return false;
+        if (item->calibrated) {
+            const uint16_t rest = item->rest_raw;
+            const uint16_t bottom = item->bottom_raw;
+            const uint16_t span = rest > bottom ? rest - bottom : bottom - rest;
+            if (rest > 4095u || bottom > 4095u || span < 32u) return false;
+        }
+        const stored_rt_config_t *cfg = &record->rt[key];
+        if (cfg->actuation < 1u || cfg->actuation > 1000u ||
+            cfg->release >= cfg->actuation ||
+            cfg->rapid_trigger < 1u || cfg->rapid_trigger > 1000u ||
+            cfg->rapid_trigger_enabled > 1u) return false;
     }
     return true;
 }
 
 static bool read_slot(uint32_t offset, settings_record_t *record) {
     const uint8_t *flash_data = (const uint8_t *)(XIP_BASE + offset);
-    memcpy(record, flash_data, sizeof(*record));
-    return record_is_valid(record);
+    const uint16_t schema_version =
+        (uint16_t)flash_data[4] | ((uint16_t)flash_data[5] << 8);
+    if (schema_version == SETTINGS_SCHEMA_VERSION) {
+        memcpy(record, flash_data, sizeof(*record));
+        return record_is_valid(record);
+    }
+    if (schema_version == 2u) {
+        settings_record_v2_t legacy;
+        memcpy(&legacy, flash_data, sizeof(legacy));
+        if (!record_v2_is_valid(&legacy)) return false;
+
+        memset(record, 0xFF, sizeof(*record));
+        record->magic = legacy.magic;
+        record->schema_version = SETTINGS_SCHEMA_VERSION;
+        record->key_count = legacy.key_count;
+        record->sequence = legacy.sequence;
+        record->reserved = legacy.reserved;
+        memcpy(record->keys, legacy.keys, sizeof(record->keys));
+        memcpy(record->rt, legacy.rt, sizeof(record->rt));
+        for (uint8_t key = 0; key < KARIMONO_KEY_COUNT; ++key) {
+            keymap_entry_t entry;
+            if (!keymap_get_default(key, &entry)) return false;
+            record->keymap[key].usage = entry.usage;
+            record->keymap[key].modifier = entry.modifier;
+        }
+        record->crc32 = crc32_compute(
+            (const uint8_t *)record, offsetof(settings_record_t, crc32));
+        return true;
+    }
+    return false;
 }
 
 static bool sequence_is_newer(uint32_t a, uint32_t b) {
