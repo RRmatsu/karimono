@@ -4,6 +4,7 @@
 #include "sensor_calibration.h"
 #include "sensor_settings.h"
 #include "rt_engine.h"
+#include "keymap.h"
 #include "tusb.h"
 
 #define KARIMONO_FEATURE_REPORT_ID 2u
@@ -31,7 +32,9 @@ enum {
     CMD_GET_STATUS = 0x07,
     CMD_GET_RT_CONFIG = 0x08,
     CMD_SET_RT_CONFIG = 0x09,
-    CMD_ENTER_BOOTSEL = 0x0A
+    CMD_ENTER_BOOTSEL = 0x0A,
+    CMD_GET_KEYMAP = 0x0B,
+    CMD_SET_KEYMAP = 0x0C
 };
 enum {
     STATUS_OK = 0x00,
@@ -70,7 +73,7 @@ static void process_feature_request(const uint8_t *request, uint8_t *response) {
         response[1] = STATUS_OK;
         write_u16(&response[4], 0x0001); /* protocol 0.1 */
         write_u16(&response[6], KARIMONO_KEY_COUNT);
-        write_u16(&response[8], 0x000F); /* raw + calibration + Flash + RT settings + BOOTSEL */
+        write_u16(&response[8], 0x001F); /* raw + calibration + Flash + RT + BOOTSEL + keymap */
         write_u16(&response[10], KARIMONO_FW_VERSION_MAJOR);
         write_u16(&response[12], KARIMONO_FW_VERSION_MINOR);
         write_u16(&response[14], KARIMONO_FW_VERSION_PATCH);
@@ -165,6 +168,33 @@ static void process_feature_request(const uint8_t *request, uint8_t *response) {
         response[1] = STATUS_OK;
         bootsel_request_pending = true;
         break;
+    case CMD_GET_KEYMAP: {
+        keymap_entry_t entry;
+        if (key >= KARIMONO_KEY_COUNT) response[1] = STATUS_INVALID_KEY;
+        else if (!keymap_get(key, &entry)) response[1] = STATUS_INVALID_ARGUMENT;
+        else {
+            response[1] = STATUS_OK;
+            response[4] = entry.usage;
+            response[6] = entry.modifier;
+        }
+        break;
+    }
+    case CMD_SET_KEYMAP: {
+        const keymap_entry_t entry = {
+            .usage = request[4],
+            .modifier = request[6],
+        };
+        if (key >= KARIMONO_KEY_COUNT) response[1] = STATUS_INVALID_KEY;
+        else if (request[5] != 0u || request[7] != 0u ||
+                 !keymap_set(key, &entry)) {
+            response[1] = STATUS_INVALID_ARGUMENT;
+        } else {
+            response[1] = STATUS_OK;
+            response[4] = entry.usage;
+            response[6] = entry.modifier;
+        }
+        break;
+    }
     case CMD_GET_STATUS: {
         uint16_t calibrated = 0;
         for (uint8_t i = 0; i < KARIMONO_KEY_COUNT; ++i) {
