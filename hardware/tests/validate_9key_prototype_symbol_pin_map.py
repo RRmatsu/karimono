@@ -13,7 +13,7 @@ def pins(kind, mpn):
             if r["部品種別"] == kind and r["メーカー型番"] == mpn}
 
 hall = pins("Hall", "DRV5055A3QDBZR")
-assert hall == {"1": "GND", "2": "VCC", "3": "OUT"}, hall
+assert hall == {"1": "VCC", "2": "OUT", "3": "GND"}, hall
 
 mux = pins("MUX", "CD74HC4067M96")
 expected_mux = {
