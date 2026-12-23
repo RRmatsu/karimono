@@ -2,6 +2,7 @@
 """Release更新ツールの安全条件テスト。"""
 
 import hashlib
+import json
 import sys
 import tempfile
 import unittest
@@ -18,6 +19,10 @@ from karimono_update import (
     validate_manifest,
     decode_device_info,
     read_device_info,
+    install_uf2_to_bootsel,
+    request_bootsel,
+    wait_for_bootsel_drive,
+    load_latest_release,
 )
 
 
@@ -103,6 +108,105 @@ class UpdateToolTests(unittest.TestCase):
         self.assertTrue(fake.closed)
         self.assertEqual(info["key_count"], 47)
         self.assertEqual(info["firmware_version"], "1.0.0")
+
+    def test_hardware_revision_code_maps_to_letter(self):
+        data = bytearray(64)
+        data[0] = 1
+        data[1] = 0
+        data[16:18] = bytes((1, 0))
+        data[18:20] = bytes((1, 0))
+        data[8:10] = bytes((0x0F, 0))
+        info = decode_device_info(data)
+        self.assertEqual(info["hardware_revision"], "A")
+        self.assertEqual(info["capabilities"], 0x000F)
+
+    def test_install_uf2_to_verified_bootsel_volume(self):
+        payload = b"valid uf2"
+        digest = hashlib.sha256(payload).hexdigest()
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "firmware.uf2"
+            source.write_bytes(payload)
+            target_dir = Path(directory) / "RPI-RP2"
+            target_dir.mkdir()
+            with patch("karimono_update.get_volume_label", return_value="RPI-RP2"):
+                target = install_uf2_to_bootsel(source, target_dir, digest)
+            self.assertEqual(target.read_bytes(), payload)
+
+    def test_install_rejects_wrong_bootsel_volume_label(self):
+        payload = b"valid uf2"
+        digest = hashlib.sha256(payload).hexdigest()
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "firmware.uf2"
+            source.write_bytes(payload)
+            target_dir = Path(directory) / "NOT-BOOTSEL"
+            target_dir.mkdir()
+            with patch("karimono_update.get_volume_label", return_value="DATA"):
+                with self.assertRaisesRegex(UpdateError, "RPI-RP2"):
+                    install_uf2_to_bootsel(source, target_dir, digest)
+            self.assertFalse((target_dir / source.name).exists())
+
+    def test_install_rejects_changed_uf2_hash(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "firmware.uf2"
+            source.write_bytes(b"tampered")
+            target_dir = Path(directory) / "RPI-RP2"
+            target_dir.mkdir()
+            with self.assertRaisesRegex(UpdateError, "SHA-256"):
+                install_uf2_to_bootsel(source, target_dir, "0" * 64)
+            self.assertFalse((target_dir / source.name).exists())
+
+    def test_request_bootsel_sends_vendor_command_and_closes(self):
+        class FakeDevice:
+            def __init__(self):
+                self.closed = False
+
+            def open(self, vid, pid):
+                self.opened = (vid, pid)
+
+            def send_feature_report(self, payload):
+                self.payload = payload
+                return len(payload)
+
+            def close(self):
+                self.closed = True
+
+        fake = FakeDevice()
+        request_bootsel(lambda: fake)
+        self.assertEqual(fake.opened, (0xCAFE, 0x4010))
+        self.assertEqual(len(fake.payload), 65)
+        self.assertEqual(fake.payload[0], 2)
+        self.assertEqual(fake.payload[1], 0x0A)
+        self.assertTrue(fake.closed)
+
+    def test_wait_for_single_bootsel_drive(self):
+        with patch("karimono_update.find_bootsel_drives", return_value=["D:" + "\\"]):
+            self.assertEqual(wait_for_bootsel_drive(timeout=0.1), "D:" + "\\")
+
+    def test_wait_rejects_multiple_bootsel_drives(self):
+        with patch("karimono_update.find_bootsel_drives", return_value=["D:" + "\\", "E:" + "\\"]):
+            with self.assertRaisesRegex(UpdateError, "複数"):
+                wait_for_bootsel_drive(timeout=0.1)
+
+    def test_rejects_manifest_release_tag_mismatch(self):
+        manifest, _, _ = self.manifest()
+        release = {
+            "draft": False,
+            "prerelease": False,
+            "tag_name": "v9.9.9",
+            "assets": [{
+                "name": "manifest.json",
+                "browser_download_url": "https://example.invalid/manifest.json",
+            }],
+        }
+        responses = [json.dumps(release).encode(), json.dumps(manifest).encode()]
+        with patch("karimono_update.http_get", side_effect=responses):
+            with self.assertRaisesRegex(UpdateError, "タグとマニフェスト"):
+                load_latest_release()
+
+    def test_rejects_invalid_hardware_revision_range(self):
+        manifest, assets, _ = self.manifest(revision_min="AA")
+        with self.assertRaisesRegex(UpdateError, "リビジョン形式"):
+            validate_manifest(manifest, assets)
 
     def test_version_comparison_values(self):
         self.assertEqual(parse_version("v1.2.3"), (1, 2, 3))

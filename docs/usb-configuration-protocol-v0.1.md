@@ -39,6 +39,7 @@ PC側ツールからセンサー診断、47キー校正、Rapid Trigger設定、
 | 0x07 | GET_STATUS | なし | value1=校正済みキー数、value2=センサー電源状態、value3=firmware status flags |
 | 0x08 | GET_RT_CONFIG | key_id | value1=作動点、value2=固定リセット点、value3=Rapid Trigger幅、offset 10 bit0=有効 |
 | 0x09 | SET_RT_CONFIG | key_id、value1=作動点、value2=固定リセット点、value3=Rapid Trigger幅、offset 10 bit0=有効 |
+| 0x0A | ENTER_BOOTSEL | なし | RP2040 ROM BOOTSELへの移行要求。PCは要求送信後、RPI-RP2ドライブの出現を待つ。
 
 ### GET_INFO 機器情報拡張（Little-endian uint16）
 
@@ -52,9 +53,9 @@ PC側ツールからセンサー診断、47キー校正、Rapid Trigger設定、
 | 20 | USB VID | 開発用 0xCAFE |
 | 22 | USB PID | 開発用 0x4010 |
 
-基板リビジョンは現時点で確定していないため、ファームウェアは0（未確定）を返す。PCツールは0を特定リビジョンとして扱ってはならず、更新互換性の判定には使用しない。
+基板リビジョンは現時点で確定していないため、ファームウェアは0（未確定）を返す。PCツールは0を特定リビジョンとして扱ってはならず、更新互換性の判定には使用しない。将来のコード割当は1=A、2=B、…、26=Zとし、未割当値は不明として扱う。
 
-GET_INFOのcapability flags（offset 8）はビットフラグとする。bit 0は生ADC値取得・RAM校正、bit 1はFlash設定保存・読み込み、bit 2はRapid Trigger設定の読み書きを示す。現行実装は0x0007を返す。
+GET_INFOのcapability flags（offset 8）はビットフラグとする。bit 0は生ADC値取得・RAM校正、bit 1はFlash設定保存・読み込み、bit 2はRapid Trigger設定の読み書き、bit 3はRP2040 ROM BOOTSELへのソフトウェア移行を示す。現行実装は0x000Fを返す。
 
 ## Statusコード
 
@@ -105,7 +106,7 @@ GET_INFOのcapability flags（offset 8）はビットフラグとする。bit 0�
 - GET_RAWはsensor_scan_readの最新フレームから返す。センサー電源OFFまたはUSB未mount時はSENSOR_NOT_READY。
 - SET_CALIBRATIONはRAM上の値を更新する。永続化はSAVE_SETTINGSで明示的に行う。
 - 起動時にLOAD_SETTINGS相当の復元処理を実行する。保存レコードが無効・未作成の場合は未校正状態で起動する。
-- Rapid Trigger設定はコマンド0x08/0x09でキーごとに読み書きする。設定は校正値と同じFlash二重スロットレコードに保存する。キーマップ設定は別途後続実装とする。
+- Rapid Trigger設定はコマンド0x08/0x09でキーごとに読み書きする。設定は校正値と同じFlash二重スロットレコードに保存する。キーマップ設定は別途後続実装とする。ENTER_BOOTSEL受信後、メインループは250ms待機してから`reset_usb_boot(0, 0)`を呼び出す。
 
 ## 未確定・検証事項
 

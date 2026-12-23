@@ -1,4 +1,5 @@
 #include "pico/stdlib.h"
+#include "pico/bootrom.h"
 
 #include "keymap.h"
 #include "rt_engine.h"
@@ -24,6 +25,12 @@ int main(void) {
 
     while (true) {
         usb_hid_task();
+
+        if (usb_hid_take_bootsel_request()) {
+            /* Feature Reportの応答がホストへ届く時間を確保してからROMへ移行する。 */
+            sleep_ms(250);
+            reset_usb_boot(0, 0);
+        }
 
         /*
          * USB configuration完了前は47個のHallセンサーを給電しない。

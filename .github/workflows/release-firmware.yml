@@ -27,9 +27,11 @@ jobs:
       - name: USB電源シーケンステスト
         run: python3 firmware/tests/test_usb_power_sequence.py
       - name: PCツール構文検査
-        run: python3 -m py_compile tools/karimono_update.py tools/karimono_pc.py tools/karimono_calibrate.py
+        run: python3 -m py_compile tools/karimono_update.py tools/karimono_pc.py tools/karimono_calibrate.py tools/create_release_manifest.py
       - name: PC更新ツール安全性テスト
         run: python3 tools/tests/test_karimono_update.py
+      - name: Releaseマニフェスト生成テスト
+        run: python3 tools/tests/test_release_manifest.py
       - name: C言語単体テスト
         run: |
           cc -std=c11 -Wall -Wextra -Werror -Ifirmware/include firmware/src/rt_engine.c firmware/tests/test_rt_engine.c -o /tmp/test_rt_engine
@@ -41,9 +43,41 @@ jobs:
           cc -std=c11 -Wall -Wextra -Werror -Ifirmware/tests/fakes -Ifirmware/include firmware/src/sensor_calibration.c firmware/src/rt_engine.c firmware/src/sensor_settings.c firmware/tests/test_sensor_settings.c -o /tmp/test_sensor_settings
           /tmp/test_sensor_settings
 
-  build-and-release:
-    name: UF2ビルドとRelease公開
+  windows-pc-tool:
+    name: Windows版PCツール作成
     needs: host-tests
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - name: ソース取得
+        uses: actions/checkout@v4
+      - name: Python導入
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 依存ライブラリ導入
+        run: python -m pip install -r tools/requirements.txt pyinstaller
+      - name: PCツール構文検査
+        run: python -m py_compile tools/karimono_pc.py tools/karimono_update.py tools/karimono_calibrate.py
+      - name: Windows実行ファイル作成
+        run: python -m PyInstaller --noconfirm --clean --onefile --windowed --name karimono --paths tools --collect-all hid tools/karimono_pc.py
+      - name: EXEのSHA-256を作成
+        shell: pwsh
+        run: |
+          $hash = (Get-FileHash dist/karimono.exe -Algorithm SHA256).Hash.ToLower()
+          "$hash  karimono.exe" | Out-File -Encoding ascii dist/karimono.exe.sha256
+      - name: EXEとチェックサムを成果物として保存
+        uses: actions/upload-artifact@v4
+        with:
+          name: karimono-windows-pc-tool
+          path: |
+            dist/karimono.exe
+            dist/karimono.exe.sha256
+          if-no-files-found: error
+
+  build-and-release:
+    name: UF2・PCツールのRelease公開
+    needs: [host-tests, windows-pc-tool]
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -66,7 +100,13 @@ jobs:
           cmake -S firmware -B build -DPICO_SDK_PATH="$PICO_SDK_PATH" -DPICO_BOARD=karimono
           cmake --build build --parallel
 
-      - name: UF2とチェックサム・マニフェストを作成
+      - name: Windows版PCツール成果物を取得
+        uses: actions/download-artifact@v4
+        with:
+          name: karimono-windows-pc-tool
+          path: release-assets/windows-pc-tool
+
+      - name: UF2・PCツール・チェックサム・マニフェストを作成
         env:
           RELEASE_VERSION: ${{ github.ref_name }}
           REPOSITORY: ${{ github.repository }}
@@ -75,45 +115,8 @@ jobs:
           cp build/karimono_firmware.uf2 release-assets/karimono_firmware.uf2
           cd release-assets
           sha256sum karimono_firmware.uf2 > karimono_firmware.uf2.sha256
-          python3 - <<'PY'
-          import hashlib
-          import json
-          import os
-          from pathlib import Path
+          python3 ../tools/create_release_manifest.py --firmware karimono_firmware.uf2 --pc-tool windows-pc-tool/karimono.exe --version "$RELEASE_VERSION" --repository "$REPOSITORY" --output manifest.json
 
-          firmware = Path("karimono_firmware.uf2")
-          digest = hashlib.sha256(firmware.read_bytes()).hexdigest()
-          version = os.environ["RELEASE_VERSION"]
-          repository = os.environ["REPOSITORY"]
-          manifest = {
-              "schema_version": 1,
-              "product": "karimono",
-              "release_version": version,
-              "channel": "stable",
-              "hardware": {
-                  "model": "karimono-rp2040",
-                  "revision_min": None,
-                  "revision_max": None,
-                  "compatibility_status": "要実機確認"
-              },
-              "minimum_pc_tool_version": "0.1.0",
-              "firmware": {
-                  "file": firmware.name,
-                  "asset_name": firmware.name,
-                  "sha256": digest
-              },
-              "release_url": f"https://github.com/{repository}/releases/tag/{version}",
-              "release_notes": [],
-              "update_notes": [
-                  "基板リビジョンと実機適合性を確認してから書き込んでください。",
-                  "初期版ではBOOTSELモードへの手動移行が必要です。"
-              ]
-          }
-          Path("manifest.json").write_text(
-              json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
-              encoding="utf-8"
-          )
-          PY
 
       - name: GitHub Releaseを作成
         uses: softprops/action-gh-release@v2
@@ -124,3 +127,5 @@ jobs:
             release-assets/karimono_firmware.uf2
             release-assets/karimono_firmware.uf2.sha256
             release-assets/manifest.json
+            release-assets/windows-pc-tool/karimono.exe
+            release-assets/windows-pc-tool/karimono.exe.sha256

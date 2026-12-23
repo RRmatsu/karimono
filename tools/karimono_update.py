@@ -2,15 +2,18 @@
 """karimono GitHub Release確認・安全なUF2取得ツール（初期版）。
 
 このツールはRelease情報の確認、UF2の取得・SHA-256検証、
-USB HID経由の機器情報取得を行います。
-BOOTSELへの移行やUF2書き込みはまだ自動化しません。
+USB HID経由の機器情報取得、WindowsのRPI-RP2ドライブ検出、UF2書き込みを行います。
+BOOTSELボタン操作は手動で、更新後の版数確認が必要です。
 """
 
 import argparse
+import ctypes
 import hashlib
 import json
 import re
+import shutil
 import sys
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -25,6 +28,7 @@ USB_PID = 0x4010
 FEATURE_REPORT_ID = 2
 FEATURE_REPORT_SIZE = 64
 CMD_GET_INFO = 0x01
+CMD_ENTER_BOOTSEL = 0x0A
 
 
 class UpdateError(RuntimeError):
@@ -75,7 +79,7 @@ def decode_device_info(data):
         ),
         "hardware_model": "karimono-rp2040" if model_code == 1 else f"不明（0x{model_code:04X}）",
         "hardware_model_code": model_code,
-        "hardware_revision": None if revision_code == 0 else str(revision_code),
+        "hardware_revision": (chr(64 + revision_code) if 1 <= revision_code <= 26 else None),
         "hardware_revision_code": revision_code,
         "vid": _read_u16(data, 20),
         "pid": _read_u16(data, 22),
@@ -138,6 +142,8 @@ def load_latest_release():
         manifest = json.loads(http_get(assets["manifest.json"]))
     except (json.JSONDecodeError, UnicodeDecodeError) as exc:
         raise UpdateError("ReleaseマニフェストをJSONとして読み取れません") from exc
+    if manifest.get("release_version") != release.get("tag_name"):
+        raise UpdateError("Releaseタグとマニフェストのバージョンが一致しません")
     return release, manifest, assets
 
 
@@ -153,6 +159,13 @@ def validate_manifest(manifest, assets):
     hardware = manifest.get("hardware") or {}
     if hardware.get("model") != HARDWARE_MODEL:
         raise UpdateError("対象ハードウェアが一致しません")
+    minimum = hardware.get("revision_min")
+    maximum = hardware.get("revision_max")
+    for revision in (minimum, maximum):
+        if revision is not None and not re.fullmatch(r"[A-Z]", str(revision)):
+            raise UpdateError("マニフェストの基板リビジョン形式が不正です")
+    if minimum and maximum and minimum > maximum:
+        raise UpdateError("基板リビジョンの対象範囲が逆転しています")
     firmware = manifest.get("firmware") or {}
     filename = firmware.get("file")
     digest = firmware.get("sha256", "")
@@ -189,6 +202,12 @@ def check_release(current_version=None):
             hardware.get("compatibility_status") == "確認済み"
             and bool(hardware.get("revision_min"))
             and bool(hardware.get("revision_max"))
+            and revision_in_range(
+                hardware.get("revision_min"), hardware.get("revision_min"), hardware.get("revision_max")
+            )
+            and revision_in_range(
+                hardware.get("revision_max"), hardware.get("revision_min"), hardware.get("revision_max")
+            )
         ),
         "release_url": release.get("html_url", ""),
         "notes": manifest.get("update_notes", []),
@@ -217,6 +236,117 @@ def download_verified(output_path, hardware_revision):
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_bytes(data)
     return version, destination, actual
+
+
+
+def find_bootsel_drives():
+    """WindowsでボリュームラベルがRPI-RP2のドライブだけを返す。"""
+    if sys.platform != "win32":
+        return []
+    kernel32 = ctypes.windll.kernel32
+    mask = kernel32.GetLogicalDrives()
+    drives = []
+    for index in range(26):
+        if not (mask & (1 << index)):
+            continue
+        root = chr(65 + index) + ":\\"
+        label = ctypes.create_unicode_buffer(261)
+        filesystem = ctypes.create_unicode_buffer(261)
+        serial = ctypes.c_ulong()
+        maximum_component = ctypes.c_ulong()
+        flags = ctypes.c_ulong()
+        ok = kernel32.GetVolumeInformationW(
+            root, label, len(label), ctypes.byref(serial),
+            ctypes.byref(maximum_component), ctypes.byref(flags),
+            filesystem, len(filesystem)
+        )
+        if ok and label.value.upper() == "RPI-RP2":
+            drives.append(root)
+    return drives
+
+
+def get_volume_label(drive_root):
+    """指定ドライブの現在のボリュームラベルを取得する。"""
+    if sys.platform != "win32":
+        raise UpdateError("BOOTSEL書き込みはWindows版PCツールでのみ利用できます")
+    label = ctypes.create_unicode_buffer(261)
+    filesystem = ctypes.create_unicode_buffer(261)
+    serial = ctypes.c_ulong()
+    maximum_component = ctypes.c_ulong()
+    flags = ctypes.c_ulong()
+    ok = ctypes.windll.kernel32.GetVolumeInformationW(
+        str(drive_root), label, len(label), ctypes.byref(serial),
+        ctypes.byref(maximum_component), ctypes.byref(flags),
+        filesystem, len(filesystem)
+    )
+    if not ok:
+        raise UpdateError("BOOTSELドライブの情報を取得できません")
+    return label.value
+
+
+def request_bootsel(device_factory=None):
+    """通常接続中のRP2040へROM BOOTSEL移行要求を送信する。"""
+    if device_factory is None:
+        try:
+            import hid
+        except ImportError as exc:
+            raise UpdateError("HIDライブラリがありません。requirementsをインストールしてください") from exc
+        device_factory = hid.device
+    device = device_factory()
+    try:
+        device.open(USB_VID, USB_PID)
+        payload = bytearray(FEATURE_REPORT_SIZE)
+        payload[0] = CMD_ENTER_BOOTSEL
+        payload[2] = 1
+        payload[3] = 0xFF
+        written = device.send_feature_report(bytes([FEATURE_REPORT_ID]) + payload)
+        if written != FEATURE_REPORT_SIZE + 1:
+            raise UpdateError("BOOTSEL移行要求の送信長が不正です: " + str(written))
+    except OSError as exc:
+        raise UpdateError("BOOTSEL移行要求をUSB送信できません: " + str(exc)) from exc
+    finally:
+        device.close()
+
+
+def wait_for_bootsel_drive(timeout=15.0, interval=0.25):
+    """RPI-RP2ドライブが1つだけ現れるまで待機する。"""
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        drives = find_bootsel_drives()
+        if len(drives) == 1:
+            return drives[0]
+        if len(drives) > 1:
+            raise UpdateError("RPI-RP2ドライブが複数あります。1台だけ接続してください")
+        time.sleep(interval)
+    raise UpdateError(
+        "BOOTSELドライブが時間内に現れませんでした。手動でBOOTSELボタンを押して再接続してください"
+    )
+
+
+def enter_bootsel_and_wait(timeout=15.0, device_factory=None):
+    """USBコマンドでBOOTSELへ移行し、RPI-RP2ドライブを待つ。"""
+    request_bootsel(device_factory)
+    return wait_for_bootsel_drive(timeout=timeout)
+
+
+def install_uf2_to_bootsel(uf2_path, drive_root, expected_sha256):
+    """RPI-RP2と確認できたドライブへ、検証済みUF2だけを書き込む。"""
+    source = Path(uf2_path)
+    if source.suffix.lower() != ".uf2" or not source.is_file():
+        raise UpdateError("書き込み対象のUF2ファイルがありません")
+    actual = hashlib.sha256(source.read_bytes()).hexdigest()
+    if actual.lower() != expected_sha256.lower():
+        raise UpdateError("書き込み前のSHA-256が一致しません")
+    if get_volume_label(drive_root).upper() != "RPI-RP2":
+        raise UpdateError("書き込み先のボリューム名がRPI-RP2ではありません")
+    destination = Path(drive_root) / source.name
+    try:
+        shutil.copyfile(source, destination)
+    except OSError as exc:
+        raise UpdateError("BOOTSELドライブへの書き込みに失敗しました: " + str(exc)) from exc
+    # UF2ブートローダーは転送完了直後にドライブを切断するため、
+    # 書き込み後の再読込ではなく、コピー完了と再接続後のFW版で確認する。
+    return destination
 
 
 def main():
