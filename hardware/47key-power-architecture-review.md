@@ -219,3 +219,17 @@ C58についても、10µF・25V・0805という定格だけでは5V印加時の
 - TDK C3225X7R1C106K200AB製品情報（NRNDと代替品案内）: https://product.tdk.com/ja/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1C106K200AB
 
 この候補比較はC58/C59の選定完了を意味しない。
+
+
+## 11. C59候補の用途適合性を再確認（2026-12-23）
+
+前節で暫定優先候補としていたMurata GCM32ER71C226KE19Lは、MurataのSimSurfing部品一覧上でPowertrain/Safety for Automotive [AEC-Q200]として分類され、一般用途向けの部品ではない。自作キーボードの一般電子機器用途に対して用途適合性を曖昧にしたまま第一候補に置くのは不適切と判断し、BOMの暫定候補を汎用系列へ変更する。
+
+新しい暫定候補はMurata GRM32ER71C226KEA8L。Murataの公式部品一覧ではGRM32ER71C226KEA8がGeneral Purposeとして掲載され、22µF、16V、X7R、1210、±10%を確認できる。Murataの型番資料も22µF/16V/X7R/±10%を示す。末尾Lは180mmリール包装コード。
+
+ただし、この変更は用途分類と定格の改善であり、C59の採用確定ではない。3.3V DCバイアス後の実効容量曲線・正式承認仕様書の最小容量・ロット供給条件をまだ確認できていない。SimSurfingで対象型番のDC Bias characteristicを3.3V、25°Cおよび想定温度条件で取得し、CSV値を保存する。取得まではBOM状態をprovisionalのままとする。
+
+参照:
+- Murata SimSurfing部品一覧（GRM32ER71C226KEA8、General Purpose、22µF/16V/X7R/±10%）: https://www.murata.com/-/media/webrenewal/tool/library/common-pdf/static-model/component-list-s-mlcc-2506.ashx
+- Murata GRM32ER71C226KEA8公式Reference Sheet: https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM32ER71C226KEA8-01A.pdf
+- Murata SimSurfingの特性表示機能とDCバイアスCSV出力案内: https://www.murata.com/ja-jp/support/faqs/capacitor/ceramiccapacitor/char/0050
