@@ -43,9 +43,11 @@ jobs:
       - name: USB電源シーケンステスト
         run: python3 firmware/tests/test_usb_power_sequence.py
       - name: PCツール構文検査
-        run: python3 -m py_compile tools/karimono_update.py tools/karimono_pc.py tools/karimono_calibrate.py
+        run: python3 -m py_compile tools/karimono_update.py tools/karimono_pc.py tools/karimono_calibrate.py tools/create_release_manifest.py
       - name: PC更新ツール安全性テスト
         run: python3 tools/tests/test_karimono_update.py
+      - name: Releaseマニフェスト生成テスト
+        run: python3 tools/tests/test_release_manifest.py
       - name: Rapid Trigger・校正・キーマップ単体テスト
         run: |
           cc -std=c11 -Wall -Wextra -Werror -Ifirmware/include firmware/src/rt_engine.c firmware/tests/test_rt_engine.c -o /tmp/test_rt_engine
