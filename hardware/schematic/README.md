@@ -10,6 +10,7 @@ BOM: [9キー試作 暫定部品表](../9key-prototype-bom.csv)
 磁気干渉ログ: [9キー測定ログテンプレート](../tests/9key-magnetic-interference-log-template.csv)  
 キー/MUX割当: [9キー試作キー・MUX割当](../6key-prototype-key-mux-assignment.csv)  
 接続表: [9キー試作ネットリスト](../6key-prototype-netlist.csv)  
+シンボル端子表: [9キー試作シンボル端子対応表](../9key-prototype-symbol-pin-map.csv)  
 実寸配置: [9キー試作配置表](../9key-prototype-placement.csv)
 
 磁気干渉評価の主試作は9キー3×3テンキー配置です。中央の5を周囲8キーで囲み、周囲キーの単独・複数押下による中央センサー出力への影響を測定します。
