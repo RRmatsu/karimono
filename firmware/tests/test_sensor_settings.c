@@ -10,6 +10,47 @@
 
 uint8_t mock_flash[8192];
 
+typedef struct __attribute__((packed)) {
+    uint16_t rest_raw;
+    uint16_t bottom_raw;
+    uint8_t calibrated;
+} legacy_calibration_t;
+
+typedef struct __attribute__((packed)) {
+    uint16_t actuation;
+    uint16_t release;
+    uint16_t rapid_trigger;
+    uint8_t rapid_trigger_enabled;
+} legacy_rt_config_t;
+
+typedef struct __attribute__((packed)) {
+    uint32_t magic;
+    uint16_t schema_version;
+    uint16_t key_count;
+    uint32_t sequence;
+    uint32_t reserved;
+    legacy_calibration_t keys[KARIMONO_KEY_COUNT];
+    legacy_rt_config_t rt[KARIMONO_KEY_COUNT];
+    uint32_t crc32;
+    uint8_t padding[184];
+} legacy_settings_v2_t;
+
+_Static_assert(sizeof(legacy_settings_v2_t) == 768, "legacy v2 size");
+
+static uint32_t test_crc32(const uint8_t *data, size_t length) {
+    uint32_t crc = 0xFFFFFFFFu;
+    for (size_t i = 0; i < length; ++i) {
+        crc ^= data[i];
+        for (unsigned bit = 0; bit < 8; ++bit) {
+            const uint32_t mask = (uint32_t)-(int32_t)(crc & 1u);
+            crc = (crc >> 1) ^ (0xEDB88320u & mask);
+        }
+    }
+    return ~crc;
+}
+
+
+
 void flash_range_erase(uint32_t offset, size_t count) {
     assert(offset + count <= sizeof(mock_flash));
     memset(&mock_flash[offset], 0xFF, count);
@@ -92,6 +133,52 @@ int main(void) {
     assert(!sensor_settings_load());
     assert(sensor_calibration_get(0, &value));
     assert(!value.calibrated);
+
+    /* schema v2の既存データを読み込み、キーマップ既定値でschema v3へ移行する。 */
+    memset(mock_flash, 0xFF, sizeof(mock_flash));
+    legacy_settings_v2_t legacy;
+    memset(&legacy, 0xFF, sizeof(legacy));
+    legacy.magic = 0x4B41524Du;
+    legacy.schema_version = 2u;
+    legacy.key_count = KARIMONO_KEY_COUNT;
+    legacy.sequence = 7u;
+    legacy.reserved = 0u;
+    legacy.keys[0].rest_raw = 1000u;
+    legacy.keys[0].bottom_raw = 3000u;
+    legacy.keys[0].calibrated = 1u;
+    for (unsigned key = 0; key < KARIMONO_KEY_COUNT; ++key) {
+        legacy.rt[key].actuation = 500u;
+        legacy.rt[key].release = 400u;
+        legacy.rt[key].rapid_trigger = 30u;
+        legacy.rt[key].rapid_trigger_enabled = 0u;
+    }
+    legacy.rt[46].actuation = 620u;
+    legacy.rt[46].release = 510u;
+    legacy.rt[46].rapid_trigger = 24u;
+    legacy.rt[46].rapid_trigger_enabled = 1u;
+    legacy.crc32 = test_crc32((const uint8_t *)&legacy,
+                              offsetof(legacy_settings_v2_t, crc32));
+    memcpy(mock_flash, &legacy, sizeof(legacy));
+
+    sensor_calibration_reset();
+    rt_engine_init();
+    keymap_init();
+    assert(sensor_settings_load());
+    assert_calibration(0, 1000, 3000);
+    assert(rt_engine_get_config(46, &restored));
+    assert(restored.actuation == 620 && restored.release == 510);
+    assert(restored.rapid_trigger == 24 && restored.rapid_trigger_enabled);
+    assert(keymap_get(46, &restored_map));
+    assert(restored_map.usage == 0 && restored_map.modifier == 0);
+
+    /* v2から移行した後の新規キーマップもschema v3として保存できる。 */
+    const keymap_entry_t migrated_map = {.usage = 0x05, .modifier = 0x01};
+    assert(keymap_set(46, &migrated_map));
+    assert(sensor_settings_save());
+    keymap_init();
+    assert(sensor_settings_load());
+    assert(keymap_get(46, &restored_map));
+    assert(restored_map.usage == 0x05 && restored_map.modifier == 0x01);
 
     return 0;
 }
