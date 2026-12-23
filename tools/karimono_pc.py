@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""karimono Windows向けPCツール GUI初期版。
+"""karimono Windows向けPCツール。
 
-USB機器情報、Release確認、キーごとのセンサー校正を行う。
-Flashへの保存とファームウェア書き込みは未実装。
+USB機器情報、Release確認、キーごとのセンサー校正、校正ウィザードを行う。
+Flash保存は実装済み。ファームウェア書き込みは未実装。
 """
 
 import queue
@@ -32,6 +32,9 @@ class KarimonoApp:
         self.busy = False
         self.rest_value = None
         self.bottom_value = None
+        self.wizard_key = None
+        self.wizard_rest = None
+        self.wizard_state = "idle"
         self.action_buttons = []
 
         outer = ttk.Frame(root, padding=16)
@@ -122,7 +125,27 @@ class KarimonoApp:
         self.add_button(controls, "47キーの校正値をFlashへ保存", self.save_settings)
         self.add_button(controls, "Flashから校正値を読み込む", self.load_settings)
 
+        wizard = ttk.LabelFrame(parent, text="47キー校正ウィザード", padding=12)
+        wizard.pack(fill="x", pady=(0, 12))
+        self.wizard_text = tk.StringVar(
+            value="未開始：開始するとキーID 0から順番に校正します。"
+        )
+        ttk.Label(wizard, textvariable=self.wizard_text, wraplength=660).pack(anchor="w")
+        self.wizard_start_button = self.add_button(
+            wizard, "ウィザード開始（キーID 0から）", self.start_calibration_wizard
+        )
+        self.wizard_rest_button = self.add_button(
+            wizard, "解放位置を測定", self.wizard_capture_rest
+        )
+        self.wizard_bottom_button = self.add_button(
+            wizard, "底打ち位置を測定して登録", self.wizard_capture_bottom
+        )
+        self.wizard_cancel_button = self.add_button(
+            wizard, "ウィザード中止", self.cancel_calibration_wizard
+        )
+
         self.calibration_status = tk.StringVar(value="校正状態：未取得")
+        self.update_wizard_controls()
         ttk.Label(parent, textvariable=self.calibration_status).pack(anchor="w")
 
     def selected_key(self):
@@ -267,10 +290,148 @@ class KarimonoApp:
         )
 
 
-    def save_settings(self):
+    def update_wizard_controls(self):
+        if self.busy:
+            for button in (
+                self.wizard_start_button,
+                self.wizard_rest_button,
+                self.wizard_bottom_button,
+                self.wizard_cancel_button,
+            ):
+                button.configure(state="disabled")
+            self.key_select.configure(state="disabled")
+            return
+
+        active = self.wizard_key is not None
+        self.wizard_start_button.configure(state="disabled" if active else "normal")
+        self.wizard_rest_button.configure(
+            state="normal" if active and self.wizard_state == "rest" else "disabled"
+        )
+        self.wizard_bottom_button.configure(
+            state="normal" if active and self.wizard_state == "bottom" else "disabled"
+        )
+        self.wizard_cancel_button.configure(state="normal" if active else "disabled")
+        self.key_select.configure(state="disabled" if active else "readonly")
+
+    def start_calibration_wizard(self):
+        if self.busy:
+            return
         if not messagebox.askyesno(
+            "47キー校正ウィザード",
+            "キーID 0から46まで順番に校正します。各キーについて、解放位置と底打ち位置を測定してください。開始しますか？",
+        ):
+            return
+        self.wizard_key = 0
+        self.wizard_rest = None
+        self.wizard_state = "rest"
+        self.key_var.set("0")
+        self.rest_value = None
+        self.bottom_value = None
+        self.rest_text.set("解放位置：未測定")
+        self.bottom_text.set("底打ち位置：未測定")
+        self.wizard_text.set("キーID 0 / 46：キーから手を離し、「解放位置を測定」を押してください。")
+        self.status.set("47キー校正ウィザードを開始しました。")
+        self.update_wizard_controls()
+
+    def wizard_capture_rest(self):
+        if self.wizard_key is None or self.wizard_state != "rest" or self.busy:
+            return
+        key = self.wizard_key
+
+        def show(value):
+            self.wizard_rest = value
+            self.rest_value = value
+            self.rest_text.set(f"解放位置：{value}")
+            self.wizard_state = "bottom"
+            self.wizard_text.set(
+                f"キーID {key} / 46：解放位置={value}。キーを底まで押し、"
+                "「底打ち位置を測定して登録」を押してください。"
+            )
+            self.status.set(f"キーID {key} の解放位置を記録しました。")
+            self.update_wizard_controls()
+
+        self.start_task(
+            f"キーID {key} の解放位置を測定しています…",
+            self.board_task(lambda board: board.raw(key)),
+            show,
+        )
+
+    def wizard_capture_bottom(self):
+        if self.wizard_key is None or self.wizard_state != "bottom" or self.busy:
+            return
+        key = self.wizard_key
+        rest = self.wizard_rest
+        if rest is None:
+            self.wizard_state = "rest"
+            self.update_wizard_controls()
+            return
+
+        def task(board):
+            bottom = board.raw(key)
+            if abs(rest - bottom) < 32:
+                raise RuntimeError(
+                    f"キーID {key} のADC差が32未満です。押し込み量と測定位置を確認し、再測定してください。"
+                )
+            board.request(CMD_SET_CALIBRATION, key, rest, bottom)
+            verify = board.request(CMD_GET_CALIBRATION, key)
+            if get_u16(verify, 4) != rest or get_u16(verify, 6) != bottom:
+                raise RuntimeError(f"キーID {key} の校正値読み戻しが一致しません")
+            status = board.request(CMD_GET_STATUS)
+            return bottom, get_u16(status, 4)
+
+        def show(result):
+            bottom, count = result
+            self.bottom_value = bottom
+            self.bottom_text.set(f"底打ち位置：{bottom}")
+            self.calibration_status.set(f"校正状態：設定済み（全47キー中 {count} キー）")
+            if key == 46:
+                self.wizard_key = None
+                self.wizard_rest = None
+                self.wizard_state = "complete"
+                self.wizard_text.set("完了：47キーすべての校正値を設定しました。Flash保存は別途必要です。")
+                self.status.set("47キーの校正値を設定し、読み戻し確認まで完了しました。")
+                self.update_wizard_controls()
+                if messagebox.askyesno(
+                    "47キー校正完了",
+                    "47キーすべての校正が完了しました。校正値を内蔵Flashへ保存しますか？",
+                ):
+                    self.save_settings(confirm=False)
+                return
+
+            self.wizard_key = key + 1
+            self.wizard_rest = None
+            self.wizard_state = "rest"
+            self.key_var.set(str(self.wizard_key))
+            self.rest_value = None
+            self.bottom_value = None
+            self.rest_text.set("解放位置：未測定")
+            self.bottom_text.set("底打ち位置：未測定")
+            self.wizard_text.set(
+                f"キーID {self.wizard_key} / 46：キーから手を離し、「解放位置を測定」を押してください。"
+            )
+            self.status.set(f"キーID {key} の登録完了。次はキーID {self.wizard_key} です。")
+            self.update_wizard_controls()
+
+        self.start_task(
+            f"キーID {key} の底打ち位置を測定・登録しています…",
+            self.board_task(task),
+            show,
+        )
+
+    def cancel_calibration_wizard(self):
+        if self.busy:
+            return
+        self.wizard_key = None
+        self.wizard_rest = None
+        self.wizard_state = "cancelled"
+        self.wizard_text.set("中止しました。途中まで設定した校正値はRAM上に残っています。")
+        self.status.set("47キー校正ウィザードを中止しました。")
+        self.update_wizard_controls()
+
+    def save_settings(self, confirm=True):
+        if confirm and not messagebox.askyesno(
             "校正値を保存",
-            "現在の47キー分の校正値を内蔵Flashへ保存します。保存領域を書き換えます。続行しますか？",
+            "現在の校正値を内蔵Flashへ保存します。保存領域を書き換えます。続行しますか？",
         ):
             return
 
@@ -323,6 +484,7 @@ class KarimonoApp:
                 else:
                     self.status.set("処理を完了できませんでした。")
                     messagebox.showerror("karimono PCツール", value)
+                self.update_wizard_controls()
         except queue.Empty:
             pass
         self.root.after(100, self.poll_results)
