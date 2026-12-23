@@ -280,9 +280,21 @@ class KarimonoApp:
 
     def read_device(self):
         def show(info):
+            self.last_device_info = info
             self.show_device(info)
             self.status.set("USB機器情報を取得しました。")
         self.start_task("USB機器情報を取得しています…", karimono_update.read_device_info, show)
+
+    def check_latest_release(self):
+        def show(result):
+            self.last_release_result = result
+            self.release_text.set(
+                "最新Release：" + result["version"] + "\n"
+                + "対象：" + result["hardware"]["model"] + "\n"
+                + "適合性：" + ("確認済み" if result["compatible"] else "未確認のため更新停止") + "\n"
+                + "Release：" + (result["release_url"] or "URLなし")
+            )
+        self.start_task("GitHubの最新安定版Releaseを確認しています…", karimono_update.check_release, show)
 
     def check_release(self):
         def task():
@@ -292,6 +304,8 @@ class KarimonoApp:
 
         def show(data):
             info, result = data
+            self.last_device_info = info
+            self.last_release_result = result
             self.show_device(info)
             compatible = "更新適合性確認済み" if result["compatible"] else "更新停止（実機適合性／基板リビジョン未確認）"
             self.release_text.set(
