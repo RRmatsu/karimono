@@ -77,3 +77,19 @@ TDK C3225X7R1C226K250ACは22µF、16V、X7R、±10%、1210であるが、TDK公�
 - TDK C3225X7R1C226K250AC（22µF/16V/X7R/±10%、Production NRND）: https://product.tdk.com/ja/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1C226K250AC
 - Murata公式部品一覧・SimSurfing掲載（GCM32ER71C226KE19、In Production）: https://www.murata.com/-/media/webrenewal/tool/library/common-pdf/dynamic-model/component-list-d-mlcc-2608.ashx
 - Murata GCM32ER71C226KE19L仕様資料（正式承認仕様は発注前に取得）: https://www.murata.com/en-sg/api/pdfdownloadapi?cate=luCeramicCapacitorsSMD&partno=GCM32ER71C226KE19%23
+
+
+## 7. C59候補の用途分類を再確認（2026-12-23）
+
+前回の暫定候補Murata GCM32ER71C226KE19Lは、Murata SimSurfing部品一覧上でPowertrain/Safety for Automotive [AEC-Q200]に分類されている。一般用途の機器に対して用途適合性が明確な候補を優先するため、BOMの暫定候補をMurata GRM32ER71C226KEA8Lへ変更した。
+
+GRM32ER71C226KEA8はMurata公式部品一覧でGeneral Purposeとして掲載され、22µF、16V、X7R、1210、±10%。Lは180mmリール包装コードである。公式Reference Sheetにも同じ定格が記載される。
+
+重要: GRM候補の3.3V DCバイアス後容量はまだ読み取れていない。したがってC59は引き続き未承認であり、22µFの公称値や±10%だけでTIの3.3µH/22µF安定性条件を満たすと判断しない。SimSurfingで3.3V・25°Cおよび想定温度条件のDC Bias characteristicを取得し、CSVを保存して評価する。正式承認仕様書の最小容量も入手する。
+
+MurataはSimSurfingでDCバイアス・温度特性の表示とCSV等のデータ出力が可能と案内している。現状のWeb取得では対象品番のグラフ/CSVの数値を取り出せなかったため、容量低下率を推測で記入しない。
+
+参照:
+- Murata公式部品一覧（GRM32ER71C226KEA8、General Purpose）: https://www.murata.com/-/media/webrenewal/tool/library/common-pdf/static-model/component-list-s-mlcc-2506.ashx
+- Murata GRM32ER71C226KEA8 Reference Sheet: https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM32ER71C226KEA8-01A.pdf
+- Murata SimSurfing DCバイアス特性の取得方法: https://www.murata.com/ja-jp/support/faqs/capacitor/ceramiccapacitor/char/0050
