@@ -1,15 +1,33 @@
 # KiCad回路図
 
-## 9キー統合検証基板（次に作成する設計対象）
+## 9キー統合検証基板
 
 設計仕様: [9キー統合検証基板 設計仕様 v0.2](../6key-integrated-prototype-spec.md)  
+電気設計: [9キー試作 電気設計 v0.1](../9key-prototype-electrical-design.md)  
+GPIO割当: [9キー試作 GPIO割当表](../9key-prototype-gpio-assignment.csv)  
+スキャン仕様: [9キー試作 ADCスキャン仕様](../9key-prototype-scan-sequence.md)  
 キー/MUX割当: [9キー試作キー・MUX割当](../6key-prototype-key-mux-assignment.csv)  
 接続表: [9キー試作ネットリスト](../6key-prototype-netlist.csv)  
 実寸配置: [9キー試作配置表](../9key-prototype-placement.csv)
 
-磁気干渉の主試作を6キー横一列から9キー3×3テンキー配置へ変更しました。中央の5を周囲8キーで囲み、周囲キーの単独・複数押下による中央センサー出力への影響を測定します。左列はMUX1、中央列はMUX2、右列はMUX3へ接続し、各MUXのCH0/1/2を共通アドレスで選択します。各MUX出力はRP2040 GPIO26/27/28へ接続し、ADCは順次変換します。
+磁気干渉評価の主試作は9キー3×3テンキー配置です。中央の5を周囲8キーで囲み、周囲キーの単独・複数押下による中央センサー出力への影響を測定します。
 
-スイッチ中心は19.05 mmピッチの3×3格子で仮置きし、センサー中心座標は磁石・スイッチ図面照合まで未確定とします。KiCad成果物は、9個のHallセンサー・3個のCD74HC4067・3系統ADC・センサー電源制御を含む統合回路図とPCBです。現時点ではKiCad回路図/PCBの完成やERC/DRC合格を意味しません。
+### 回路設計ベースライン
+
+- U1〜U9: DRV5055A3QDBZR
+- U10〜U12: CD74HC4067
+- U13: TPS22919DBVR（Hallセンサー電源スイッチ）
+- GPIO2〜GPIO5: MUXアドレスS0〜S3
+- GPIO6: MUX_EN（LOW有効）
+- GPIO7: SENSOR_POWER_EN（HIGH給電）
+- GPIO26/27/28: 各列MUX出力、ADC0/1/2
+- MUXアドレスとADC読み出しは順次処理。RP2040のADCを同時変換として扱わない。
+
+### 現在の完成状態
+
+GPIO割当、電源制御方針、MUX接続、ADCスキャン順序を文書・CSVに落とし込みました。ただし、KiCadの9キー統合回路図およびPCBはまだ作成中です。ERC/DRC、フットプリント照合、Gerber出力は未実施であり、製造用データとして使用しないでください。
+
+センサー中心座標は磁石・KS-20U最新版図面との照合まで未確定です。センサーをキー中心直下と仮定した製造配置は行いません。
 
 ## RP2040コア参考回路
 
@@ -25,12 +43,12 @@
 
 `hall-mux-reference-20key.kicad_sch` は20個のDRV5055A3系センサーと2個のCD74HC4067SM（SSOP-24）を使うCC0参考設計です。karimonoのBOM候補はCD74HC4067M96（SOIC-24）なので、参考シートのMUXフットプリントをそのまま採用しません。
 
-## karimonoへの適用方針
+## 次の設計作業
 
-1. RP2040 QFN-56、QSPI Flash、12MHzクロック、SWD/RESET/BOOTSELの基本構成を参照する。
-2. USB Micro-BをUSB-C receptacleへ置換し、CC1/CC2の5.1kΩ Rd、ESD保護を追加する。
-3. 3.3V電源を47個のDRV5055A3と3個のCD74HC4067の最大負荷で再評価する。
-4. 9キーHall/MUX回路図を別シートで作成し、RP2040 ADC/GPIOへ接続する。
-5. ERCを実行し、参照回路のままではなくkarimono専用設計として完成させる。
+1. KiCad上で9キー統合回路図を作成し、上記GPIO・電源・MUX設計を回路接続へ反映する。
+2. CD74HC4067M96、DRV5055A3QDBZR、TPS22919DBVRのシンボル・フットプリント・端子番号を照合する。
+3. センサー出力の電圧範囲、MUX整定時間、ADC取得条件をデータシートと実測で確認する。
+4. ERCを実行し、未接続・電源・ピン種別の警告を一件ずつ処理する。
+5. センサーの機械配置確定後にPCBを作成し、DRCと製造データ照合を行う。
 
 参考回路をそのままkarimonoの製造用回路図として使用しないこと。
