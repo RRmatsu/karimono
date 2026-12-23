@@ -38,7 +38,8 @@ expected = (
     + [f"C{i}" for i in range(1, 15)]
 )
 # lib_symbols内の既定Referenceも含まれるため、シート配置部分だけを検査する。
-placed = text[text.index('(symbol (lib_id "DRV5055A3QDBZR")'):]
+placed_start = text.rfind('(symbol', 0, text.index('(lib_id "DRV5055A3QDBZR")'))
+placed = text[placed_start:]
 placed_refs = re.findall(r'\(property "Reference" "([^"]+)"', placed)
 assert len(placed_refs) == 28, f"配置部品数不一致: {len(placed_refs)}"
 assert set(placed_refs) == set(expected), f"参照番号不一致: {placed_refs}"
