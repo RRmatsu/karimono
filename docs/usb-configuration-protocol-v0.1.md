@@ -100,7 +100,7 @@ GET_INFOのcapability flags（offset 8）はビットフラグとする。bit 0�
 
 ## 実装上の注意
 
-- 現行のHIDレポート記述子にはキーボードInput Reportしかないため、Report ID 2のFeature Report記述子を追加する必要がある。
+- HIDレポート記述子にはキーボードInput ReportとReport ID 2の64バイトFeature Reportを定義する。PC側の送受信長とOS別の動作は実機で確認する。
 - TinyUSBのtud_hid_get_report_cb / tud_hid_set_report_cbでFeature Reportを処理する。コールバックのbuffer長とReport IDの扱いをTinyUSBの採用バージョンで確認する。
 - GET_RAWはsensor_scan_readの最新フレームから返す。センサー電源OFFまたはUSB未mount時はSENSOR_NOT_READY。
 - SET_CALIBRATIONはRAM上の値を更新する。永続化はSAVE_SETTINGSで明示的に行う。
