@@ -387,10 +387,22 @@ class KarimonoApp:
             return
         drives = karimono_update.find_bootsel_drives()
         if not drives:
-            messagebox.showwarning(
-                "BOOTSELドライブが見つかりません",
-                "BOOTSELボタンを押したままUSBを接続し、ボリューム名「RPI-RP2」のドライブが表示されてから再実行してください。"
-            )
+            if self.last_device_info is None:
+                messagebox.showwarning(
+                    "BOOTSELドライブが見つかりません",
+                    "通常USB接続中の機器情報がありません。BOOTSELボタンを押したままUSBを接続してください。"
+                )
+                return
+            if messagebox.askyesno(
+                "BOOTSELへ自動移行",
+                "接続中のkarimonoへROM BOOTSEL移行要求を送信します。"
+                "USB接続が一度切れ、RPI-RP2ドライブが表示されます。続行しますか？"
+            ):
+                self.start_task(
+                    "karimonoをBOOTSELへ移行し、RPI-RP2ドライブを待っています…",
+                    karimono_update.enter_bootsel_and_wait,
+                    lambda _drive: self.write_update(),
+                )
             return
         if len(drives) != 1:
             messagebox.showerror("書き込み先を特定できません", "RPI-RP2ドライブが複数見つかりました。1台だけ接続してください。")
