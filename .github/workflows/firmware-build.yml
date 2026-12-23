@@ -6,6 +6,7 @@ on:
       - "firmware/**"
       - "hardware/**"
       - "tools/**"
+      - "README.md"
       - "docs/key-layout-draft.csv"
       - ".github/workflows/firmware-build.yml"
       - ".github/workflows/release-firmware.yml"
@@ -14,6 +15,7 @@ on:
       - "firmware/**"
       - "hardware/**"
       - "tools/**"
+      - "README.md"
       - ".github/workflows/firmware-build.yml"
   workflow_dispatch:
 
