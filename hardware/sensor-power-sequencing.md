@@ -51,4 +51,15 @@ USB 2.0 bus-powered deviceとして、列挙後の最大消費電流を500mAで�
 - TI TPS22918 product page: https://www.ti.com/product/TPS22918
 - TI TPS22918 datasheet: https://www.ti.com/lit/ds/symlink/tps22918.pdf
 
-## 電源設計の未承認事項（2026-12-23追記）\n\n- 47個のHallセンサー最大470mAに、RP2040・Flash・MUX等の負荷が加わるため、USB 2.0の500mA枠で成立する根拠がない。\n- 3.3V LDO候補NCP1117ST33T3Gで5Vから3.3Vへ降圧する場合、Hallセンサーだけでも最大負荷時の概算損失は (5.0-3.3)×0.470=0.799W。MCU等の負荷分は別途加算が必要で、SOT-223の熱設計・実装銅箔条件を確認せず採用可としない。\n- 47キー版のUSB給電・LDO・電源スイッチ構成は再設計対象。9キー試作のTPS22919DCKR構成をそのまま流用しない。\n\n本回路は候補設計。実機でUSB電流、立上り、センサー電圧降下、発熱を測定してから確定する。
+## 47キー版の3.3V電源方式（2026-12-23更新）
+
+従来のNCP1117ST33T3Gを5Vから3.3Vへ直接降圧するLDO案は、47個のDRV5055最大電流だけで約0.799Wの損失となるため、採用未承認とする。最小サイズパッド条件のSOT-223熱抵抗は160°C/Wであり、実装基板の放熱条件が未評価のまま使用しない。
+
+47キー版はUSB-C VBUSから3.3V Buckで+3V3_MAINを生成し、RP2040とFlashを起動する構成を第一候補として評価する。暫定候補はTI TPS62162DSGR（3.3V固定、最大1A、WSON 2mm×2mm）。候補であって確定部品ではない。
+
+- +3V3_MAIN: Buck出力。RP2040、QSPI Flash等へ供給。
+- +3V3_SENSOR: +3V3_MAINからTPS22918経由で供給。USB configuration完了後に有効化。
+- TPS22918は47キー版の旧案を継続評価する。9キー試作TPS22919DCKRとは別部品。
+- Buckの出力電流、効率、温度、USB入力電流、ADCへのスイッチングノイズ影響を実測するまで電源設計は未承認。
+- 詳細は [47キー版 電源方式の再設計検討](47key-power-architecture-review.md) を参照。
+
