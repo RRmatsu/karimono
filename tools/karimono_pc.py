@@ -2,7 +2,7 @@
 """karimono Windows向けPCツール。
 
 USB機器情報、Release確認、キーごとのセンサー校正、校正ウィザードを行う。
-Flash保存は実装済み。ファームウェア書き込みは未実装。
+Flash保存とWindowsのBOOTSELドライブへのUF2書き込みを実装済み。実機更新・復旧試験は未実施。
 """
 
 import queue
@@ -73,7 +73,7 @@ class KarimonoApp:
         ttk.Label(
             outer,
             text="注意：校正値は「Flashへ保存」を実行するまでRAM上のみです。"
-                 "Flash保存後も実機での電源断・再起動確認が必要です。ファームウェア書き込みは未実装です。",
+                 "Flash保存後の電源断確認と、ファームウェア更新の実機試験は未実施です。",
             wraplength=700,
         ).pack(anchor="w")
 
@@ -286,15 +286,26 @@ class KarimonoApp:
         self.start_task("USB機器情報を取得しています…", karimono_update.read_device_info, show)
 
     def check_latest_release(self):
+        def task():
+            try:
+                return True, karimono_update.check_release()
+            except Exception as exc:
+                return False, str(exc)
+
         def show(result):
-            self.last_release_result = result
+            ok, value = result
+            if not ok:
+                self.release_text.set("最新Releaseを確認できませんでした：" + value)
+                self.status.set("Release確認は未完了です。ネットワーク接続と公開状態を確認してください。")
+                return
+            self.last_release_result = value
             self.release_text.set(
-                "最新Release：" + result["version"] + "\n"
-                + "対象：" + result["hardware"]["model"] + "\n"
-                + "適合性：" + ("確認済み" if result["compatible"] else "未確認のため更新停止") + "\n"
-                + "Release：" + (result["release_url"] or "URLなし")
+                "最新Release：" + value["version"] + "\n"
+                + "対象：" + value["hardware"]["model"] + "\n"
+                + "適合性：" + ("確認済み" if value["compatible"] else "未確認のため更新停止") + "\n"
+                + "Release：" + (value["release_url"] or "URLなし")
             )
-        self.start_task("GitHubの最新安定版Releaseを確認しています…", karimono_update.check_release, show)
+        self.start_task("GitHubの最新安定版Releaseを確認しています…", task, show)
 
     def check_release(self):
         def task():
