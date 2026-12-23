@@ -1,0 +1,9 @@
+reference,quantity,manufacturer,manufacturer_part_number,value_or_model,package_or_mechanical,footprint_status,design_status,notes
+SW1-SW9,9,Gateron,KS-20,KS-20 magnetic switch,mechanical switch,未確定,要メーカー最新版図面,プレート穴・ホットスワップ接点・磁石位置を図面照合するまで製造寸法を確定しない
+U1-U9,9,Texas Instruments,DRV5055A3QDBZR,Hall sensor,SOT-23,要照合,候補採用,磁石極性・検出軸・センサー高さを機械断面で確定する
+U10-U12,3,Texas Instruments,CD74HC4067M96,16-channel analog MUX,SOIC-24,要照合,候補採用,ピン配置・電源範囲・オン抵抗・漏れ電流を最新版データシートで照合
+U13,1,Texas Instruments,TPS22919DCKR,Load switch,SC-70-6,要照合,型番確定・実装照合待ち,TIデータシート端子 1 IN 2 GND 3 ON 4 NC 5 QOD 6 OUT。QODをOUTへ直結
+C1-C9,9,複数候補,未確定,100nF,未確定,未確定,値のみ仮決め,各HallセンサーのVCC-GND近傍に配置
+C10-C12,3,複数候補,未確定,100nF,未確定,未確定,値のみ仮決め,各MUXのVCC-GND近傍に配置
+C13,1,複数候補,未確定,1uF,未確定,未確定,値のみ仮決め,TPS22919の入力コンデンサ。TIは多くの条件で1uFが十分と記載。電源応答と実装で再確認
+R1,1,複数候補,未確定,10kΩ,未確定,未確定,値のみ仮決め,MUX_ENを+3V3へプルアップし起動時MUX無効を既定にする
