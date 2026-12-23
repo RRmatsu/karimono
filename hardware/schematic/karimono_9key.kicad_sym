@@ -813,7 +813,7 @@
   (on_board yes)
   (property "Reference" "R" (at 0 3.81 0) (effects (font (size 1.27 1.27))))
   (property "Value" "R" (at 0 -3.81 0) (effects (font (size 1.27 1.27))))
-  (property "Footprint" "Module:RaspberryPi_Pico_Common_THT" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (symbol "R_0_1"
     (rectangle (start -2.54 2.54) (end 2.54 -2.54) (stroke (width 0.254) (type default)) (fill (type background))))
   (symbol "R_1_1"
@@ -854,7 +854,7 @@
   (on_board yes)
   (property "Reference" "MOD" (at 0 33.02 0) (effects (font (size 1.27 1.27))))
   (property "Value" "Raspberry Pi Pico" (at 0 30.48 0) (effects (font (size 1.27 1.27))))
-  (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Footprint" "Module:RaspberryPi_Pico_Common_THT" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (property "Datasheet" "https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (property "Description" "Raspberry Pi Pico module, 40 castellated/header pins" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (symbol "RaspberryPi_Pico_40Pin_0_1"
@@ -1028,3 +1028,29 @@
   )
 )
 )
+(symbol "PWR_FLAG"
+  (power)
+  (pin_numbers hide)
+  (pin_names (offset 0) hide)
+  (exclude_from_sim no)
+  (in_bom no)
+  (on_board no)
+  (property "Reference" "#FLG" (at 0 1.905 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Value" "PWR_FLAG" (at 0 3.81 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "~" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Description" "Special symbol for telling ERC where power comes from" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (symbol "PWR_FLAG_0_0"
+    (pin power_out line (at 0 0 90) (length 0)
+      (name "pwr" (effects (font (size 1.27 1.27))))
+      (number "1" (effects (font (size 1.27 1.27))))
+    )
+  )
+  (symbol "PWR_FLAG_0_1"
+    (polyline (pts (xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27))
+      (stroke (width 0) (type default))
+      (fill (type none))
+    )
+  )
+)
+

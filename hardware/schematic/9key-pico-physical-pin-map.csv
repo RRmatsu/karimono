@@ -38,4 +38,4 @@ pico_physical_pin,pico_signal,karimono_net,status,notes
 37,3V3_EN,未使用,予約・Pico既定回路を維持
 38,GND,GND,GND
 39,VSYS,未使用,予約・Picoへの電源入力用途と混同しない
-40,VBUS,USB_VBUS,Pico USBコネクタ経由・キャリアから給電しない
+40,VBUS,未接続,外部NC,"Pico内蔵Micro-USBのVBUS。キャリア側では接続しない"
