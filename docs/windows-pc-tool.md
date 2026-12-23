@@ -33,4 +33,4 @@ GitHub Actionsの「Windows版PCツール作成」ワークフローで、Window
 - 失敗時の復旧手順。
 - Releaseに添付するEXEのSHA-256生成と配布物検証。
 
-現時点のActions成果物は開発・検証用であり、署名済みの正式配布版ではない。
+タグから正式Releaseを作成するワークフローでは、Windows EXEとSHA-256をUF2・マニフェストと一緒に添付する。現時点のActions成果物は開発・検証用であり、署名済みの正式配布版ではない。
