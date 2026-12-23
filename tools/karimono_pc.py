@@ -319,7 +319,8 @@ class KarimonoApp:
             self.last_release_result = result
             self.show_device(info)
             revision_ok = (
-                info["hardware_revision"] is not None
+                info["hardware_model"] == result["hardware"]["model"]
+                and info["hardware_revision"] is not None
                 and karimono_update.revision_in_range(
                     info["hardware_revision"],
                     result["hardware"].get("revision_min") or "",
@@ -348,7 +349,8 @@ class KarimonoApp:
             messagebox.showwarning("先に確認してください", "接続機器の現在版と最新版を比較してください。")
             return
         revision_ok = (
-            info["hardware_revision"] is not None
+            info["hardware_model"] == result["hardware"]["model"]
+            and info["hardware_revision"] is not None
             and karimono_update.revision_in_range(
                 info["hardware_revision"],
                 result["hardware"].get("revision_min") or "",
@@ -389,6 +391,7 @@ class KarimonoApp:
         if not drives:
             if (
                 self.last_device_info is None
+                or self.last_device_info["hardware_model"] != karimono_update.HARDWARE_MODEL
                 or not (self.last_device_info["capabilities"] & 0x0008)
             ):
                 messagebox.showwarning(
