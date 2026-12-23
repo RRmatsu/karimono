@@ -233,3 +233,14 @@ C58についても、10µF・25V・0805という定格だけでは5V印加時の
 - Murata SimSurfing部品一覧（GRM32ER71C226KEA8、General Purpose、22µF/16V/X7R/±10%）: https://www.murata.com/-/media/webrenewal/tool/library/common-pdf/static-model/component-list-s-mlcc-2506.ashx
 - Murata GRM32ER71C226KEA8公式Reference Sheet: https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM32ER71C226KEA8-01A.pdf
 - Murata SimSurfingの特性表示機能とDCバイアスCSV出力案内: https://www.murata.com/ja-jp/support/faqs/capacitor/ceramiccapacitor/char/0050
+
+
+## 12. C59候補の供給ライフサイクルに関する警告（2026-12-23）
+
+Murata GRM32ER71C226KEA8Lは、Murata SimSurfingの部品一覧ではIn Productionと表示される一方、Mouserの製品ページには2025-09-12付のProduct Discontinuation Notification（製品廃止通知）が掲載されている。現時点で公開情報に不一致があるため、単にIn Production表示だけで量産採用可能と判断しない。Murataへ正確な末尾品番Lの供給継続状況、廃止通知の適用範囲、推奨後継品を照会する必要がある。
+
+このためGRM32ER71C226KEA8Lは比較候補としてのみ保持し、量産BOM確定候補とはしない。供給継続が確認できなければ候補から除外し、後継の汎用22µF/16Vまたは25V/X7R/±10%品を再選定する。さらに3.3V DCバイアス後容量のCSVおよび正式承認仕様書を取得するまでC59採用ゲートは閉じたままとする。
+
+参照:
+- Murata SimSurfing（In Production表示）: https://ds.murata.com/simsurfing/mlcc.html?oripartnumbers=%5B%22GRM32ER71C226KEA8L%22%5D&partnumbers=%5B%22GRM32ER71C226KEA8%22%5D
+- Mouser製品ページ（2025-09-12付EOL通知を掲載）: https://www.mouser.jp/ja/ProductDetail/Murata-Electronics/GRM32ER71C226KEA8L
