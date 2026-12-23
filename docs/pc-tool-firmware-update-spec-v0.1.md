@@ -95,20 +95,24 @@ RP2040の標準ROMブートローダーはUSB BOOTSELモードでUF2を書き込
 - 実機適合性・基板リビジョンが未確認の場合のダウンロード拒否
 - 上記の安全条件を検証するホスト側単体テスト
 - GitHub ActionsによるRelease用UF2・SHA-256・マニフェスト生成処理
+- USB HID Feature Reportによる機器情報取得処理（PC側・ファームウェア側のコード実装。実機通信は未検証）
+- USB接続機器の現在版とGitHub Release最新版を比較するCLI
 
+### GUI初期版
 
-### USB機器情報取得（初期実装）
-
-- `tools/karimono_update.py device-info` で開発用VID/PID（0xCAFE:0x4010）のHID Feature Reportを読み取り、ファームウェア版、機種コード、基板リビジョンコード、キー数、VID/PIDを表示する。
-- HID通信ライブラリは `tools/requirements.txt` の依存関係を使用する。
-- 基板リビジョンコード0は未確定として表示し、更新可能なリビジョンとみなさない。
-- USB接続、Feature ReportのOS別挙動、実機からの値の読み取りはまだ実機検証が必要。
+- `tools/karimono_pc.py` にTkinter GUIを追加
+- USB機器情報の読み取り表示
+- USBから取得した現在版とGitHub安定版Releaseの比較
+- 通信処理を別スレッドで実行し、画面操作の停止を抑制
+- 更新適合性または基板リビジョンが未確認の場合は停止状態を表示
+- GUIは情報取得のみで、ファームウェア書き込みや設定変更は行わない
 
 ### 未実装・未検証
 
-- GUI化・Windows配布パッケージ
+- USB実機でのFeature Report通信確認（OS別の挙動を含む）
+- GUIのWindows実機動作確認
+- Windows向け実行ファイルのパッケージ化・署名
 - 実際のGitHub Release公開とRelease取得の結合試験
-- 実機のファームウェア版・ハードウェア版をUSBから読み取る機能
 - BOOTSELへの自動移行
 - UF2のUSB書き込みと更新後のバージョン照合
 - 実機での更新・復旧試験
