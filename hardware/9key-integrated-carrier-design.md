@@ -6,7 +6,7 @@
 
 ## 1. 今回の設計範囲
 
-既存の `hardware/schematic/karimono-9key-sensor-mux.kicad_sch` はHallセンサー9個・MUX3個・TPS22919を含むが、J1はRP2040_IOという11信号の論理接続境界であり、Pico実物の40ピンコネクタではない。今回の作業でPico 40ピン物理割当表を追加した。PicoのUSBは基板上のMicro-USBを使用し、キャリア基板にUSB-CレセプタクルやRP2040のUSB配線を重複実装しない。
+既存の `hardware/schematic/karimono-9key-sensor-mux.kicad_sch` はHallセンサー9個・MUX3個・TPS22919を含む。2026-12-23の更新でRP2040_IOの抽象J1を削除し、MOD1としてPicoの40ピン物理シンボルを直接実装した。PicoのUSBは基板上のMicro-USBを使用し、キャリア基板にUSB-CレセプタクルやRP2040のUSB配線を重複実装しない。
 
 この段階ではRP2040のQFN実装やUSB PHY周辺回路を独自設計せず、既製Picoモジュールを使用する方針とする。ただし、既存KiCad回路図のJ1をPicoの2×20ヘッダーへ置換する作業は未完了である。
 
@@ -26,7 +26,7 @@
 | 3V3(OUT) | 36 | MUX電源・ロードスイッチ入力 | 3.3V |
 | GND | 3ほか | GNDプレーン | 共通GND |
 
-詳細なPico物理ピン対応は `hardware/schematic/9key-pico-physical-pin-map.csv`、Hall/MUX部品番号を含むネットリストは `hardware/9key-integrated-carrier-netlist.csv` に記載。J1は既存回路図の論理コネクタであり、物理Picoコネクタとは区別する。
+詳細なPico物理ピン対応は `hardware/schematic/9key-pico-physical-pin-map.csv`、Hall/MUX部品番号を含むネットリストは `hardware/9key-integrated-carrier-netlist.csv` に記載。回路図のMOD1がPico実物の40ピンを表す。
 
 ## 3. センサーとMUXの割当
 
