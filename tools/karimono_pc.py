@@ -24,6 +24,53 @@ from karimono_calibrate import (
 )
 
 
+HID_KEY_USAGE = {
+    "未割当": 0,
+    "A": 0x04, "B": 0x05, "C": 0x06, "D": 0x07, "E": 0x08,
+    "F": 0x09, "G": 0x0A, "H": 0x0B, "I": 0x0C, "J": 0x0D,
+    "K": 0x0E, "L": 0x0F, "M": 0x10, "N": 0x11, "O": 0x12,
+    "P": 0x13, "Q": 0x14, "R": 0x15, "S": 0x16, "T": 0x17,
+    "U": 0x18, "V": 0x19, "W": 0x1A, "X": 0x1B, "Y": 0x1C, "Z": 0x1D,
+    "1": 0x1E, "2": 0x1F, "3": 0x20, "4": 0x21, "5": 0x22,
+    "6": 0x23, "7": 0x24, "8": 0x25, "9": 0x26, "0": 0x27,
+    "Enter": 0x28, "Esc": 0x29, "Backspace": 0x2A, "Tab": 0x2B,
+    "Space": 0x2C, "-": 0x2D, "=": 0x2E, "[": 0x2F, "]": 0x30,
+    "\\": 0x31, "Non-US #": 0x32, ";": 0x33, "'": 0x34, "`": 0x35, ",": 0x36,
+    ".": 0x37, "/": 0x38, "Caps Lock": 0x39,
+    "F1": 0x3A, "F2": 0x3B, "F3": 0x3C, "F4": 0x3D, "F5": 0x3E,
+    "F6": 0x3F, "F7": 0x40, "F8": 0x41, "F9": 0x42, "F10": 0x43,
+    "F11": 0x44, "F12": 0x45, "Print Screen": 0x46, "Scroll Lock": 0x47,
+    "Pause": 0x48, "Insert": 0x49, "Home": 0x4A, "Page Up": 0x4B,
+    "Delete": 0x4C, "End": 0x4D, "Page Down": 0x4E, "Right": 0x4F,
+    "Left": 0x50, "Down": 0x51, "Up": 0x52, "Num Lock": 0x53,
+    "Keypad /": 0x54, "Keypad *": 0x55, "Keypad -": 0x56,
+    "Keypad +": 0x57, "Keypad Enter": 0x58,
+    "Keypad 1": 0x59, "Keypad 2": 0x5A, "Keypad 3": 0x5B,
+    "Keypad 4": 0x5C, "Keypad 5": 0x5D, "Keypad 6": 0x5E,
+    "Keypad 7": 0x5F, "Keypad 8": 0x60, "Keypad 9": 0x61,
+    "Keypad 0": 0x62, "Keypad .": 0x63, "Non-US \\": 0x64,
+    "Application": 0x65, "Power": 0x66, "Keypad =": 0x67,
+    "F13": 0x68, "F14": 0x69, "F15": 0x6A, "F16": 0x6B,
+    "F17": 0x6C, "F18": 0x6D, "F19": 0x6E, "F20": 0x6F,
+    "F21": 0x70, "F22": 0x71, "F23": 0x72, "F24": 0x73,
+}
+KEY_LABELS = [
+    "ESC", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0",
+    "Tab", "Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P",
+    "Caps Lock", "A", "S", "D", "F", "G", "H", "J", "K", "L",
+    "左Shift", "Z", "X", "C", "V", "B", "N", "M", "Enter",
+    "左Ctrl", "左Win", "左Alt", "Space", "右側1Uキー1", "右側1Uキー2",
+]
+KEY_SELECTOR_VALUES = [str(index) + ": " + label for index, label in enumerate(KEY_LABELS)]
+
+
+HID_MODIFIERS = {
+    "なし": 0, "左Ctrl": 0x01, "左Shift": 0x02, "左Alt": 0x04,
+    "左GUI": 0x08, "右Ctrl": 0x10, "右Shift": 0x20,
+    "右Alt": 0x40, "右GUI": 0x80,
+}
+
+
 class KarimonoApp:
     def __init__(self, root):
         self.root = root
@@ -65,6 +112,10 @@ class KarimonoApp:
         rt_tab = ttk.Frame(tabs, padding=14)
         tabs.add(rt_tab, text="Rapid Trigger")
         self.build_rt_tab(rt_tab)
+
+        keymap_tab = ttk.Frame(tabs, padding=14)
+        tabs.add(keymap_tab, text="キーマップ")
+        self.build_keymap_tab(keymap_tab)
 
         self.status = tk.StringVar(value="USBケーブルでkarimonoを接続してください。")
         ttk.Label(outer, textvariable=self.status, wraplength=700).pack(
@@ -119,10 +170,10 @@ class KarimonoApp:
         selector = ttk.Frame(parent)
         selector.pack(fill="x", pady=(0, 12))
         ttk.Label(selector, text="キーID：").pack(side="left")
-        self.key_var = tk.StringVar(value="0")
+        self.key_var = tk.StringVar(value=KEY_SELECTOR_VALUES[0])
         self.key_select = ttk.Combobox(
             selector, textvariable=self.key_var,
-            values=[str(i) for i in range(47)], state="readonly", width=8
+            values=KEY_SELECTOR_VALUES, state="readonly", width=28
         )
         self.key_select.pack(side="left")
         self.key_select.bind("<<ComboboxSelected>>", self.reset_capture)
@@ -227,11 +278,112 @@ class KarimonoApp:
             self.rt_status.set("全キー設定をFlashへ保存しました。電源断・再起動後の復元は実機確認が必要です。")
         self.start_task("Rapid Trigger設定をFlashへ保存中…", self.board_task(task), show)
 
+    def build_keymap_tab(self, parent):
+        ttk.Label(
+            parent,
+            text="47キーそれぞれにHIDキーコードと修飾キーを割り当てます。変更後はFlash保存してください。",
+            wraplength=680,
+        ).pack(anchor="w", pady=(0, 12))
+        row = ttk.Frame(parent)
+        row.pack(fill="x", pady=(0, 10))
+        ttk.Label(row, text="キーID").pack(side="left")
+        self.keymap_key_var = tk.StringVar(value=KEY_SELECTOR_VALUES[0])
+        ttk.Combobox(
+            row, textvariable=self.keymap_key_var,
+            values=KEY_SELECTOR_VALUES, state="readonly", width=24
+        ).pack(side="left", padx=(6, 0))
+
+        usage_row = ttk.Frame(parent)
+        usage_row.pack(fill="x", pady=5)
+        ttk.Label(usage_row, text="割り当てるキー", width=18).pack(side="left")
+        self.keymap_usage_var = tk.StringVar(value="未割当")
+        ttk.Combobox(
+            usage_row, textvariable=self.keymap_usage_var,
+            values=list(HID_KEY_USAGE.keys()), state="readonly", width=24
+        ).pack(side="left")
+
+        modifier_row = ttk.Frame(parent)
+        modifier_row.pack(fill="x", pady=5)
+        ttk.Label(modifier_row, text="修飾キー", width=18).pack(side="left")
+        self.keymap_modifier_var = tk.StringVar(value="なし")
+        ttk.Combobox(
+            modifier_row, textvariable=self.keymap_modifier_var,
+            values=list(HID_MODIFIERS.keys()), state="readonly", width=24
+        ).pack(side="left")
+
+        self.keymap_status = tk.StringVar(value="キーマップ未取得")
+        ttk.Label(parent, textvariable=self.keymap_status, wraplength=680).pack(anchor="w", pady=8)
+        self.add_button(parent, "選択キーの割当を読み込む", self.read_keymap)
+        self.add_button(parent, "選択キーへ割当を設定", self.apply_keymap)
+        self.add_button(parent, "全キーの設定をFlashへ保存", self.save_keymap)
+
+    def selected_keymap_key(self):
+        try:
+            key = int(self.keymap_key_var.get().split(":", 1)[0])
+        except (ValueError, IndexError) as exc:
+            raise RuntimeError("キーマップのキーを選択してください") from exc
+        if not 0 <= key < 47:
+            raise RuntimeError("キーIDは0〜46で指定してください")
+        return key
+
+    def read_keymap(self):
+        key = self.selected_keymap_key()
+        def show(entry):
+            usage_name = next(
+                (name for name, value in HID_KEY_USAGE.items() if value == entry["usage"]),
+                "未割当",
+            )
+            modifier_name = next(
+                (name for name, value in HID_MODIFIERS.items() if value == entry["modifier"]),
+                "なし",
+            )
+            self.keymap_usage_var.set(usage_name)
+            self.keymap_modifier_var.set(modifier_name)
+            self.keymap_status.set(
+                KEY_LABELS[key] + "（キーID " + str(key) + "）：HID usage 0x"
+                + format(entry["usage"], "02X") + "、修飾キー " + modifier_name
+            )
+        self.start_task(
+            "キーマップを読み込んでいます…",
+            self.board_task(lambda board: board.get_keymap(key)),
+            show,
+        )
+
+    def apply_keymap(self):
+        key = self.selected_keymap_key()
+        usage = HID_KEY_USAGE[self.keymap_usage_var.get()]
+        modifier = HID_MODIFIERS[self.keymap_modifier_var.get()]
+        def show(_entry):
+            self.keymap_status.set(
+                KEY_LABELS[key] + "（キーID " + str(key) + "）の割当を設定・読み戻し確認しました。Flash保存前のRAM設定です。"
+            )
+        self.start_task(
+            "キーマップを設定・照合しています…",
+            self.board_task(lambda board: board.set_keymap(key, usage, modifier)),
+            show,
+        )
+
+    def save_keymap(self):
+        if not messagebox.askyesno(
+            "キーマップを保存",
+            "全キーのキーマップ、校正値、Rapid Trigger設定を内蔵Flashへ保存しますか？",
+        ):
+            return
+        def task(board):
+            return board.request(CMD_SAVE_SETTINGS)
+        def show(_result):
+            self.keymap_status.set("キーマップを含む全設定をFlashへ保存しました。再起動後の復元は実機確認が必要です。")
+        self.start_task(
+            "全キーの設定をFlashへ保存しています…",
+            self.board_task(task),
+            show,
+        )
+
     def selected_key(self):
         try:
-            key = int(self.key_var.get())
-        except ValueError as exc:
-            raise RuntimeError("キーIDを選択してください") from exc
+            key = int(self.key_var.get().split(":", 1)[0])
+        except (ValueError, IndexError) as exc:
+            raise RuntimeError("キーを選択してください") from exc
         if not 0 <= key < 47:
             raise RuntimeError("キーIDは0〜46で指定してください")
         return key
@@ -560,7 +712,7 @@ class KarimonoApp:
         self.wizard_key = 0
         self.wizard_rest = None
         self.wizard_state = "rest"
-        self.key_var.set("0")
+        self.key_var.set(KEY_SELECTOR_VALUES[0])
         self.rest_value = None
         self.bottom_value = None
         self.rest_text.set("解放位置：未測定")
@@ -637,7 +789,7 @@ class KarimonoApp:
             self.wizard_key = key + 1
             self.wizard_rest = None
             self.wizard_state = "rest"
-            self.key_var.set(str(self.wizard_key))
+            self.key_var.set(KEY_SELECTOR_VALUES[self.wizard_key])
             self.rest_value = None
             self.bottom_value = None
             self.rest_text.set("解放位置：未測定")

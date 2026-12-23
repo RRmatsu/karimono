@@ -40,7 +40,7 @@ jobs:
           /tmp/test_sensor_calibration
           cc -std=c11 -Wall -Wextra -Werror -Ifirmware/include firmware/src/keymap.c firmware/tests/test_keymap.c -o /tmp/test_keymap
           /tmp/test_keymap
-          cc -std=c11 -Wall -Wextra -Werror -Ifirmware/tests/fakes -Ifirmware/include firmware/src/sensor_calibration.c firmware/src/rt_engine.c firmware/src/sensor_settings.c firmware/tests/test_sensor_settings.c -o /tmp/test_sensor_settings
+          cc -std=c11 -Wall -Wextra -Werror -Ifirmware/tests/fakes -Ifirmware/include firmware/src/sensor_calibration.c firmware/src/rt_engine.c firmware/src/keymap.c firmware/src/sensor_settings.c firmware/tests/test_sensor_settings.c -o /tmp/test_sensor_settings
           /tmp/test_sensor_settings
 
   windows-pc-tool:

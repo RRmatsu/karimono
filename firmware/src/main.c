@@ -14,6 +14,7 @@ int main(void) {
     sensor_scan_init();   /* MUX_ENは無効状態で待機 */
     sensor_calibration_reset();
     rt_engine_init();
+    keymap_init();
     (void)sensor_settings_load(); /* 保存済み校正値とRT設定があれば起動時に復元 */
     usb_hid_init();
 

@@ -22,6 +22,9 @@ CMD_LOAD_SETTINGS = 0x06
 CMD_GET_STATUS = 0x07
 CMD_GET_RT_CONFIG = 0x08
 CMD_SET_RT_CONFIG = 0x09
+CMD_ENTER_BOOTSEL = 0x0A
+CMD_GET_KEYMAP = 0x0B
+CMD_SET_KEYMAP = 0x0C
 
 STATUS_NAMES = {
     0: "成功",
@@ -127,6 +130,26 @@ class Karimono:
         }
         if actual != expected:
             raise RuntimeError(f"Rapid Trigger設定の読み戻しが一致しません: {actual}")
+        return actual
+
+    def get_keymap(self, key):
+        if not 0 <= key < 47:
+            raise ValueError("キーIDは0〜46で指定してください")
+        response = self.request(CMD_GET_KEYMAP, key)
+        return {"usage": response[4], "modifier": response[6]}
+
+    def set_keymap(self, key, usage, modifier):
+        if not 0 <= key < 47:
+            raise ValueError("キーIDは0〜46で指定してください")
+        if usage != 0 and not 0x04 <= usage <= 0x73:
+            raise ValueError("HIDキーコードは未割当0または0x04〜0x73で指定してください")
+        if not 0 <= modifier <= 0xFF:
+            raise ValueError("修飾キーは0〜255で指定してください")
+        self.request(CMD_SET_KEYMAP, key, usage, modifier)
+        actual = self.get_keymap(key)
+        expected = {"usage": usage, "modifier": modifier}
+        if actual != expected:
+            raise RuntimeError("キーマップ設定の読み戻しが一致しません: " + str(actual))
         return actual
 
     def raw(self, key, samples=9):

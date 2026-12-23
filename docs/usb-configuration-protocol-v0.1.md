@@ -40,6 +40,8 @@ PC側ツールからセンサー診断、47キー校正、Rapid Trigger設定、
 | 0x08 | GET_RT_CONFIG | key_id | value1=作動点、value2=固定リセット点、value3=Rapid Trigger幅、offset 10 bit0=有効 |
 | 0x09 | SET_RT_CONFIG | key_id、value1=作動点、value2=固定リセット点、value3=Rapid Trigger幅、offset 10 bit0=有効 |
 | 0x0A | ENTER_BOOTSEL | なし | RP2040 ROM BOOTSELへの移行要求。PCは要求送信後、RPI-RP2ドライブの出現を待つ。
+| 0x0B | GET_KEYMAP | key_id | offset 4のusage、offset 6のmodifierを返す（各1 byte、上位byteは0）
+| 0x0C | SET_KEYMAP | key_id、offset 4のusage、offset 6のmodifier | 設定を反映し、PCはGET_KEYMAPで読み戻し照合する
 
 ### GET_INFO 機器情報拡張（Little-endian uint16）
 
@@ -55,7 +57,7 @@ PC側ツールからセンサー診断、47キー校正、Rapid Trigger設定、
 
 基板リビジョンは現時点で確定していないため、ファームウェアは0（未確定）を返す。PCツールは0を特定リビジョンとして扱ってはならず、更新互換性の判定には使用しない。将来のコード割当は1=A、2=B、…、26=Zとし、未割当値は不明として扱う。
 
-GET_INFOのcapability flags（offset 8）はビットフラグとする。bit 0は生ADC値取得・RAM校正、bit 1はFlash設定保存・読み込み、bit 2はRapid Trigger設定の読み書き、bit 3はRP2040 ROM BOOTSELへのソフトウェア移行を示す。現行実装は0x000Fを返す。
+GET_INFOのcapability flags（offset 8）はビットフラグとする。bit 0は生ADC値取得・RAM校正、bit 1はFlash設定保存・読み込み、bit 2はRapid Trigger設定の読み書き、bit 3はRP2040 ROM BOOTSELへのソフトウェア移行、bit 4はキーマップ読み書きを示す。現行実装は0x001Fを返す。
 
 ## Statusコード
 
@@ -67,6 +69,14 @@ GET_INFOのcapability flags（offset 8）はビットフラグとする。bit 0�
 - 0x05: FLASH_ERROR
 - 0x06: BUSY
 - 0x07: SENSOR_NOT_READY
+
+## キーマップ設定
+
+- `usage`は0（未割当）またはHID Keyboard/Keypad Usage 0x04〜0x73。
+- `modifier`は8ビットのビットマスク。bit 0=左Ctrl、bit 1=左Shift、bit 2=左Alt、bit 3=左GUI、bit 4=右Ctrl、bit 5=右Shift、bit 6=右Alt、bit 7=右GUI。
+- SET_KEYMAPはusageとmodifierをRAM上へ反映する。永続化はSAVE_SETTINGSで明示的に行う。
+- 起動時は標準US配列を初期化した後、Flashに有効なschema v3設定があればキーマップを復元する。
+- schema v2の保存データは校正値・Rapid Trigger設定を維持し、キーマップのみ標準US配列としてschema v3へ移行する。
 
 ## 校正フロー
 
@@ -93,11 +103,11 @@ GET_INFOのcapability flags（offset 8）はビットフラグとする。bit 0�
 - 各スロットの先頭3ページ（768 bytes）に1レコードを保存する。新しいスロットの検証が完了するまで、直前の有効スロットを消去しない。
 - ヘッダーにmagic、schema version、key count、sequenceを含め、レコード末尾にCRC32を含める。
 - CRCまたはスキーマが不正なスロットは無効として扱い、連番が新しい有効スロットを読み込む。
-- 47キー分のrest raw、bottom raw、校正フラグ、および各キーの作動点・固定リセット点・Rapid Trigger幅・有効フラグを保存する。
+- 47キー分のrest raw、bottom raw、校正フラグ、各キーの作動点・固定リセット点・Rapid Trigger幅・有効フラグ、およびHID usage・modifierを保存する。
 - 書込み前にRAM上で全データを検証し、Flash消去・書込みはUSB処理の安全なタイミングで実行する。
 - `firmware/boards/karimono.h` で候補QSPI NORを16MiBとして定義し、CMakeでリンカーのアプリ領域を16MiB-8KiBに制限する。Flash API側の `PICO_FLASH_SIZE_BYTES` は16MiBのまま維持する。
 - CIはkarimono専用ボード定義でビルドする。BOMのW25Q128JVSIQは候補部品のため、採用型番が変わる場合はボード定義・リンカー容量・UF2配置を同時に更新する。
-- 設定レコードは768 bytes（256-byteページ3枚）、schema version 2とする。version 1の校正専用レコードは自動移行せず、未対応データとして無効化する。
+- 設定レコードは768 bytes（256-byteページ3枚）、schema version 3とする。schema version 2（校正値・Rapid Trigger設定のみ）は読み込み時に標準USキーマップを補完してv3へ移行する。version 1の校正専用レコードは未対応として無効化する。
 
 ## 実装上の注意
 
@@ -106,7 +116,7 @@ GET_INFOのcapability flags（offset 8）はビットフラグとする。bit 0�
 - GET_RAWはsensor_scan_readの最新フレームから返す。センサー電源OFFまたはUSB未mount時はSENSOR_NOT_READY。
 - SET_CALIBRATIONはRAM上の値を更新する。永続化はSAVE_SETTINGSで明示的に行う。
 - 起動時にLOAD_SETTINGS相当の復元処理を実行する。保存レコードが無効・未作成の場合は未校正状態で起動する。
-- Rapid Trigger設定はコマンド0x08/0x09でキーごとに読み書きする。設定は校正値と同じFlash二重スロットレコードに保存する。キーマップ設定は別途後続実装とする。ENTER_BOOTSEL受信後、メインループは250ms待機してから`reset_usb_boot(0, 0)`を呼び出す。
+- Rapid Trigger設定はコマンド0x08/0x09でキーごとに読み書きする。キーマップ設定はコマンド0x0B/0x0Cでキーごとに読み書きする。両設定は校正値と同じFlash二重スロットレコードに保存する。ENTER_BOOTSEL受信後、メインループは250ms待機してから`reset_usb_boot(0, 0)`を呼び出す。
 
 ## 未確定・検証事項
 
