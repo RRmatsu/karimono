@@ -5,6 +5,7 @@
 #include "mock_flash.h"
 #include "sensor_calibration.h"
 #include "sensor_settings.h"
+#include "rt_engine.h"
 
 uint8_t mock_flash[8192];
 
@@ -40,17 +41,24 @@ int main(void) {
     memset(mock_flash, 0xFF, sizeof(mock_flash));
     sensor_calibration_reset();
 
+    rt_engine_init();
     /* 初回起動時に保存データがなければ未校正として扱う。 */
     assert(!sensor_settings_load());
 
     /* 初回保存と再起動後の復元。 */
     assert(sensor_calibration_set(0, 1000, 3000));
     assert(sensor_calibration_set(46, 4095, 2000));
+    rt_config_t custom = {.actuation = 620, .release = 510, .rapid_trigger = 24, .rapid_trigger_enabled = true};
+    rt_engine_set_config(46, &custom);
     assert(sensor_settings_save());
     sensor_calibration_reset();
     assert(sensor_settings_load());
     assert_calibration(0, 1000, 3000);
     assert_calibration(46, 4095, 2000);
+    rt_config_t restored;
+    assert(rt_engine_get_config(46, &restored));
+    assert(restored.actuation == 620 && restored.release == 510);
+    assert(restored.rapid_trigger == 24 && restored.rapid_trigger_enabled);
 
     /* 2回目は別スロットへ保存し、最新スロットを優先する。 */
     assert(sensor_calibration_set(1, 500, 1500));

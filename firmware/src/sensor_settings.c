@@ -8,13 +8,15 @@
 #include "pico/flash.h"
 #include "pico/platform.h"
 #include "sensor_calibration.h"
+#include "rt_engine.h"
 
 #ifndef PICO_FLASH_SIZE_BYTES
 #error "PICO_FLASH_SIZE_BYTES must be defined by the selected board"
 #endif
 
 #define SETTINGS_MAGIC 0x4B41524Du
-#define SETTINGS_SCHEMA_VERSION 1u
+#define SETTINGS_SCHEMA_VERSION 2u
+#define SETTINGS_RECORD_SIZE 768u
 #define SETTINGS_SLOT_COUNT 2u
 #define SETTINGS_RESERVED_BYTES (SETTINGS_SLOT_COUNT * FLASH_SECTOR_SIZE)
 #define SETTINGS_SLOT0_OFFSET (PICO_FLASH_SIZE_BYTES - SETTINGS_RESERVED_BYTES)
@@ -27,18 +29,26 @@ typedef struct __attribute__((packed)) {
 } stored_calibration_t;
 
 typedef struct __attribute__((packed)) {
+    uint16_t actuation;
+    uint16_t release;
+    uint16_t rapid_trigger;
+    uint8_t rapid_trigger_enabled;
+} stored_rt_config_t;
+
+typedef struct __attribute__((packed)) {
     uint32_t magic;
     uint16_t schema_version;
     uint16_t key_count;
     uint32_t sequence;
     uint32_t reserved;
     stored_calibration_t keys[KARIMONO_KEY_COUNT];
+    stored_rt_config_t rt[KARIMONO_KEY_COUNT];
     uint32_t crc32;
-    uint8_t padding;
+    uint8_t padding[SETTINGS_RECORD_SIZE - 16u - (KARIMONO_KEY_COUNT * sizeof(stored_calibration_t)) - (KARIMONO_KEY_COUNT * sizeof(stored_rt_config_t)) - sizeof(uint32_t)];
 } settings_record_t;
 
-_Static_assert(sizeof(settings_record_t) == FLASH_PAGE_SIZE,
-               "設定レコードはFlash 1ページに収める必要があります");
+_Static_assert(sizeof(settings_record_t) == SETTINGS_RECORD_SIZE,
+               "設定レコードのサイズが不正です");
 _Static_assert(PICO_FLASH_SIZE_BYTES >= SETTINGS_RESERVED_BYTES,
                "Flash容量が設定保存領域より小さいです");
 
@@ -79,6 +89,13 @@ static bool record_is_valid(const settings_record_t *record) {
             if (rest > 4095u || bottom > 4095u || span < 32u) return false;
         }
     }
+    for (unsigned key = 0; key < KARIMONO_KEY_COUNT; ++key) {
+        const stored_rt_config_t *cfg = &record->rt[key];
+        if (cfg->actuation < 1u || cfg->actuation > 1000u ||
+            cfg->release >= cfg->actuation ||
+            cfg->rapid_trigger < 1u || cfg->rapid_trigger > 1000u ||
+            cfg->rapid_trigger_enabled > 1u) return false;
+    }
     return true;
 }
 
@@ -99,7 +116,7 @@ static void erase_sector(void *param) {
 
 static void program_page(void *param) {
     const flash_program_args_t *args = (const flash_program_args_t *)param;
-    flash_range_program(args->offset, args->data, FLASH_PAGE_SIZE);
+    flash_range_program(args->offset, args->data, SETTINGS_RECORD_SIZE);
 }
 
 static bool find_latest(settings_record_t *record, unsigned *slot) {
@@ -137,6 +154,14 @@ bool sensor_settings_load(void) {
             sensor_calibration_reset();
             return false;
         }
+        const stored_rt_config_t *saved = &record.rt[key];
+        const rt_config_t config = {
+            .actuation = saved->actuation,
+            .release = saved->release,
+            .rapid_trigger = saved->rapid_trigger,
+            .rapid_trigger_enabled = saved->rapid_trigger_enabled != 0u,
+        };
+        rt_engine_set_config(key, &config);
     }
     return true;
 }
@@ -160,10 +185,15 @@ bool sensor_settings_save(void) {
         record.keys[key].rest_raw = current.rest_raw;
         record.keys[key].bottom_raw = current.bottom_raw;
         record.keys[key].calibrated = current.calibrated ? 1u : 0u;
+        rt_config_t config;
+        if (!rt_engine_get_config(key, &config)) return false;
+        record.rt[key].actuation = config.actuation;
+        record.rt[key].release = config.release;
+        record.rt[key].rapid_trigger = config.rapid_trigger;
+        record.rt[key].rapid_trigger_enabled = config.rapid_trigger_enabled ? 1u : 0u;
     }
     record.crc32 = crc32_compute(
         (const uint8_t *)&record, offsetof(settings_record_t, crc32));
-    record.padding = 0xFFu;
 
     /* 直前の正常スロットを残したまま、もう一方へ書き込む。 */
     const uint32_t target_offset = has_previous

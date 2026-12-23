@@ -3,6 +3,7 @@
 #include <string.h>
 #include "sensor_calibration.h"
 #include "sensor_settings.h"
+#include "rt_engine.h"
 #include "tusb.h"
 
 #define KARIMONO_FEATURE_REPORT_ID 2u
@@ -27,7 +28,9 @@ enum {
     CMD_GET_CALIBRATION = 0x04,
     CMD_SAVE_SETTINGS = 0x05,
     CMD_LOAD_SETTINGS = 0x06,
-    CMD_GET_STATUS = 0x07
+    CMD_GET_STATUS = 0x07,
+    CMD_GET_RT_CONFIG = 0x08,
+    CMD_SET_RT_CONFIG = 0x09
 };
 enum {
     STATUS_OK = 0x00,
@@ -65,7 +68,7 @@ static void process_feature_request(const uint8_t *request, uint8_t *response) {
         response[1] = STATUS_OK;
         write_u16(&response[4], 0x0001); /* protocol 0.1 */
         write_u16(&response[6], KARIMONO_KEY_COUNT);
-        write_u16(&response[8], 0x0003); /* raw + calibration + Flash persistence */
+        write_u16(&response[8], 0x0007); /* raw + calibration + Flash + RT settings */
         write_u16(&response[10], KARIMONO_FW_VERSION_MAJOR);
         write_u16(&response[12], KARIMONO_FW_VERSION_MINOR);
         write_u16(&response[14], KARIMONO_FW_VERSION_PATCH);
@@ -115,6 +118,47 @@ static void process_feature_request(const uint8_t *request, uint8_t *response) {
     case CMD_LOAD_SETTINGS:
         response[1] = sensor_settings_load() ? STATUS_OK : STATUS_FLASH_ERROR;
         break;
+    case CMD_GET_RT_CONFIG: {
+        rt_config_t config;
+        if (key >= KARIMONO_KEY_COUNT) response[1] = STATUS_INVALID_KEY;
+        else if (!rt_engine_get_config(key, &config)) response[1] = STATUS_INVALID_ARGUMENT;
+        else {
+            response[1] = STATUS_OK;
+            write_u16(&response[4], config.actuation);
+            write_u16(&response[6], config.release);
+            write_u16(&response[8], config.rapid_trigger);
+            response[10] = config.rapid_trigger_enabled ? 1u : 0u;
+        }
+        break;
+    }
+    case CMD_SET_RT_CONFIG: {
+        if (key >= KARIMONO_KEY_COUNT) response[1] = STATUS_INVALID_KEY;
+        else {
+            const uint16_t actuation = read_u16(&request[4]);
+            const uint16_t release = read_u16(&request[6]);
+            const uint16_t rapid_trigger = read_u16(&request[8]);
+            const uint8_t enabled = request[10];
+            if (actuation < 1u || actuation > 1000u ||
+                release >= actuation || rapid_trigger < 1u ||
+                rapid_trigger > 1000u || enabled > 1u) {
+                response[1] = STATUS_INVALID_ARGUMENT;
+            } else {
+                const rt_config_t config = {
+                    .actuation = actuation,
+                    .release = release,
+                    .rapid_trigger = rapid_trigger,
+                    .rapid_trigger_enabled = enabled != 0u,
+                };
+                rt_engine_set_config(key, &config);
+                response[1] = STATUS_OK;
+                write_u16(&response[4], actuation);
+                write_u16(&response[6], release);
+                write_u16(&response[8], rapid_trigger);
+                response[10] = enabled;
+            }
+        }
+        break;
+    }
     case CMD_GET_STATUS: {
         uint16_t calibrated = 0;
         for (uint8_t i = 0; i < KARIMONO_KEY_COUNT; ++i) {

@@ -20,6 +20,8 @@ CMD_GET_CALIBRATION = 0x04
 CMD_SAVE_SETTINGS = 0x05
 CMD_LOAD_SETTINGS = 0x06
 CMD_GET_STATUS = 0x07
+CMD_GET_RT_CONFIG = 0x08
+CMD_SET_RT_CONFIG = 0x09
 
 STATUS_NAMES = {
     0: "成功",
@@ -74,6 +76,58 @@ class Karimono:
         if data[1] != 0:
             raise RuntimeError(f"デバイス応答: {STATUS_NAMES.get(data[1], hex(data[1]))}")
         return data
+
+    def get_rt_config(self, key):
+        if not 0 <= key < 47:
+            raise ValueError("キーIDは0〜46で指定してください")
+        response = self.request(CMD_GET_RT_CONFIG, key)
+        return {
+            "actuation": get_u16(response, 4),
+            "release": get_u16(response, 6),
+            "rapid_trigger": get_u16(response, 8),
+            "enabled": bool(response[10] & 1),
+        }
+
+    def set_rt_config(self, key, actuation, release, rapid_trigger, enabled):
+        if not 0 <= key < 47:
+            raise ValueError("キーIDは0〜46で指定してください")
+        if not 1 <= actuation <= 1000:
+            raise ValueError("作動点は1〜1000で指定してください")
+        if not 0 <= release < actuation:
+            raise ValueError("固定リセット点は0以上かつ作動点未満で指定してください")
+        if not 1 <= rapid_trigger <= 1000:
+            raise ValueError("Rapid Trigger幅は1〜1000で指定してください")
+
+        payload = bytearray(REPORT_SIZE)
+        payload[0] = CMD_SET_RT_CONFIG
+        payload[2] = self.sequence & 0xFF
+        payload[3] = key
+        put_u16(payload, 4, actuation)
+        put_u16(payload, 6, release)
+        put_u16(payload, 8, rapid_trigger)
+        payload[10] = 1 if enabled else 0
+        self.sequence += 1
+        written = self.device.send_feature_report(bytes([REPORT_ID]) + payload)
+        if written < REPORT_SIZE + 1:
+            raise RuntimeError(f"Feature Report送信長が不正です: {written}")
+        response = self.device.get_feature_report(REPORT_ID, REPORT_SIZE + 1)
+        if response is None or len(response) < REPORT_SIZE + 1:
+            raise RuntimeError("Feature Report応答を取得できません")
+        data = response[1:1 + REPORT_SIZE]
+        if data[2] != payload[2]:
+            raise RuntimeError("応答の連番が要求と一致しません")
+        if data[1] != 0:
+            raise RuntimeError(f"Rapid Trigger設定に失敗しました（状態コード: {data[1]}）")
+        actual = self.get_rt_config(key)
+        expected = {
+            "actuation": actuation,
+            "release": release,
+            "rapid_trigger": rapid_trigger,
+            "enabled": bool(enabled),
+        }
+        if actual != expected:
+            raise RuntimeError(f"Rapid Trigger設定の読み戻しが一致しません: {actual}")
+        return actual
 
     def raw(self, key, samples=9):
         values = []

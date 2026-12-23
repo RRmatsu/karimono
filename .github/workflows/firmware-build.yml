@@ -7,6 +7,7 @@ on:
       - "hardware/**"
       - "tools/**"
       - "README.md"
+      - "docs/**"
       - "docs/key-layout-draft.csv"
       - ".github/workflows/firmware-build.yml"
       - ".github/workflows/release-firmware.yml"
@@ -16,6 +17,7 @@ on:
       - "hardware/**"
       - "tools/**"
       - "README.md"
+      - "docs/**"
       - ".github/workflows/firmware-build.yml"
   workflow_dispatch:
 
@@ -50,7 +52,7 @@ jobs:
           /tmp/test_keymap
       - name: Flash校正保存・復元テスト
         run: |
-          cc -std=c11 -Wall -Wextra -Werror -Ifirmware/tests/fakes -Ifirmware/include firmware/src/sensor_calibration.c firmware/src/sensor_settings.c firmware/tests/test_sensor_settings.c -o /tmp/test_sensor_settings
+          cc -std=c11 -Wall -Wextra -Werror -Ifirmware/tests/fakes -Ifirmware/include firmware/src/sensor_calibration.c firmware/src/rt_engine.c firmware/src/sensor_settings.c firmware/tests/test_sensor_settings.c -o /tmp/test_sensor_settings
           /tmp/test_sensor_settings
 
   rp2040:
