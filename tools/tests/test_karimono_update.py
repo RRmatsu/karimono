@@ -19,6 +19,8 @@ from karimono_update import (
     decode_device_info,
     read_device_info,
     install_uf2_to_bootsel,
+    request_bootsel,
+    wait_for_bootsel_drive,
 )
 
 
@@ -148,6 +150,38 @@ class UpdateToolTests(unittest.TestCase):
             with self.assertRaisesRegex(UpdateError, "SHA-256"):
                 install_uf2_to_bootsel(source, target_dir, "0" * 64)
             self.assertFalse((target_dir / source.name).exists())
+
+    def test_request_bootsel_sends_vendor_command_and_closes(self):
+        class FakeDevice:
+            def __init__(self):
+                self.closed = False
+
+            def open(self, vid, pid):
+                self.opened = (vid, pid)
+
+            def send_feature_report(self, payload):
+                self.payload = payload
+                return len(payload)
+
+            def close(self):
+                self.closed = True
+
+        fake = FakeDevice()
+        request_bootsel(lambda: fake)
+        self.assertEqual(fake.opened, (0xCAFE, 0x4010))
+        self.assertEqual(len(fake.payload), 65)
+        self.assertEqual(fake.payload[0], 2)
+        self.assertEqual(fake.payload[1], 0x0A)
+        self.assertTrue(fake.closed)
+
+    def test_wait_for_single_bootsel_drive(self):
+        with patch("karimono_update.find_bootsel_drives", return_value=["D:\\\\"]):
+            self.assertEqual(wait_for_bootsel_drive(timeout=0.1), "D:\\\\")
+
+    def test_wait_rejects_multiple_bootsel_drives(self):
+        with patch("karimono_update.find_bootsel_drives", return_value=["D:\\\\", "E:\\\\"]):
+            with self.assertRaisesRegex(UpdateError, "複数"):
+                wait_for_bootsel_drive(timeout=0.1)
 
     def test_version_comparison_values(self):
         self.assertEqual(parse_version("v1.2.3"), (1, 2, 3))
