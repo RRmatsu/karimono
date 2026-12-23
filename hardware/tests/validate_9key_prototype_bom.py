@@ -12,19 +12,19 @@ bom = rows(ROOT / "hardware/9key-prototype-bom.csv")
 net = rows(ROOT / "hardware/6key-prototype-netlist.csv")
 parts = {r["reference"]: r for r in bom}
 required = {
-    "SW1-SW9": ("9", "KS-20 magnetic switch"),
-    "U1-U9": ("9", "DRV5055A3QDBZR"),
-    "U10-U12": ("3", "CD74HC4067M96"),
-    "U13": ("1", "TPS22919DCKR"),
-    "C1-C9": ("9", "100nF"),
-    "C10-C12": ("3", "100nF"),
-    "C13": ("1", "1uF"),
-    "R1": ("1", "10kΩ"),
+    "SW1-SW9": ("9", "value_or_model", "KS-20 magnetic switch"),
+    "U1-U9": ("9", "manufacturer_part_number", "DRV5055A3QDBZR"),
+    "U10-U12": ("3", "manufacturer_part_number", "CD74HC4067M96"),
+    "U13": ("1", "manufacturer_part_number", "TPS22919DCKR"),
+    "C1-C9": ("9", "value_or_model", "100nF"),
+    "C10-C12": ("3", "value_or_model", "100nF"),
+    "C13": ("1", "value_or_model", "1uF"),
+    "R1": ("1", "value_or_model", "10kΩ"),
 }
-for ref, (qty, value) in required.items():
+for ref, (qty, field, expected_value) in required.items():
     assert ref in parts, f"missing BOM reference {ref}"
     assert parts[ref]["quantity"] == qty, f"{ref} quantity mismatch"
-    assert parts[ref]["value_or_model"] == value, f"{ref} value mismatch"
+    assert parts[ref][field] == expected_value, f"{ref} {field} mismatch"
 
 connections = {(r["source_ref"], r["source_pin"], r["net"], r["destination_ref"], r["destination_pin"]) for r in net}
 for i in range(1, 10):
