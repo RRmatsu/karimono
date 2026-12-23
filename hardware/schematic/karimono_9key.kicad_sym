@@ -1027,7 +1027,7 @@
     )
   )
 )
-)
+
 (symbol "PWR_FLAG"
   (power)
   (pin_numbers hide)
@@ -1053,4 +1053,6 @@
     )
   )
 )
+)
+
 
