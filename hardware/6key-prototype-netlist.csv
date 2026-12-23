@@ -54,5 +54,5 @@ U13,1 IN,+3V3,POWER,+3V3,TPS22919DCKR pin 1 input
 U13,2 GND,GND,POWER,GND,TPS22919DCKR pin 2 ground
 U13,3 ON,SENSOR_PWR_EN,RP2040,GPIO8,TPS22919DCKR pin 3 active high
 U13,4 NC,NC,NC,NC,TPS22919DCKR pin 4 leave open
-U13,5 QOD,SENSOR_3V3, U13,6 OUT,TPS22919DCKR pin 5 tied to pin 6 to enable internal output discharge
+U13,5 QOD,+3V3_SENSOR,U13,6 OUT,TPS22919DCKR pin 5 tied to pin 6 to enable internal output discharge
 U13,6 OUT,+3V3_SENSOR,POWER,+3V3_SENSOR,TPS22919DCKR switched sensor rail
