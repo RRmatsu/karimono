@@ -54,6 +54,16 @@ HID_KEY_USAGE = {
     "F17": 0x6C, "F18": 0x6D, "F19": 0x6E, "F20": 0x6F,
     "F21": 0x70, "F22": 0x71, "F23": 0x72, "F24": 0x73,
 }
+KEY_LABELS = [
+    "ESC", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0",
+    "Tab", "Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P",
+    "Caps Lock", "A", "S", "D", "F", "G", "H", "J", "K", "L",
+    "左Shift", "Z", "X", "C", "V", "B", "N", "M", "Enter",
+    "左Ctrl", "左Win", "左Alt", "Space", "右側1Uキー1", "右側1Uキー2",
+]
+KEY_SELECTOR_VALUES = [str(index) + ": " + label for index, label in enumerate(KEY_LABELS)]
+
+
 HID_MODIFIERS = {
     "なし": 0, "左Ctrl": 0x01, "左Shift": 0x02, "左Alt": 0x04,
     "左GUI": 0x08, "右Ctrl": 0x10, "右Shift": 0x20,
@@ -277,10 +287,10 @@ class KarimonoApp:
         row = ttk.Frame(parent)
         row.pack(fill="x", pady=(0, 10))
         ttk.Label(row, text="キーID").pack(side="left")
-        self.keymap_key_var = tk.StringVar(value="0")
+        self.keymap_key_var = tk.StringVar(value=KEY_SELECTOR_VALUES[0])
         ttk.Combobox(
             row, textvariable=self.keymap_key_var,
-            values=[str(i) for i in range(47)], state="readonly", width=8
+            values=KEY_SELECTOR_VALUES, state="readonly", width=24
         ).pack(side="left", padx=(6, 0))
 
         usage_row = ttk.Frame(parent)
@@ -309,7 +319,7 @@ class KarimonoApp:
 
     def selected_keymap_key(self):
         try:
-            key = int(self.keymap_key_var.get())
+            key = int(self.keymap_key_var.get().split(":", 1)[0])
         except ValueError as exc:
             raise RuntimeError("キーマップのキーIDを選択してください") from exc
         if not 0 <= key < 47:
